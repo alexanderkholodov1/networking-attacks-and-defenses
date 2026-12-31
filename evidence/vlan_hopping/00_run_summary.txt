@@ -1,0 +1,12 @@
+18:08:13 conectado
+18:08:42 paso 1: ACL deny 6->9
+18:09:40 sin defensa intento 1: troncal 5 s, VLAN20 forwarding 52 s
+18:10:16 sin defensa intento 1: ping VLAN20 5/5, ACL deny 9->9
+18:11:48 sin defensa intento 2: troncal 5 s, fwd 48 s, ping 5/5
+18:13:20 sin defensa intento 3: troncal 1 s, fwd 48 s, ping 5/5
+18:13:32 defensa aplicada
+18:14:39 con defensa intento 1: troncal=False, ping 0/5
+18:15:56 con defensa intento 2: troncal=False, ping 0/5
+18:17:13 con defensa intento 3: troncal=False, ping 0/5
+18:18:44 METRICAS sin defensa (troncal s, fwd s, ping/5): [(5, 52, 5), (5, 48, 5), (1, 48, 5)]
+18:18:44 METRICAS con defensa (troncal?, ping/5): [(False, 0), (False, 0), (False, 0)]

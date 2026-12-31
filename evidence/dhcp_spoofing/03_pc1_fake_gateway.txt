@@ -1,0 +1,123 @@
+### 2a - intento 1: rogue (Kali)
+ip dhcp
+DORA IP 10.0.10.113/24 GW 10.0.10.66
+
+PC1> 
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 10.0.10.113/24
+GATEWAY     : 10.0.10.66
+DNS         : 10.0.10.66  
+DHCP SERVER : 10.0.10.66
+DHCP LEASE  : 119, 120/60/105
+MAC         : 00:50:79:66:68:00
+LPORT       : 10008
+RHOST:PORT  : 127.0.0.1:10009
+MTU:        : 1500
+
+PC1>
+
+### 2a - intento 2: rogue (Kali)
+ip dhcp
+DORA IP 10.0.10.113/24 GW 10.0.10.66
+
+PC1> 
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 10.0.10.113/24
+GATEWAY     : 10.0.10.66
+DNS         : 10.0.10.66  
+DHCP SERVER : 10.0.10.66
+DHCP LEASE  : 119, 120/60/105
+MAC         : 00:50:79:66:68:00
+LPORT       : 10008
+RHOST:PORT  : 127.0.0.1:10009
+MTU:        : 1500
+
+PC1>
+
+### 2a - intento 3: rogue (Kali)
+ip dhcp
+DORA IP 10.0.10.113/24 GW 10.0.10.66
+
+PC1> 
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 10.0.10.113/24
+GATEWAY     : 10.0.10.66
+DNS         : 10.0.10.66  
+DHCP SERVER : 10.0.10.66
+DHCP LEASE  : 120, 120/60/105
+MAC         : 00:50:79:66:68:00
+LPORT       : 10008
+RHOST:PORT  : 127.0.0.1:10009
+MTU:        : 1500
+
+PC1>
+
+### 2a - intento 4: rogue (Kali)
+ip dhcp
+DORA IP 10.0.10.113/24 GW 10.0.10.66
+
+PC1> 
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 10.0.10.113/24
+GATEWAY     : 10.0.10.66
+DNS         : 10.0.10.66  
+DHCP SERVER : 10.0.10.66
+DHCP LEASE  : 120, 120/60/105
+MAC         : 00:50:79:66:68:00
+LPORT       : 10008
+RHOST:PORT  : 127.0.0.1:10009
+MTU:        : 1500
+
+PC1>
+
+### 2a - intento 5: rogue (Kali)
+ip dhcp
+DORA IP 10.0.10.113/24 GW 10.0.10.66
+
+PC1> 
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 10.0.10.113/24
+GATEWAY     : 10.0.10.66
+DNS         : 10.0.10.66  
+DHCP SERVER : 10.0.10.66
+DHCP LEASE  : 120, 120/60/105
+MAC         : 00:50:79:66:68:00
+LPORT       : 10008
+RHOST:PORT  : 127.0.0.1:10009
+MTU:        : 1500
+
+PC1>
+
+### PC1> show ip (lease del atacante)
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 10.0.10.113/24
+GATEWAY     : 10.0.10.66
+DNS         : 10.0.10.66  
+DHCP SERVER : 10.0.10.66
+DHCP LEASE  : 119, 120/60/105
+MAC         : 00:50:79:66:68:00
+LPORT       : 10008
+RHOST:PORT  : 127.0.0.1:10009
+MTU:        : 1500
+
+PC1>
+
+### PC1> ping 10.0.20.11 -c 3 (el gateway falso no reenvia)
+ping 10.0.20.11 -c 3
+10.0.20.11 icmp_seq=1 timeout
+10.0.20.11 icmp_seq=2 timeout
+10.0.20.11 icmp_seq=3 timeout
+
+PC1>

@@ -1,0 +1,53 @@
+### SW1# configure replace nvram:startup-config force
+configure replace nvram:startup-config force
+
+*Nov 28 22:12:06.000: %SYS-5-LOG_CONFIG_CHANGE: Console logging: level debugging, xml disabled, filtering disabled
+The rollback configlet from the last pass is listed below:
+********
+!List of Rollback Commands:
+line vty 0 4
+ no login
+end
+********
+
+
+Rollback aborted after 5 passes
+SW1#
+
+### SW1# show running-config | include snooping|inspection (vacio = base)
+show running-config | include snooping|inspection
+SW1#
+
+### PC1> ping 10.0.20.11 -c 5 (base restaurada)
+ping 10.0.20.11 -c 5
+84 bytes from 10.0.20.11 icmp_seq=1 ttl=63 time=27.036 ms
+84 bytes from 10.0.20.11 icmp_seq=2 ttl=63 time=26.994 ms
+84 bytes from 10.0.20.11 icmp_seq=3 ttl=63 time=17.029 ms
+84 bytes from 10.0.20.11 icmp_seq=4 ttl=63 time=26.795 ms
+84 bytes from 10.0.20.11 icmp_seq=5 ttl=63 time=17.793 ms
+
+PC1>
+
+### PC1> show arp
+show arp
+
+0c:e4:57:77:80:0a  10.0.10.1 expires in 114 seconds 
+
+PC1>
+
+### SW1# show ip arp 10.0.10.11
+show ip arp 10.0.10.11
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  10.0.10.11              0   0050.7966.6800  ARPA   Vlan10
+SW1#
+
+### kali$ ping -c3 10.0.10.1 (Kali recupera conectividad)
+PING 10.0.10.1 (10.0.10.1) 56(84) bytes of data.
+64 bytes from 10.0.10.1: icmp_seq=1 ttl=255 time=21.1 ms
+64 bytes from 10.0.10.1: icmp_seq=2 ttl=255 time=18.3 ms
+64 bytes from 10.0.10.1: icmp_seq=3 ttl=255 time=5.82 ms
+
+--- 10.0.10.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+rtt min/avg/max/mdev = 5.821/15.064/21.060/6.631 ms
+[rc=0]

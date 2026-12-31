@@ -1,0 +1,32 @@
+### SW1# show ip arp inspection statistics vlan 10 (tras 3 intentos con defensa)
+show ip arp inspection statistics vlan 10
+
+ Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+ ----      ---------        -------     ----------      ---------
+   10             10             94             94              0
+
+ Vlan   DHCP Permits    ACL Permits  Probe Permits   Source MAC Failures
+ ----   ------------    -----------  -------------   -------------------
+   10             10              0              0                     0
+
+ Vlan   Dest MAC Failures   IP Validation Failures   Invalid Protocol Data
+ ----   -----------------   ----------------------   ---------------------
+   10                   0                        0                       0
+SW1#
+*Nov 28 21:36:00.105: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.11/0ce4.5777.800a/10.0.10.1/21:35:59 UTC Sat Nov 28 2026])
+*Nov 28 21:36:00.105: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.1/0050.7966.6800/10.0.10.11/21:36:00 UTC Sat Nov 28 2026])
+SW1#
+
+### SW1# show logging | include DAI (ultimos)
+*Nov 28 21:36:03.136: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.11/0ce4.5777.800a/10.0.10.1/21:36:03 UTC Sat Nov 28 2026])
+*Nov 28 21:36:04.151: %SW_DAI-4-DHCP_SNOOPING_DE
+*Nov 28 21:36:18.402: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.1/0050.7966.6800/10.0.10.11/21:36:18 UTC Sat Nov 28 2026])
+*Nov 28 21:36:19.415: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.11/0ce4.5777.800a/10.0.10.1/21:36:18 UTC Sat Nov 28 2026])
+*Nov 28 21:36:20.451: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.1/0050.7966.6800/10.0.10.11/21:36:19 UTC Sat Nov 28 2026])
+*Nov 28 21:36:20.452: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.11/0ce4.5777.800a/10.0.10.1/21:36:19 UTC Sat Nov 28 2026])
+*Nov 28 21:36:21.471: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.1/0050.7966.6800/10.0.10.11/21:36:20 UTC Sat Nov 28 2026])
+*Nov 28 21:36:21.471: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.11/0ce4.5777.800a/10.0.10.1/21:36:21 UTC Sat Nov 28 2026])
+*Nov 28 21:36:22.520: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.1/0050.7966.6800/10.0.10.11/21:36:21 UTC Sat Nov 28 2026])
+*Nov 28 21:36:22.520: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.11/0ce4.5777.800a/10.0.10.1/21:36:22 UTC Sat Nov 28 2026])
+*Nov 28 21:36:23.553: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.1/0050.7966.6800/10.0.10.11/21:36:23 UTC Sat Nov 28 2026])NY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.1/0050.7966.6800/10.0.10.11/21:36:04 UTC Sat Nov 28 2026])
+SW1#

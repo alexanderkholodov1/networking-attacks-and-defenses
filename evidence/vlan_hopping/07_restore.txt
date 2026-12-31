@@ -1,0 +1,54 @@
+### SW1# show interfaces GigabitEthernet0/1 switchport | include Mode|Negotiation
+show interfaces GigabitEthernet0/1 switchport | include Mode|Negotiation
+Administrative Mode: dynamic auto
+Operational Mode: static access
+Negotiation of Trunking: On
+Access Mode VLAN: 10 (USUARIOS)
+Trunking Native Mode VLAN: 1 (default)
+Capture Mode Disabled
+SW1#
+
+### SW1# show interfaces trunk
+show interfaces trunk
+SW1#
+
+### SW1# show archive config differences nvram:startup-config system:running-config
+show archive config differences nvram:startup-config system:running-config
+!Contextual Config Diffs:
++no logging console
+line vty 0 4
+ +login
+
+SW1#
+
+### kali$ ping -c3 10.0.10.1
+PING 10.0.10.1 (10.0.10.1) 56(84) bytes of data.
+64 bytes from 10.0.10.1: icmp_seq=1 ttl=255 time=48.7 ms
+64 bytes from 10.0.10.1: icmp_seq=2 ttl=255 time=13.3 ms
+64 bytes from 10.0.10.1: icmp_seq=3 ttl=255 time=9.14 ms
+
+--- 10.0.10.1 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+rtt min/avg/max/mdev = 9.138/23.687/48.655/17.734 ms
+[rc=0]
+
+### kali$ ping -c3 10.0.20.11 (de nuevo filtrado)
+PING 10.0.20.11 (10.0.20.11) 56(84) bytes of data.
+From 10.0.10.1 icmp_seq=1 Packet filtered
+From 10.0.10.1 icmp_seq=2 Packet filtered
+From 10.0.10.1 icmp_seq=3 Packet filtered
+
+--- 10.0.20.11 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2003ms
+
+[rc=1]
+
+### PC1> ping 10.0.20.11 -c 5
+ping 10.0.20.11 -c 5
+10.0.20.11 icmp_seq=1 timeout
+10.0.20.11 icmp_seq=2 timeout
+84 bytes from 10.0.20.11 icmp_seq=3 ttl=63 time=19.480 ms
+84 bytes from 10.0.20.11 icmp_seq=4 ttl=63 time=36.740 ms
+84 bytes from 10.0.20.11 icmp_seq=5 ttl=63 time=20.245 ms
+
+PC1>

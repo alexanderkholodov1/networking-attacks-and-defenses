@@ -1,0 +1,10 @@
+### configure replace nvram:startup-config force
+configure replace nvram:startup-config force
+
+*Nov 28 21:31:53.727: Rollback:Acquired Configuration lock.
+Total number of passes: 1
+Rollback Done
+
+SW1#
+show running-config | include snooping|inspection
+SW1#

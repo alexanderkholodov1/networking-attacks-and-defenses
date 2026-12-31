@@ -1,0 +1,48 @@
+### SW1# configure replace nvram:startup-config force
+configure replace nvram:startup-config force
+
+*Nov 28 22:18:06.685: %SYS-5-LOG_CONFIG_CHANGE: Console logging: level debugging, xml disabled, filtering disabled
+The rollback configlet from the last pass is listed below:
+********
+!List of Rollback Commands:
+line vty 0 4
+ no login
+end
+********
+
+
+Rollback aborted after 5 passes
+SW1#
+
+### show archive config differences nvram:startup-config system:running-config
+show archive config differences nvram:startup-config system:running-config
+!Contextual Config Diffs:
++no logging console
+line vty 0 4
+ +no login
+
+SW1#
+
+### PC1 lease tras restaurar
+ip dhcp
+DORA IP 10.0.10.11/24 GW 10.0.10.1
+
+PC1> 
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 10.0.10.11/24
+GATEWAY     : 10.0.10.1
+DNS         : 10.0.10.1  
+DHCP SERVER : 10.0.10.1
+DHCP LEASE  : 7199, 7200/3600/6300
+MAC         : 00:50:79:66:68:00
+LPORT       : 10008
+RHOST:PORT  : 127.0.0.1:10009
+MTU:        : 1500
+
+PC1>
+
+### SW1# show running-config | include snooping|service dhcp
+show running-config | include snooping|service dhcp
+SW1#

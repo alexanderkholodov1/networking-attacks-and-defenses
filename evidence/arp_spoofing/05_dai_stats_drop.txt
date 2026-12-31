@@ -1,0 +1,25 @@
+### SW1# show ip arp inspection statistics vlan 10
+show ip arp inspection statistics vlan 10
+
+ Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+ ----      ---------        -------     ----------      ---------
+   10              3            126            126              0
+
+ Vlan   DHCP Permits    ACL Permits  Probe Permits   Source MAC Failures
+ ----   ------------    -----------  -------------   -------------------
+   10              3              0              0                     0
+
+ Vlan   Dest MAC Failures   IP Validation Failures   Invalid Protocol Data
+ ----   -----------------   ----------------------   ---------------------
+   10                   0                        0                       0
+SW1#
+
+### SW1# show logging | include SW_DAI  (total de lineas: 46; se muestran las 8 ultimas)
+*Nov 28 21:44:35.166: %SW_DAI-4-DHCP_SNOOPING_DENY: 6 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.11/0ce4.5777.800a/10.0.10.1/21:44:35 UTC Sat Nov 28 2026])
+*Nov 28 21:44:36.168: %SW_DAI-4-DHCP_SNOOPING_DENY: 7 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.1/0050.7966.6800/10.0.10.11/21:44:36 UTC Sat Nov 28 2026])
+*Nov 28 21:44:36.169: %SW_DAI-4-DHCP_SNOOPING_DENY: 7 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.11/0ce4.5777.800a/10.0.10.1/21:44:36 UTC Sat Nov 28 2026])
+*Nov 28 21:44:37.173: %SW_DAI-4-DHCP_SNOOPING_DENY: 8 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.1/0050.7966.6800/10.0.10.11/21:44:37 UTC Sat Nov 28 2026])
+*Nov 28 21:44:37.173: %SW_DAI-4-DHCP_SNOOPING_DENY: 8 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.11/0ce4.5777.800a/10.0.10.1/21:44:37 UTC Sat Nov 28 2026])
+*Nov 28 21:44:37.448: %SW_DAI-4-PACKET_RATE_EXCEEDED: 16 packets received in 890 milliseconds on Gi0/1.
+*Nov 28 21:44:38.180: %SW_DAI-4-DHCP_SNOOPING_DENY: 2 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.1/0050.7966.6800/10.0.10.11/21:44:37 UTC Sat Nov 28 2026])
+*Nov 28 21:44:38.181: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.11/0ce4.5777.800a/10.0.10.1/21:44:37 UTC Sat Nov 28 2026])

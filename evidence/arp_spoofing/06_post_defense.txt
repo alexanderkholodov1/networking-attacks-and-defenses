@@ -1,0 +1,33 @@
+### PC1> ping 10.0.20.11 -c 5 (con DAI)
+ping 10.0.20.11 -c 5
+84 bytes from 10.0.20.11 icmp_seq=1 ttl=63 time=18.858 ms
+84 bytes from 10.0.20.11 icmp_seq=2 ttl=63 time=31.662 ms
+84 bytes from 10.0.20.11 icmp_seq=3 ttl=63 time=19.011 ms
+84 bytes from 10.0.20.11 icmp_seq=4 ttl=63 time=34.838 ms
+84 bytes from 10.0.20.11 icmp_seq=5 ttl=63 time=25.806 ms
+
+PC1>
+
+### PC1> show arp (con DAI)
+show arp
+
+0c:e4:57:77:80:0a  10.0.10.1 expires in 110 seconds 
+
+PC1>
+
+### SW1# show ip arp 10.0.10.11 (con DAI)
+show ip arp 10.0.10.11
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  10.0.10.11              0   0050.7966.6800  ARPA   Vlan10
+SW1#
+
+### tshark -Y icmp en el enlace de Kali con DAI (solo cabecera = ningun ICMP de PC1 paso por Kali)
+frame.number	eth.src	eth.dst	ip.src	ip.dst	icmp.type	icmp.seq
+
+### kali$ ping -c3 10.0.10.1 (efecto secundario: Kali tiene IP estatica, sin binding)
+PING 10.0.10.1 (10.0.10.1) 56(84) bytes of data.
+
+--- 10.0.10.1 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2050ms
+
+[rc=1]

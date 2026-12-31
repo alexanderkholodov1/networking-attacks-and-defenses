@@ -1,0 +1,15 @@
+### Diagnostico: por que arpspoof no envenenaba a PC1 (VPCS) — corrida del 28/11/2026
+Salida real de las pruebas (scripts arp_probe.py / arp_probe2.py):
+
+Tecnica "ARP request falsificado cada 0.2 s" tras clear arp en PC1:  gw en PC1 = 00:50:56:00:10:66 (KALI)
+Tecnica "ARP reply falsificado cada 0.2 s" tras clear arp en PC1:    gw en PC1 = 00:50:56:00:10:66 (KALI)
+
+entrada previa real: 0c:e4:57:77:80:0a
+tras 10 s de replies falsos SIN vaciar cache: 0c:e4:57:77:80:0a        <- VPCS NO sobrescribe una entrada existente
+tras vaciar cache con replies falsos activos: 00:50:56:00:10:66        <- con la entrada vacia, gana el atacante
+arpspoof (1 paquete / ~2 s) contra cache vacia: intentos 1..5 = 0c:e4:57:77:80:0a (real) -> gano 0 de 5
+
+Conclusion: VPCS solo aprende una entrada ARP cuando no la tiene (o caduco, 120 s) y se queda con la
+primera respuesta. arpspoof pierde la carrera contra el gateway real; un envio a 5 respuestas/s la gana.
+El switch (IOS) SI acepta respuestas no solicitadas: con arpspoof, `show ip arp 10.0.10.11` paso a la MAC
+de Kali y las RESPUESTAS SRV20->PC1 atravesaron a Kali (MITM en un solo sentido, ver arpspoof_mitm_parcial.pcapng).

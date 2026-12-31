@@ -1,0 +1,34 @@
+### show port-security
+show port-security
+Secure Port  MaxSecureAddr  CurrentAddr  SecurityViolation  Security Action
+                (Count)       (Count)          (Count)
+---------------------------------------------------------------------------
+---------------------------------------------------------------------------
+Total Addresses in System (excluding one mac per port)     : 0
+Max Addresses limit in System (excluding one mac per port) : 4096
+SW1#
+
+### show mac address-table count
+show mac address-table count
+
+Mac Entries for Vlan 1:
+---------------------------
+Dynamic Address Count  : 0
+Static  Address Count  : 0
+Total Mac Addresses    : 0
+
+Mac Entries for Vlan 10:
+---------------------------
+Dynamic Address Count  : 2
+Static  Address Count  : 0
+Total Mac Addresses    : 2
+
+Mac Entries for Vlan 20:
+---------------------------
+Dynamic Address Count  : 1
+Static  Address Count  : 0
+Total Mac Addresses    : 1
+
+Total Mac Address Space Available: 78394504
+
+SW1#

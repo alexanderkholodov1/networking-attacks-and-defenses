@@ -1,0 +1,57 @@
+### kali$ ip -br addr show eth0.20
+eth0.20@eth0     UP             10.0.20.66/24 
+[rc=0]
+
+### kali$ ping -c5 10.0.20.11 (por eth0.20, VLAN 20)  ->  5/5
+PING 10.0.20.11 (10.0.20.11) 56(84) bytes of data.
+64 bytes from 10.0.20.11: icmp_seq=1 ttl=64 time=69.0 ms
+64 bytes from 10.0.20.11: icmp_seq=2 ttl=64 time=28.5 ms
+64 bytes from 10.0.20.11: icmp_seq=3 ttl=64 time=16.8 ms
+64 bytes from 10.0.20.11: icmp_seq=4 ttl=64 time=15.9 ms
+64 bytes from 10.0.20.11: icmp_seq=5 ttl=64 time=5.23 ms
+
+--- 10.0.20.11 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4007ms
+rtt min/avg/max/mdev = 5.231/27.091/69.033/22.225 ms
+[rc=0]
+
+### SW1# show mac address-table vlan 20
+show mac address-table vlan 20
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+  20    0050.5600.1066    DYNAMIC     Gi0/1
+  20    0050.7966.6801    DYNAMIC     Gi0/2
+Total Mac Addresses for this criterion: 2
+SW1#
+
+### SW1# show ip access-lists POLITICA_VLAN10 (deny antes 9, despues 9)
+show ip access-lists POLITICA_VLAN10
+Extended IP access list POLITICA_VLAN10
+    10 permit ip 10.0.10.0 0.0.0.63 10.0.20.0 0.0.0.255 (24 matches)
+    20 deny ip any 10.0.20.0 0.0.0.255 (9 matches)
+    30 permit ip any any (54 matches)
+SW1#
+
+### SRV20> show arp
+show arp
+
+0c:e4:57:77:80:14  10.0.20.1 expires in 26 seconds 
+00:50:56:00:10:66  10.0.20.66 expires in 103 seconds 
+
+SRV20>
+
+### tshark -Y icmp (cable Gi0/1 <-> KALI): vlan.id = 20
+frame.number	eth.src	eth.dst	vlan.id	ip.src	ip.dst	icmp.type
+8	00:50:56:00:10:66	00:50:79:66:68:01	20	10.0.20.66	10.0.20.11	8
+9	00:50:79:66:68:01	00:50:56:00:10:66	20	10.0.20.11	10.0.20.66	0
+10	00:50:56:00:10:66	00:50:79:66:68:01	20	10.0.20.66	10.0.20.11	8
+11	00:50:79:66:68:01	00:50:56:00:10:66	20	10.0.20.11	10.0.20.66	0
+17	00:50:56:00:10:66	00:50:79:66:68:01	20	10.0.20.66	10.0.20.11	8
+18	00:50:79:66:68:01	00:50:56:00:10:66	20	10.0.20.11	10.0.20.66	0
+19	00:50:56:00:10:66	00:50:79:66:68:01	20	10.0.20.66	10.0.20.11	8
+20	00:50:79:66:68:01	00:50:56:00:10:66	20	10.0.20.11	10.0.20.66	0
+21	00:50:56:00:10:66	00:50:79:66:68:01	20	10.0.20.66	10.0.20.11	8
+22	00:50:79:66:68:01	00:50:56:00:10:66	20	10.0.20.11	10.0.20.66	0

@@ -1,0 +1,109 @@
+### con defensa - intento 1: legitimo (SW1)
+ip dhcp
+DORA IP 10.0.10.11/24 GW 10.0.10.1
+
+PC1> 
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 10.0.10.11/24
+GATEWAY     : 10.0.10.1
+DNS         : 10.0.10.1  
+DHCP SERVER : 10.0.10.1
+DHCP LEASE  : 7200, 7200/3600/6300
+MAC         : 00:50:79:66:68:00
+LPORT       : 10008
+RHOST:PORT  : 127.0.0.1:10009
+MTU:        : 1500
+
+PC1>
+
+### con defensa - intento 2: legitimo (SW1)
+ip dhcp
+DORA IP 10.0.10.11/24 GW 10.0.10.1
+
+PC1> 
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 10.0.10.11/24
+GATEWAY     : 10.0.10.1
+DNS         : 10.0.10.1  
+DHCP SERVER : 10.0.10.1
+DHCP LEASE  : 7200, 7200/3600/6300
+MAC         : 00:50:79:66:68:00
+LPORT       : 10008
+RHOST:PORT  : 127.0.0.1:10009
+MTU:        : 1500
+
+PC1>
+
+### con defensa - intento 3: legitimo (SW1)
+ip dhcp
+DORA IP 10.0.10.11/24 GW 10.0.10.1
+
+PC1> 
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 10.0.10.11/24
+GATEWAY     : 10.0.10.1
+DNS         : 10.0.10.1  
+DHCP SERVER : 10.0.10.1
+DHCP LEASE  : 7199, 7200/3600/6300
+MAC         : 00:50:79:66:68:00
+LPORT       : 10008
+RHOST:PORT  : 127.0.0.1:10009
+MTU:        : 1500
+
+PC1>
+
+### con defensa - intento 4: legitimo (SW1)
+ip dhcp
+DORA IP 10.0.10.11/24 GW 10.0.10.1
+
+PC1> 
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 10.0.10.11/24
+GATEWAY     : 10.0.10.1
+DNS         : 10.0.10.1  
+DHCP SERVER : 10.0.10.1
+DHCP LEASE  : 7200, 7200/3600/6300
+MAC         : 00:50:79:66:68:00
+LPORT       : 10008
+RHOST:PORT  : 127.0.0.1:10009
+MTU:        : 1500
+
+PC1>
+
+### con defensa - intento 5: legitimo (SW1)
+ip dhcp
+DORA IP 10.0.10.11/24 GW 10.0.10.1
+
+PC1> 
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 10.0.10.11/24
+GATEWAY     : 10.0.10.1
+DNS         : 10.0.10.1  
+DHCP SERVER : 10.0.10.1
+DHCP LEASE  : 7200, 7200/3600/6300
+MAC         : 00:50:79:66:68:00
+LPORT       : 10008
+RHOST:PORT  : 127.0.0.1:10009
+MTU:        : 1500
+
+PC1>
+
+### PC1> ping 10.0.20.11 -c 5 (conectividad legitima con la defensa)
+ping 10.0.20.11 -c 5
+10.0.20.11 icmp_seq=1 timeout
+10.0.20.11 icmp_seq=2 timeout
+84 bytes from 10.0.20.11 icmp_seq=3 ttl=63 time=18.506 ms
+84 bytes from 10.0.20.11 icmp_seq=4 ttl=63 time=11.282 ms
+84 bytes from 10.0.20.11 icmp_seq=5 ttl=63 time=13.560 ms
+
+PC1>

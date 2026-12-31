@@ -1,0 +1,28 @@
+Corrida del ataque ARP — 28/11/2026 (hora local, salidas copiadas literalmente de los logs de ejecucion)
+
+-- Primer intento con arpspoof (16:43–16:49): ver arpspoof_attempt/ --
+arpspoof envenena al switch (show ip arp 10.0.10.11 -> MAC de Kali) pero NUNCA a PC1 (0 de 3).
+Diagnostico en arpspoof_attempt/diagnostico_vpcs.txt.
+
+-- Corrida con arp_mitm.py (Scapy, 5 respuestas falsas/s) --
+16:55:17 intento 1 (caducidad natural): gw en PC1 = 0c:e4:57:77:80:0a tras 201 s
+16:56:06 intento 2 sin defensa: gw en PC1 = 00:50:56:00:10:66
+16:56:37 intento 3 sin defensa: gw en PC1 = 00:50:56:00:10:66
+16:57:28 intento 1 con defensa: gw en PC1 = 0c:e4:57:77:80:0a
+16:57:34 intento 2 con defensa: gw en PC1 = 0c:e4:57:77:80:0a
+16:57:40 intento 3 con defensa: gw en PC1 = 0c:e4:57:77:80:0a
+(La restauracion de esta corrida se interrumpio porque el host se quedo sin memoria RAM y se cortaron los procesos de automatizacion;
+ se completo en la corrida de las 17:07.)
+
+-- Corrida de las 17:07 (arp3.py) --
+17:08:10 prueba del temporizador: con el ataque activo, la entrada real 10.0.10.1 -> 0c:e4:57:77:80:0a
+         se mantuvo en "expires in 120 s" a t=0, 15 y 30 s (ver 08_prueba_temporizador_vpcs.txt)
+17:08:14 tras vaciar la cache: gw en PC1 = 00:50:56:00:10:66   (intento 4 sin defensa: exito)
+17:08:34 MITM capturado (evidencia/arp_mitm.pcapng): gw en PC1 = 00:50:56:00:10:66
+17:12    base restaurada (07_restauracion.txt)
+
+RESUMEN DE METRICAS
+Sin defensa: 4 intentos -> 3 envenenamientos de PC1 con la cache vacia; 1 fallo (intento "caducidad
+             natural": la entrada nunca caduca porque las respuestas falsas la refrescan).
+             El switch quedo envenenado en todos los intentos.
+Con DAI:     3 intentos -> 0 envenenamientos. 126 ARP falsos descartados (DHCP Drops) por DAI.

@@ -1,0 +1,61 @@
+### kali$ python3 offer.py  (SIN snooping)
+5 DHCPOFFER enviados
+[rc=0]
+
+### tshark: OFFER que llegan al cable de PC1 (SIN snooping)
+frame.number	eth.src	dhcp.ip.your	dhcp.option.router
+2	00:50:56:00:10:66	10.0.10.120	10.0.10.66
+3	00:50:56:00:10:66	10.0.10.120	10.0.10.66
+4	00:50:56:00:10:66	10.0.10.120	10.0.10.66
+5	00:50:56:00:10:66	10.0.10.120	10.0.10.66
+7	00:50:56:00:10:66	10.0.10.120	10.0.10.66
+
+### SW1# show ip dhcp snooping statistics (antes)
+show ip dhcp snooping statistics
+ Packets Forwarded                                     = 0
+ Packets Dropped                                       = 0
+ Packets Dropped From untrusted ports                  = 0
+SW1#
+
+### kali$ python3 offer.py  (CON snooping)
+5 DHCPOFFER enviados
+[rc=0]
+
+### tshark: OFFER que llegan al cable de PC1 (CON snooping; solo cabecera = ninguno)
+frame.number	eth.src	dhcp.ip.your	dhcp.option.router
+
+### SW1# show ip dhcp snooping statistics (despues)
+show ip dhcp snooping statistics
+ Packets Forwarded                                     = 0
+ Packets Dropped                                       = 5
+ Packets Dropped From untrusted ports                  = 5
+SW1#
+
+### SW1# show logging | include DHCP_SNOOPING (ultimas 5 de 2)
+show logging | include DHCP_SNOOPING
+*Nov 28 22:20:38.449: %DHCP_SNOOPING-5-DHCP_SNOOPING_UNTRUSTED_PORT: DHCP_SNOOPING drop message on untrusted port, message type: DHCPOFFER, MAC sa: 0050.5600.1066
+
+### SW1# configure replace (restaurar base)
+configure replace nvram:startup-config force
+
+*Nov 28 22:21:02.522: %SYS-5-LOG_CONFIG_CHANGE: Console logging: level debugging, xml disabled, filtering disabled
+The rollback configlet from the last pass is listed below:
+********
+!List of Rollback Commands:
+line vty 0 4
+ default login
+end
+********
+
+
+Rollback aborted after 5 passes
+SW1#
+
+### show archive config differences nvram:startup-config system:running-config
+show archive config differences nvram:startup-config system:running-config
+!Contextual Config Diffs:
++no logging console
+line vty 0 4
+ +login
+
+SW1#
