@@ -1,7 +1,7 @@
 # Evidence
 
 Packet captures, switch output and screenshots that support each result, in one folder per attack with the same names as in
-[`scenarios/`](../scenarios/). The files are numbered in the order of the six steps, and the outcome is in the
+[`scenarios/`](https://github.com/alexanderkholodov1/networking-attacks-and-defenses/tree/main/scenarios). The files are numbered in the order of the six steps, and the outcome is in the
 [results](../docs/1_report.md#results).
 
 | Folder | What it contains |

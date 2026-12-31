@@ -21,7 +21,7 @@ The attacker needs a complete system with its tools. The victim and the server o
 | Chosen | Instead of | Why | Support |
 |---|---|---|---|
 | **VPCS** for the victim and the server | Full virtual machines | They only need to generate and receive traffic, without competing for memory with the switch | [Topology](../lab/topology.md) |
-| **VMware Workstation Pro** for the attacker | VirtualBox | It works alongside WSL2, includes an isolated network and allows running commands inside the machine from a script. It is free for personal use | [`code/kali.py`](../code/kali.py) |
+| **VMware Workstation Pro** for the attacker | VirtualBox | It works alongside WSL2, includes an isolated network and allows running commands inside the machine from a script. It is free for personal use | [`code/kali.py`](https://github.com/alexanderkholodov1/networking-attacks-and-defenses/blob/main/code/kali.py) |
 | **Kali Linux**, official image | Another distribution installed from scratch | It is ready for VMware, and all the tools install from its repositories | [Tutorial](2_reproducible_tutorial.md), Part 2 |
 | **Kali outside GNS3**, connected to the switch | Kali as a GNS3 node | It keeps running in VMware. The VLAN tags were first verified to cross the Windows network, so a failure could not be blamed on it | [Capture](../evidence/vlan_hopping/tag_test.pcapng) |
 
