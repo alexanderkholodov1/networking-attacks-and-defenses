@@ -1,0 +1,30 @@
+# Licensed switch image (Cisco IOSvL2) is NOT redistributed here.
+*.qcow2
+*.qcow2.md5sum
+
+# VM disks and heavy installers
+*.vmdk
+*.vdi
+*.iso
+*.ova
+GNS3-*-all-in-one*.exe
+*-installer.exe
+
+# GNS3 runtime (regenerated)
+**/project-files/
+*.gns3_backup
+
+# OS / editors
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+
+# Lab automation logs
+*.run.log
+*.err.log

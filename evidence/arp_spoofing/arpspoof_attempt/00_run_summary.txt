@@ -1,0 +1,8 @@
+baseline gw_mac en PC1 = 0c:e4:57:77:80:0a
+intento 1 sin defensa: gw_mac en PC1 = 0c:e4:57:77:80:0a (real)
+intento 2 sin defensa: gw_mac en PC1 = 0c:e4:57:77:80:0a
+intento 3 sin defensa: gw_mac en PC1 = 0c:e4:57:77:80:0a
+intento 1 con defensa: gw_mac en PC1 = 0c:e4:57:77:80:0a
+intento 2 con defensa: gw_mac en PC1 = 0c:e4:57:77:80:0a
+intento 3 con defensa: gw_mac en PC1 = 0c:e4:57:77:80:0a
+METRICAS sin defensa exitosos=0/3 ; con defensa exitosos=0/3

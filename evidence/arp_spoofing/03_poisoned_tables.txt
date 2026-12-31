@@ -1,0 +1,39 @@
+### kali: log de arp_mitm.py
+[*] Kali 00:50:56:00:10:66 | PC1 00:50:79:66:68:00 | gateway 0c:e4:57:77:80:0a
+[+] 50 respuestas ARP falsas enviadas
+[+] 100 respuestas ARP falsas enviadas
+[+] 150 respuestas ARP falsas enviadas
+[+] 200 respuestas ARP falsas enviadas
+[+] 250 respuestas ARP falsas enviadas
+[+] 300 respuestas ARP falsas enviadas
+[+] 350 respuestas ARP falsas enviadas
+[+] 400 respuestas ARP falsas enviadas
+[+] 450 respuestas ARP falsas enviadas
+[rc=0]
+
+### PC1> clear arp  (equivale a que la entrada caduque; ver 00_resumen_corrida.txt)
+
+
+### PC1> ping 10.0.20.11 -c 5 (durante el MITM)
+ping 10.0.20.11 -c 5
+10.0.20.11 icmp_seq=1 timeout
+84 bytes from 10.0.20.11 icmp_seq=2 ttl=62 time=87.130 ms
+84 bytes from 10.0.20.11 icmp_seq=3 ttl=62 time=44.732 ms
+84 bytes from 10.0.20.11 icmp_seq=4 ttl=62 time=47.097 ms
+84 bytes from 10.0.20.11 icmp_seq=5 ttl=62 time=64.006 ms
+
+PC1>
+
+### PC1> show arp (durante el ataque)
+show arp
+
+00:50:56:00:10:66  10.0.10.1 expires in 120 seconds 
+00:50:56:00:10:66  10.0.10.66 expires in 115 seconds 
+
+PC1>
+
+### SW1# show ip arp 10.0.10.11 (durante el ataque)
+show ip arp 10.0.10.11
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  10.0.10.11              0   0050.5600.1066  ARPA   Vlan10
+SW1#

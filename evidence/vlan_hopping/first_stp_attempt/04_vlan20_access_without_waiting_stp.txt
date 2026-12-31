@@ -1,0 +1,43 @@
+### kali$ ip -br addr show eth0.20
+eth0.20@eth0     UP             10.0.20.66/24 
+[rc=0]
+
+### kali$ ping -c5 10.0.20.11 por eth0.20  ->  0/5 respondidos
+PING 10.0.20.11 (10.0.20.11) 56(84) bytes of data.
+From 10.0.20.66 icmp_seq=1 Destination Host Unreachable
+From 10.0.20.66 icmp_seq=2 Destination Host Unreachable
+From 10.0.20.66 icmp_seq=3 Destination Host Unreachable
+
+--- 10.0.20.11 ping statistics ---
+5 packets transmitted, 0 received, +3 errors, 100% packet loss, time 4097ms
+pipe 3
+[rc=1]
+
+### SW1# show mac address-table vlan 20
+show mac address-table vlan 20
+          Mac Address Table
+-------------------------------------------
+
+Vlan    Mac Address       Type        Ports
+----    -----------       --------    -----
+  20    0050.7966.6801    DYNAMIC     Gi0/2
+Total Mac Addresses for this criterion: 1
+SW1#
+
+### SW1# show ip access-lists POLITICA_VLAN10 (deny antes=3, despues=3: no cambia = no paso por el gateway)
+show ip access-lists POLITICA_VLAN10
+Extended IP access list POLITICA_VLAN10
+    10 permit ip 10.0.10.0 0.0.0.63 10.0.20.0 0.0.0.255 (18 matches)
+    20 deny ip any 10.0.20.0 0.0.0.255 (3 matches)
+    30 permit ip any any (54 matches)
+SW1#
+
+### SRV20> show arp
+show arp
+
+0c:e4:57:77:80:14  10.0.20.1 expires in 69 seconds 
+
+SRV20>
+
+### tshark -Y icmp (enlace Gi0/1 <-> KALI): columna vlan.id = 20
+frame.number	eth.src	eth.dst	vlan.id	ip.src	ip.dst	icmp.type

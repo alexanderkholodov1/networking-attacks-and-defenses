@@ -1,0 +1,38 @@
+### PC1> show ip
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 10.0.10.11/24
+GATEWAY     : 10.0.10.1
+DNS         : 10.0.10.1  
+DHCP SERVER : 10.0.10.1
+DHCP LEASE  : 6715, 7200/3600/6300
+MAC         : 00:50:79:66:68:00
+LPORT       : 10040
+RHOST:PORT  : 127.0.0.1:10041
+MTU:        : 1500
+
+PC1>
+
+### PC1> show arp (antes)
+show arp
+
+0c:e4:57:77:80:0a  10.0.10.1 expires in 117 seconds 
+
+PC1>
+
+### SW1# show ip arp 10.0.10.11 (antes)
+show ip arp 10.0.10.11
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  10.0.10.11              0   0050.7966.6800  ARPA   Vlan10
+SW1#
+
+### SW1# show interfaces Vlan10 | include bia (MAC del gateway)
+show interfaces Vlan10 | include bia
+  Hardware is Ethernet SVI, address is 0ce4.5777.800a (bia 0ce4.5777.800a)
+SW1#
+
+### kali$ ip link show eth0 (MAC de Kali)
+2: eth0: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP mode DEFAULT group default qlen 1000
+    link/ether 00:50:56:00:10:66 brd ff:ff:ff:ff:ff:ff
+[rc=0]

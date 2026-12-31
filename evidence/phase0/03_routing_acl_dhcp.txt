@@ -1,0 +1,56 @@
+### Kali: ping a SRV20 (debe ser filtrado por la ACL)
+PING 10.0.20.11 (10.0.20.11) 56(84) bytes of data.
+From 10.0.10.1 icmp_seq=1 Packet filtered
+From 10.0.10.1 icmp_seq=2 Packet filtered
+From 10.0.10.1 icmp_seq=3 Packet filtered
+
+--- 10.0.20.11 ping statistics ---
+3 packets transmitted, 0 received, +3 errors, 100% packet loss, time 2001ms
+
+[rc=1]
+
+### PC1: ping a SRV20 (autorizado)
+ping 10.0.20.11 -c 3
+10.0.20.11 icmp_seq=1 timeout
+10.0.20.11 icmp_seq=2 timeout
+84 bytes from 10.0.20.11 icmp_seq=3 ttl=63 time=13.374 ms
+
+PC1>
+
+### show ip route connected
+show ip route connected
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area 
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+
+Gateway of last resort is not set
+
+      10.0.0.0/8 is variably subnetted, 4 subnets, 2 masks
+C        10.0.10.0/24 is directly connected, Vlan10
+L        10.0.10.1/32 is directly connected, Vlan10
+C        10.0.20.0/24 is directly connected, Vlan20
+L        10.0.20.1/32 is directly connected, Vlan20
+SW1#
+
+### show ip access-lists POLITICA_VLAN10
+show ip access-lists POLITICA_VLAN10
+Extended IP access list POLITICA_VLAN10
+    10 permit ip 10.0.10.0 0.0.0.63 10.0.20.0 0.0.0.255 (6 matches)
+    20 deny ip any 10.0.20.0 0.0.0.255 (6 matches)
+    30 permit ip any any (28 matches)
+SW1#
+
+### show ip dhcp binding
+show ip dhcp binding
+Bindings from all pools not associated with VRF:
+IP address      Client-ID/ 		Lease expiration 	Type       State      Interface
+		Hardware address/
+		User name
+10.0.10.11       0100.5079.6668.00       Nov 28 2026 11:29 PM    Automatic  Active     Vlan10
+SW1#

@@ -1,0 +1,39 @@
+### Configuracion DAI aplicada (errores)
+ninguno
+
+### PC1> clear ip
+clear ip
+IPv4 address/mask, gateway, DNS, and DHCP cleared
+
+PC1>
+
+### PC1> ip dhcp
+ip dhcp
+DORA IP 10.0.10.11/24 GW 10.0.10.1
+
+PC1>
+
+### SW1# show ip dhcp snooping binding
+show ip dhcp snooping binding
+MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+------------------  ---------------  ----------  -------------  ----  --------------------
+00:50:79:66:68:00   10.0.10.11       7194        dhcp-snooping   10    GigabitEthernet0/0
+Total number of bindings: 1
+
+SW1#
+
+### SW1# show ip arp inspection vlan 10
+show ip arp inspection vlan 10
+
+Source Mac Validation      : Disabled
+Destination Mac Validation : Disabled
+IP Address Validation      : Disabled
+
+ Vlan     Configuration    Operation   ACL Match          Static ACL
+ ----     -------------    ---------   ---------          ----------
+   10     Enabled          Active                         
+
+ Vlan     ACL Logging      DHCP Logging      Probe Logging
+ ----     -----------      ------------      -------------
+   10     Deny             Deny              Off          
+SW1#

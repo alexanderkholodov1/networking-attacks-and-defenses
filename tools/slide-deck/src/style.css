@@ -1,0 +1,841 @@
+/* ============ Identidad: los colores de las VLAN son el sistema de color ============ */
+:root,[data-theme=dark]{
+  --bg0:#090a20;--bg1:#12144a;--glow:rgba(96,98,255,.30);--glow2:rgba(255,181,71,.07);
+  --ink:#eeecff;--mut:#b0b3e0;--faint:#7d81b6;--line:rgba(160,165,255,.18);
+  --ind:#8b8bff;--ind2:#5b5bf0;--amb:#ffb547;--tur:#2dd4bf;--cor:#ff6f61;--grn:#4ade80;
+  --glass:rgba(34,36,98,.46);--glassb:rgba(170,175,255,.22);--glassh:rgba(255,255,255,.06);
+  --node:#1a1c55;--nodeb:rgba(170,175,255,.42);--wire:rgba(150,155,240,.40);
+  --z10:rgba(110,110,255,.10);--z20:rgba(45,212,191,.09);
+  --term:#070818;--termb:rgba(150,155,240,.24);--tink:#dcdeff;--tdim:#8589c0;
+  --shadow:0 30px 60px -20px rgba(0,0,0,.55),0 10px 20px -10px rgba(0,0,0,.4);
+  --grid:rgba(150,155,255,.06);
+}
+[data-theme=light]{
+  --bg0:#fbf8f3;--bg1:#efeaf9;--glow:rgba(170,160,255,.30);--glow2:rgba(255,190,110,.12);
+  --ink:#1b1842;--mut:#504d80;--faint:#8380ad;--line:rgba(60,50,150,.15);
+  --ind:#4b40d6;--ind2:#3b30c4;--amb:#b86500;--tur:#0b8478;--cor:#d43c2b;--grn:#12803a;
+  --glass:rgba(255,255,255,.62);--glassb:rgba(90,80,190,.18);--glassh:rgba(255,255,255,.7);
+  --node:#ffffff;--nodeb:rgba(80,70,190,.34);--wire:rgba(80,70,190,.32);
+  --z10:rgba(75,64,214,.07);--z20:rgba(11,143,132,.08);
+  --term:#14163a;--termb:rgba(60,50,150,.25);--tink:#e6e7ff;--tdim:#9599cc;
+  --shadow:0 30px 60px -24px rgba(40,30,120,.26),0 10px 20px -12px rgba(40,30,120,.16);
+  --grid:rgba(80,70,190,.05);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+/* sizes in rem: they grow with the browser zoom */
+html{font-size:20px;scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{background:var(--bg0);color:var(--ink);font-family:"Segoe UI",system-ui,sans-serif;font-size:1.3rem;line-height:1.5;transition:background .5s,color .5s;
+  background-image:radial-gradient(ellipse 80% 50% at 50% 0%,var(--glow),transparent 70%),linear-gradient(180deg,var(--bg1),var(--bg0) 40rem)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:3.2rem 3.2rem}
+
+/* ============ secciones ============ */
+section{min-height:100vh;padding:5rem 4rem 4.5rem;scroll-snap-align:start;position:relative;border-bottom:1px solid var(--line);
+  background:radial-gradient(ellipse 60% 50% at 50% 45%,var(--glow),transparent 75%)}
+section:nth-of-type(even){background:radial-gradient(ellipse 55% 45% at 25% 60%,var(--glow),transparent 75%),radial-gradient(ellipse 40% 35% at 85% 20%,var(--glow2),transparent 70%)}
+.in{max-width:84rem;margin:0 auto}
+.hd{display:flex;align-items:baseline;gap:1.2rem;flex-wrap:wrap;margin-bottom:2rem}
+.hd .n{font:600 1.3rem "Cascadia Mono",Consolas,monospace;color:var(--amb)}
+.hd h2{font:600 3.2rem/1.05 Bahnschrift,"Segoe UI",sans-serif;letter-spacing:-.01em}
+.who{margin-left:auto;display:inline-flex;align-items:center;gap:.5rem;padding:.25rem .9rem;border-radius:99px;border:1px solid var(--glassb);background:var(--glass);font-size:1rem;color:var(--mut)}
+.who i{width:.6rem;height:.6rem;border-radius:50%;background:var(--amb)}
+h1{font:600 5rem/1 Bahnschrift,"Segoe UI",sans-serif;letter-spacing:-.02em}
+h3{font:600 1.9rem/1.15 Bahnschrift,"Segoe UI",sans-serif;margin-bottom:.6rem}
+h4{font:600 1.45rem/1.2 Bahnschrift,"Segoe UI",sans-serif;margin-bottom:.4rem}
+p{margin-bottom:.8rem}
+.lead{font-size:1.6rem;line-height:1.4;color:var(--mut)}
+.s{font-size:1.05rem;color:var(--mut)}
+.k{font-family:"Cascadia Mono",Consolas,monospace;font-size:.92em}
+b{font-weight:600}
+.c-ind{color:var(--ind)}.c-amb{color:var(--amb)}.c-tur{color:var(--tur)}.c-cor{color:var(--cor)}.c-grn{color:var(--grn)}.c-mut{color:var(--mut)}
+.tag{font:600 1rem "Cascadia Mono",Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--amb);display:block;margin-bottom:.5rem}
+.tag.cor{color:var(--cor)}.tag.grn{color:var(--grn)}.tag.tur{color:var(--tur)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start}
+.cols.w{grid-template-columns:1.15fr 1fr}
+.cols>*{min-width:0}
+.blk{margin-top:3rem}
+.hr{height:1px;background:var(--line);margin:3rem 0}
+@media (max-width:1100px){.cols,.cols.w{grid-template-columns:1fr}section{padding:4rem 1.6rem}}
+
+/* vidrio */
+.glass{background:linear-gradient(160deg,var(--glassh),transparent 40%),var(--glass);border:1px solid var(--glassb);border-radius:1.2rem;box-shadow:var(--shadow)}
+.pad{padding:1.4rem 1.7rem}
+.analog{padding:1.1rem 1.4rem;border-left:4px solid var(--amb);border-radius:.6rem;background:var(--glass)}
+.analog.g{border-left-color:var(--grn)}
+
+/* explained terms (hover or tap) */
+dfn{font-style:normal;border-bottom:2px dotted var(--amb);cursor:help;transition:background .2s}
+dfn:hover,dfn.on{background:rgba(255,181,71,.16)}
+#tip{position:fixed;z-index:60;max-width:26rem;padding:.9rem 1.1rem;border-radius:.8rem;background:var(--term);color:var(--tink);border:1px solid var(--termb);box-shadow:var(--shadow);font-size:1.05rem;line-height:1.45;pointer-events:none;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s}
+#tip.on{opacity:1;transform:none}
+#tip b{color:#ffc766;display:block;font:600 1.2rem Bahnschrift,"Segoe UI",sans-serif;margin-bottom:.2rem}
+#tip .src{display:block;margin-top:.4rem;color:var(--tdim);font-size:.9rem}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;gap:.5rem;font:600 1.05rem "Segoe UI",sans-serif;padding:.5rem 1.1rem;border-radius:.7rem;border:1px solid var(--glassb);background:var(--glass);color:var(--ink);cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
+.btn:hover{border-color:var(--amb);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn.on{background:var(--amb);color:#1b1200;border-color:var(--amb)}
+.btn.cor.on{background:var(--cor);border-color:var(--cor);color:#fff}
+.btn.grn.on{background:var(--grn);border-color:var(--grn);color:#062010}
+.btn svg{width:1rem;height:1rem}
+.bar{display:flex;gap:.6rem;flex-wrap:wrap;margin:.8rem 0}
+
+/* terminal (salida real) */
+.term{background:var(--term);border:1px solid var(--termb);border-radius:.9rem;box-shadow:var(--shadow);overflow:hidden;cursor:zoom-in;color:var(--tink);margin:.8rem 0}
+.term .tb{display:flex;align-items:center;gap:.5rem;padding:.45rem .9rem;border-bottom:1px solid rgba(255,255,255,.07);font-size:.9rem;color:var(--tdim)}
+.term .tb i{width:.55rem;height:.55rem;border-radius:50%;background:#3a3d74;display:inline-block}
+.term .tb span{margin-left:.3rem}
+.term pre{font:1.02rem/1.45 "Cascadia Mono",Consolas,monospace;padding:.7rem 1rem .8rem;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--tink)}
+.term pre .h{color:#ffc766;font-weight:600}
+.term pre .g{color:#6ee7a0;font-weight:600}
+.term pre .r{color:#ff8f84;font-weight:600}
+.term pre .m{color:var(--tdim)}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;margin:1rem 0}
+.nums>div{padding:1rem 1.2rem}
+.nums .v{font:600 2.6rem/1 Bahnschrift,"Segoe UI",sans-serif}
+.nums .l{font-size:1rem;color:var(--mut);margin-top:.4rem}
+
+/* tarjetas que giran */
+.flip{perspective:1600px;cursor:pointer;min-height:18rem;position:relative}
+.flip .fi{position:relative;width:100%;height:100%;min-height:inherit;transition:transform .8s cubic-bezier(.3,.9,.25,1);transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.flip .fa,.flip .fb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:1.3rem 1.4rem;display:flex;flex-direction:column;gap:.5rem;border-radius:1.2rem;border:1px solid var(--glassb);box-shadow:var(--shadow);
+  background:linear-gradient(160deg,var(--glassh),transparent 40%),var(--node)}
+.flip .fb{transform:rotateY(180deg)}
+.flip:hover .fa,.flip:hover .fb{border-color:var(--amb)}
+.flip .turn{margin-top:auto;font-size:.9rem;color:var(--faint);display:flex;align-items:center;gap:.4rem}
+.flip .turn::before{content:"↻";font-size:1.1rem;color:var(--amb)}
+.flip .big{font:600 2rem/1.05 Bahnschrift,"Segoe UI",sans-serif}
+.flip .sub{font-size:1.05rem;color:var(--mut)}
+.flip .fb p{font-size:1.08rem;line-height:1.45;margin:0}
+.flip.x .fb{border-color:var(--cor)}
+.flip.ok .fb{border-color:var(--grn)}
+.stamp{align-self:flex-start;font:600 .85rem "Cascadia Mono",Consolas,monospace;padding:.15rem .6rem;border-radius:.4rem;border:2px solid currentColor}
+
+/* topology */
+svg text{font-family:"Segoe UI",sans-serif}
+.nd rect.b{fill:var(--node);stroke:var(--nodeb);stroke-width:2.5;transition:stroke-width .2s}
+.nd .l{fill:var(--ink);font:600 30px Bahnschrift,"Segoe UI",sans-serif}
+.nd .ip{fill:var(--mut);font:21px "Cascadia Mono",Consolas,monospace}
+.nd{cursor:pointer}
+.nd:hover rect.b,.nd.sel rect.b{stroke-width:5}
+.nd.kali rect.b{stroke:var(--cor)}.nd.srv rect.b{stroke:var(--tur)}.nd.pc rect.b{stroke:var(--ind)}
+.wire{fill:none;stroke:var(--wire);stroke-width:6;stroke-linecap:round}
+.trace{fill:none;stroke-width:5;stroke-linecap:round;stroke-dasharray:3 13;opacity:.85}
+.pkt{filter:drop-shadow(0 0 8px currentColor)}
+.zone{stroke-width:2;stroke-dasharray:8 8}
+.zl{font:600 21px "Segoe UI",sans-serif;letter-spacing:.08em}
+.lbl{font:600 22px "Segoe UI",sans-serif;paint-order:stroke;stroke:var(--bg0);stroke-width:6px;stroke-linejoin:round}
+.mapa{position:relative;aspect-ratio:1000/660}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.mapa svg.capa{pointer-events:none}
+.mapbox{padding:1rem 1rem .6rem}
+.mapbox .bar{margin:.2rem 0 .4rem}
+.info{min-height:3.2rem;font-size:1.02rem;color:var(--mut);padding:.4rem .4rem 0}
+.info b{color:var(--ink)}
+
+/* lightbox, index, controls */
+.ov{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(5,6,20,.88);padding:3vh 3vw}
+.ov.on{display:flex}
+#lb{cursor:zoom-out}
+#lb .term{cursor:zoom-out;max-width:94vw;max-height:94vh;overflow:auto}
+#lb .term pre{font-size:1.5rem}
+#lb img{max-width:94vw;max-height:92vh;border-radius:.8rem}
+#ix .box{width:min(60rem,92vw);max-height:90vh;overflow:auto;padding:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:.3rem 1.2rem;background:var(--bg0);border:1px solid var(--glassb);border-radius:1rem}
+#ix a{display:flex;gap:.8rem;align-items:baseline;padding:.5rem .7rem;border-radius:.6rem;color:var(--ink);text-decoration:none;font-size:1.1rem;cursor:pointer}
+#ix a:hover{background:var(--glass)}
+#ix a .k{color:var(--amb)}
+#ix a .w{margin-left:auto;color:var(--mut);font-size:.85em}
+#ctl{position:fixed;top:.8rem;right:.8rem;display:flex;gap:.4rem;z-index:80}
+#ctl button{width:2.3rem;height:2.3rem;border-radius:.7rem;border:1px solid var(--glassb);background:var(--glass);color:var(--ink);cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(6px)}
+#ctl svg{width:1.1rem;height:1.1rem}
+#dots{position:fixed;right:1rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.5rem;z-index:70}
+#dots a{width:.55rem;height:.55rem;border-radius:50%;background:var(--line);cursor:pointer;transition:.3s}
+#dots a.on{background:var(--amb);height:1.4rem;border-radius:.3rem}
+.shot{max-width:100%;border-radius:.9rem;box-shadow:var(--shadow);border:1px solid var(--glassb);cursor:zoom-in;display:block}
+
+html.paused *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ============ 1 Portada ============ */
+#s1{display:flex;align-items:center}
+#s1 .in{display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:3rem;width:100%}
+#s1 h1 em{font-style:normal;background:linear-gradient(90deg,var(--ind),var(--tur));-webkit-background-clip:text;background-clip:text;color:transparent}
+#s1 .people{margin-top:2.4rem;display:flex;gap:2.6rem;flex-wrap:wrap}
+#s1 .people b{display:block;font:600 1.7rem Bahnschrift,"Segoe UI",sans-serif}
+#s1 .people span{font:1.05rem "Cascadia Mono",Consolas,monospace;color:var(--mut)}
+#s1 .meta{margin-top:1.8rem;color:var(--mut);border-top:1px solid var(--line);padding-top:1rem}
+#s1 .hint{margin-top:1.6rem;font-size:1rem;color:var(--faint)}
+.sw-art{width:100%;filter:drop-shadow(0 50px 60px rgba(0,0,0,.35))}
+.led{animation:led 2.4s ease-in-out infinite}
+@keyframes led{0%,100%{opacity:.25}50%{opacity:1}}
+.breath{animation:breath 5s ease-in-out infinite}
+@keyframes breath{0%,100%{opacity:.45}50%{opacity:.9}}
+.port{cursor:pointer}
+.port:hover rect{stroke:var(--amb)}
+
+/* ============ 2 Capa 2 ============ */
+.osi{display:flex;flex-direction:column;gap:.45rem}
+.osi button{all:unset;cursor:pointer;padding:.65rem 1rem;border-radius:.7rem;border:1px solid var(--line);font-size:1.15rem;color:var(--mut);display:grid;grid-template-columns:2rem 1fr auto;gap:.6rem;transition:.3s}
+.osi button .e{font-size:.95rem;color:var(--faint)}
+.osi button:hover{border-color:var(--glassb);background:var(--glass)}
+.osi button.on{color:var(--ink);border-color:var(--amb);background:linear-gradient(90deg,rgba(255,181,71,.18),transparent);box-shadow:0 0 30px -8px rgba(255,181,71,.5)}
+.osi button.l2{font-weight:600}
+.osidesc{min-height:7rem}
+.lab{display:grid;grid-template-columns:1.3fr 1fr;gap:1.6rem;align-items:start}
+.lab>*{min-width:0}
+.mt{width:100%;border-collapse:collapse;font:1.05rem "Cascadia Mono",Consolas,monospace}
+.mt th{color:var(--faint);font-weight:400;text-align:left;padding:.3rem .4rem;border-bottom:1px solid var(--line)}
+.mt td{padding:.35rem .4rem;border-bottom:1px solid var(--line)}
+.mt tr.new td{animation:flash 1.2s ease}
+@keyframes flash{0%{background:rgba(255,181,71,.45)}100%{background:transparent}}
+.mt .empty td{color:var(--faint);font-family:"Segoe UI",sans-serif}
+.hostbtn{cursor:pointer}
+.hostbtn:hover rect{stroke:var(--amb);stroke-width:4}
+.acr{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1rem}
+.acr .flip{min-height:21rem}
+.acr .say{font-size:1.15rem;font-style:italic}
+
+/* ============ 3 Amenazas ============ */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.threat{padding:1.4rem 1.5rem;display:flex;flex-direction:column;gap:.5rem}
+.threat .v{font:600 2.5rem Bahnschrift,"Segoe UI",sans-serif;color:var(--amb)}
+.threat svg{width:100%;height:12rem}
+@media (max-width:1100px){.three,.acr{grid-template-columns:1fr}}
+
+/* ============ 4 Propuesta ============ */
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
+.cards .flip{min-height:24rem}
+.cards .no{font:1rem "Cascadia Mono",Consolas,monospace;color:var(--faint)}
+.cards .nm{font:600 1.5rem/1.1 Bahnschrift,"Segoe UI",sans-serif}
+.cards .verb{margin-top:auto;font:600 1.7rem Bahnschrift,"Segoe UI",sans-serif;color:var(--amb)}
+@media (max-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}}
+.quote{display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:start;margin-top:1.8rem}
+.quote .qm{font:600 4.5rem/.8 Georgia,serif;color:var(--amb)}
+
+/* ============ 5 Arquitectura ============ */
+.arch{width:100%;height:auto}
+.box{fill:var(--glass);stroke:var(--glassb);stroke-width:2}
+.box.hi{stroke:var(--ind)}
+.bt{fill:var(--ink);font:600 28px Bahnschrift,"Segoe UI",sans-serif}
+.bs{fill:var(--mut);font:22px "Segoe UI",sans-serif}
+.bk{fill:var(--mut);font:20px "Cascadia Mono",Consolas,monospace}
+.part{cursor:pointer;transition:opacity .3s}
+.part:hover .box{stroke:var(--amb);stroke-width:3.5}
+.arch.focus .part{opacity:.28}
+.arch.focus .part.sel{opacity:1}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.8rem;margin-top:1.2rem}
+.parts .glass{padding:1rem 1.2rem;cursor:pointer;transition:border-color .2s}
+.parts .glass:hover,.parts .glass.sel{border-color:var(--amb)}
+.parts h4{font-size:1.2rem}
+.parts p{font-size:1.02rem;margin:0;color:var(--mut)}
+
+/* ============ 6 Camino ============ */
+.tl{position:relative;padding-left:3.2rem}
+.tl::before{content:"";position:absolute;left:1.05rem;top:.5rem;bottom:.5rem;width:3px;background:linear-gradient(var(--ind),var(--cor) 30%,var(--grn) 55%,var(--grn))}
+.st{position:relative;margin-bottom:2.6rem}
+.st .dotn{position:absolute;left:-3.2rem;top:.1rem;width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;font:600 1.1rem "Cascadia Mono",Consolas,monospace;background:var(--node);border:2px solid var(--ind)}
+.st.bad .dotn{border-color:var(--cor);color:var(--cor)}
+.st.ok .dotn{border-color:var(--grn);color:var(--grn)}
+
+/* ============ 8 Methodology ============ */
+.checks{width:100%;border-collapse:collapse}
+.checks td{padding:.38rem .5rem;border-bottom:1px solid var(--line);font-size:1.08rem}
+.checks td:first-child{font:600 1rem "Cascadia Mono",Consolas,monospace;width:3.4rem}
+.checks tr{cursor:help;transition:background .2s}
+.checks tr:hover{background:var(--glass)}
+.cyc{width:100%;height:auto}
+.cyc .st0{cursor:pointer}
+.cyc .st0 rect{fill:var(--glass);stroke:var(--glassb);stroke-width:2;transition:.3s}
+.cyc .st0 text{fill:var(--ink);font:600 26px Bahnschrift,"Segoe UI",sans-serif}
+.cyc .st0 .sn{fill:var(--amb);font:600 22px "Cascadia Mono",Consolas,monospace}
+.cyc .st0:hover rect,.cyc .st0.act rect{stroke:var(--amb);stroke-width:4}
+.cyc .st0.key rect{stroke:var(--grn)}
+
+/* ============ 12 Resultados ============ */
+.rrow{display:grid;grid-template-columns:14rem 1fr;gap:1.2rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line)}
+.rrow .nm{font:600 1.5rem/1.1 Bahnschrift,"Segoe UI",sans-serif}
+.rrow .nm small{display:block;font:1rem "Segoe UI",sans-serif;color:var(--mut);margin-top:.2rem}
+.brow{display:grid;grid-template-columns:7rem 1fr 6rem;gap:.8rem;align-items:center;font-size:1rem;color:var(--mut);margin:.25rem 0}
+.track{height:1.2rem;border-radius:.6rem;background:var(--line);overflow:hidden}
+.fill{height:100%;border-radius:.6rem;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.brow .v{font:600 1.1rem "Cascadia Mono",Consolas,monospace;color:var(--ink)}
+.cost{font-size:1rem;color:var(--mut)}
+.recs{display:flex;flex-direction:column;gap:.8rem}
+.rec{padding:.9rem 1.2rem;display:grid;grid-template-columns:2rem 1fr;gap:.5rem}
+.rec .i{font:600 1.2rem "Cascadia Mono",Consolas,monospace;color:var(--grn)}
+.rec small{display:block;color:var(--mut);font-size:1rem}
+
+/* ============ 13 Reproducible ============ */
+.row{display:grid;grid-template-columns:9rem 1fr;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
+.row .f{font:600 1.2rem "Cascadia Mono",Consolas,monospace;color:var(--amb)}
+.row small{display:block;color:var(--mut);font-size:1rem}
+.s45{display:grid;grid-template-columns:2.4rem 1fr;gap:.6rem;padding:.8rem 1.1rem;margin-bottom:.6rem}
+.s45 .i{font:600 1.5rem Bahnschrift,"Segoe UI",sans-serif;color:var(--ind)}
+.s45 code{display:block;font:.95rem "Cascadia Mono",Consolas,monospace;color:var(--mut)}
+
+/* ============ 14 ============ */
+#s14{display:flex;align-items:center;justify-content:center;text-align:center}
+#s14 h1{font-size:7rem}
+
+/* ============ secciones de varias pantallas ============ */
+section.multi{padding:0;scroll-snap-align:none}
+.scr{min-height:100vh;padding:3.6rem 4rem 2.6rem;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center}
+.scr>.in{width:100%}
+@media (max-width:1100px){.scr{padding:3rem 1.6rem 2rem}.lab{grid-template-columns:1fr}}
+
+/* labels that travel with a packet */
+.plb{font:600 17px "Segoe UI",sans-serif;paint-order:stroke;stroke:var(--bg0);stroke-width:5px;stroke-linejoin:round;pointer-events:none}
+.plb.big{font-size:22px;stroke-width:6px}
+
+/* ============ 2 trama ============ */
+.frame{display:flex;gap:.35rem;margin:1.4rem 0 .4rem;font-family:"Cascadia Mono",Consolas,monospace}
+.fld{border-radius:.7rem;padding:.7rem .8rem;border:2px solid var(--glassb);background:var(--glass);display:flex;flex-direction:column;gap:.15rem;min-width:0;cursor:help;transition:flex .6s cubic-bezier(.3,.9,.25,1),opacity .4s,padding .6s,border-color .3s,box-shadow .3s;overflow:hidden;white-space:nowrap}
+.fld .fn{font:600 .95rem "Segoe UI",sans-serif;color:var(--mut)}
+.fld .fv{font-size:1.15rem;color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.fld .fz{font-size:.85rem;color:var(--faint)}
+.f-dst,.f-src{flex:6}.f-typ{flex:2.6}.f-pay{flex:7}.f-fcs{flex:1.8}
+.f-dst,.f-src{border-color:var(--amb)}
+.f-tag{flex:0;padding-left:0;padding-right:0;opacity:0;border-color:var(--tur);border-width:0}
+.frame.tagged .f-tag{flex:4.8;padding:.7rem .8rem;opacity:1;border-width:2px}
+.frame.tagged .f-tag .fv{color:var(--tur)}
+.frame[data-hl] .fld{opacity:.35}
+.frame[data-hl=dst] .f-dst,.frame[data-hl=src] .f-src,.frame[data-hl=tag] .f-tag{opacity:1;box-shadow:0 0 0 3px var(--amb),0 0 30px -4px var(--amb)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1rem 0}
+.fact{padding:1rem 1.2rem;cursor:pointer;transition:border-color .2s,transform .2s}
+.fact:hover{border-color:var(--amb);transform:translateY(-2px)}
+.fact .fk{font:600 1.35rem/1.15 Bahnschrift,"Segoe UI",sans-serif;margin-bottom:.4rem}
+.fact p{font-size:1.05rem;margin:0 0 .5rem;color:var(--mut)}
+.fact .to{font-size:.95rem;color:var(--cor)}
+.hdr{display:grid;grid-template-columns:1fr 1fr .8fr;gap:.4rem;font-family:"Cascadia Mono",Consolas,monospace;margin:.4rem 0 .2rem}
+.hdr div{border:1px solid var(--glassb);border-radius:.5rem;padding:.35rem .6rem;background:var(--glass)}
+.hdr span{display:block;font:600 .8rem "Segoe UI",sans-serif;color:var(--faint)}
+.hdr b{font-size:1rem;color:var(--amb)}
+.hdr.fl div{animation:flash 1.2s ease}
+.rules{margin:.6rem 0 .6rem 1.3rem;font-size:1.05rem;color:var(--mut)}
+.rules li{margin:.3rem 0}
+.protos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:1rem}
+.proto{padding:1.3rem 1.4rem;display:flex;flex-direction:column;gap:.6rem}
+.proto .ph{display:flex;justify-content:space-between;align-items:baseline}
+.proto .big{font:600 2.4rem/1 Bahnschrift,"Segoe UI",sans-serif}
+.proto .sub{font-size:1.05rem;color:var(--mut)}
+.proto .sub b{color:var(--amb)}
+.msg{border-radius:.9rem;padding:.6rem .9rem;font-size:1.08rem;background:var(--node);border:1px solid var(--glassb)}
+.msg .from{display:block;font-size:.85rem;color:var(--faint);margin-bottom:.15rem}
+.msg.a{margin-left:1.6rem;border-color:var(--grn)}
+.trust{margin-top:auto;padding:.6rem .9rem;border-radius:.7rem;border:1px solid var(--cor);color:var(--cor);font-weight:600;font-size:1.05rem}
+@media (max-width:1100px){.facts,.protos{grid-template-columns:1fr}.frame{flex-wrap:wrap}.fld{flex-basis:30%!important}}
+
+/* ============ 3 escenario, amenazas y nombres ============ */
+.scene{display:grid;grid-template-columns:15rem 1fr;gap:1.6rem;align-items:center;padding:1rem 1.6rem;margin-bottom:1.4rem}
+.scene svg{width:100%}
+.plug{stroke-dasharray:400;animation:plug 3s ease-in-out infinite}
+@keyframes plug{0%{stroke-dashoffset:400}40%,100%{stroke-dashoffset:0}}
+.threat .cap{min-height:3.4em;font-size:1.05rem;line-height:1.4;color:var(--ink);border-top:1px solid var(--line);padding-top:.6rem}
+.threat .cap.fl{animation:capin .5s ease}
+@keyframes capin{from{opacity:0;transform:translateY(6px)}}
+.threat svg{height:13rem}
+.threat::after{content:"";display:block;margin:.4rem auto -1.4rem;width:0;height:1.6rem;border-left:3px dashed var(--amb);opacity:.7}
+.names{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.nmc{display:flex;flex-direction:column;align-items:center}
+.conn{display:block;width:0;height:5rem;border-left:3px dashed var(--amb);transform-origin:top;transform:scaleY(0);transition:transform .9s ease}
+.nmp{padding:1.3rem 1.5rem;width:100%;opacity:0;transform:translateY(1.6rem) scale(.96);filter:blur(6px);transition:opacity .8s,transform .8s,filter .8s;transition-delay:.7s}
+.nmp h3{font-size:2.3rem;color:var(--cor)}
+.nmp p{font-size:1.08rem}
+.nmp .def{color:var(--grn);font-weight:600}
+.names.in .conn{transform:none}
+.names.in .nmp{opacity:1;transform:none;filter:none}
+.names .nmc:nth-child(2) .conn{transition-delay:.25s}.names .nmc:nth-child(2) .nmp{transition-delay:.95s}
+.names .nmc:nth-child(3) .conn{transition-delay:.5s}.names .nmc:nth-child(3) .nmp{transition-delay:1.2s}
+@media (max-width:1100px){.names{grid-template-columns:1fr}.scene{grid-template-columns:1fr}}
+
+/* ============ 4 embudo ============ */
+.cols.w4{grid-template-columns:1fr 1.15fr}
+.funnel{display:flex;flex-direction:column;gap:.6rem}
+.fr{display:grid;grid-template-columns:2rem 1fr;gap:.2rem .8rem;padding:.75rem 1.1rem;border-radius:1rem;border:1px solid var(--glassb);background:var(--glass)}
+.fr .no{font:600 1.1rem "Cascadia Mono",Consolas,monospace;color:var(--faint);grid-row:span 2}
+.fr .nm span{position:relative;font:600 1.35rem/1.15 Bahnschrift,"Segoe UI",sans-serif}
+.fr .nm small{margin-left:.6rem;color:var(--mut);font-size:.95rem}
+.fr .why{font-size:1rem;color:var(--mut)}
+.fr.out{opacity:.6}
+.fr.out .nm span::after{content:"";position:absolute;left:-.2rem;right:-.2rem;top:55%;height:3px;background:var(--cor);border-radius:2px}
+.fr.out .why{color:var(--cor)}
+.fr.keep{border-color:var(--grn)}
+.fr.keep .why b{color:var(--amb);font-size:1.15rem}
+.kept{position:relative;display:flex;flex-direction:column;gap:.6rem;padding:.6rem;border:2px solid var(--grn);border-radius:1.3rem;box-shadow:0 0 40px -10px var(--grn)}
+.klabel{position:absolute;right:1rem;top:-.85rem;background:var(--bg0);color:var(--grn);font:600 1rem "Cascadia Mono",Consolas,monospace;padding:0 .5rem;letter-spacing:.1em;text-transform:uppercase}
+.funnel.go .fr{animation:frin .5s calc(var(--i) * .15s) both}
+.funnel.go .fr.out{animation:frin .5s calc(var(--i) * .15s) both,dim .6s 1.6s both}
+.funnel.go .fr.out .nm span::after{animation:strike .5s 1.3s both}
+.funnel.go .fr .why{animation:fadein .5s 1.6s both}
+.funnel.go .fr.keep{animation:frin .5s calc(var(--i) * .15s) both,keep .6s 2.2s both}
+.funnel.go .kept{animation:kept .7s 2.2s both}
+.funnel.go .klabel{animation:fadein .5s 2.6s both}
+@keyframes frin{from{opacity:0;transform:translateX(-1.5rem)}}
+@keyframes dim{from{opacity:1}}
+@keyframes strike{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}
+@keyframes fadein{from{opacity:0}}
+@keyframes keep{from{border-color:var(--glassb)}}
+@keyframes kept{from{border-color:transparent;box-shadow:none}}
+
+/* make each screen fit: height caps, never font sizes in vh */
+.arch{max-height:calc(100vh - 13rem)}
+.st .shot{max-height:22rem;width:auto}
+#s8 .checks td{padding:.22rem .5rem;font-size:1rem}
+#s8 .cyc{max-height:24rem}
+#s8 h3{font-size:1.6rem}
+.scene{grid-template-columns:19rem 1fr}
+
+/* 2 · simple frame and notes below */
+.frame{margin:2rem 0 0}
+.fld{padding:1rem 1.1rem;cursor:help}
+.fld .fn{font-size:1.05rem}
+.fld .fv{font-size:1.5rem}
+.f-dst,.f-src{flex:5}.f-tag{flex:1.6;opacity:1;border:2px dashed var(--tur);padding:1rem 1.1rem}.f-tag .fv{color:var(--tur)}.f-typ{flex:2}.f-pay{flex:3.4}
+.notes{display:flex;gap:.35rem;margin-top:.3rem}
+.note{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:2.2rem;position:relative}
+.note::before{content:"";position:absolute;top:0;left:50%;height:1.9rem;border-left:3px dashed var(--cor)}
+.note b{font:600 1.5rem Bahnschrift,"Segoe UI",sans-serif;color:var(--cor)}
+.note span{font-size:1.05rem;color:var(--mut)}
+.n-dst,.n-src{flex:5}.n-tag{flex:1.6}.notes::after{content:"";flex:5.4}
+.n-tag b{color:var(--tur)}.n-tag::before{border-color:var(--tur)}
+.acr .what{font:600 1.5rem Bahnschrift,"Segoe UI",sans-serif;margin-top:.6rem}
+.acr .say{margin-top:.6rem}
+.acr .fb{justify-content:center;align-items:flex-start}
+.acr .what2{font:600 1.9rem/1.2 Bahnschrift,"Segoe UI",sans-serif!important}
+.acr .fb .c-cor{font-size:1.3rem!important}
+@media (max-width:1100px){.notes{flex-direction:column}.notes::after{display:none}.note{align-items:flex-start;text-align:left;padding:0 0 0 1rem}.note::before{display:none}}
+.acr .fa svg{width:100%;height:9.5rem;margin:.4rem 0}
+.acr .fa .what{font-size:1.3rem;margin-top:0}
+.acr .flip{min-height:24rem}
+section:not(.multi){padding:3.6rem 4rem 2.6rem}
+.st .shot{max-height:17rem}
+.st{margin-bottom:1.6rem}
+#s6 .term pre{font-size:.95rem}
+.n-tag{flex:2.4}.f-tag{flex:2.4}
+.notes .note::before{transform:scaleY(0);transform-origin:top;transition:transform .7s ease}
+.notes .note b,.notes .note span{opacity:0;transform:translateY(.8rem);filter:blur(4px);transition:opacity .7s .6s,transform .7s .6s,filter .7s .6s}
+.notes.in .note::before{transform:none}
+.notes.in .note b,.notes.in .note span{opacity:1;transform:none;filter:none}
+.notes .n-src::before{transition-delay:.25s}.notes .n-src b,.notes .n-src span{transition-delay:.85s}
+.notes .n-tag::before{transition-delay:.5s}.notes .n-tag b,.notes .n-tag span{transition-delay:1.1s}
+#s6 .st .shot{max-height:13rem}
+#s8 .checks tbody{display:grid;grid-template-columns:1fr 1fr;column-gap:1.4rem}
+#s8 .checks tr{display:flex;border-bottom:1px solid var(--line)}
+#s8 .checks td{border:0}
+#s6 h3{font-size:1.6rem}
+#s6 .st{margin-bottom:1.1rem}
+#s6 .nums{margin:.4rem 0}#s6 .nums>div{padding:.6rem 1rem}
+
+
+/* ============ 2/12 revision: backup, comparisons, why ============ */
+/* respaldo: el archivo real, a un clic y sin ocupar pantalla */
+.evs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 0}
+.ev{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;font:600 .82rem "Segoe UI",sans-serif;color:var(--mut);padding:.18rem .6rem;border-radius:99px;border:1px solid var(--glassb);background:var(--glass);white-space:nowrap;transition:border-color .2s,color .2s}
+.ev::before{content:"";width:.5rem;height:.5rem;border-radius:2px;background:var(--amb);opacity:.85}
+.ev:hover{border-color:var(--amb);color:var(--ink)}
+td .ev{margin:.1rem .2rem .1rem 0}
+#lb .evv{width:min(92rem,94vw);max-height:90vh;overflow:auto;cursor:zoom-out}
+#lb .evv pre{font-size:1rem;line-height:1.5}
+#lb .evv pre .h{background:rgba(255,199,102,.14);display:inline-block;width:100%}
+/* 03 · name and defense inside each threat */
+.threat::after{display:none}
+.nm3{border-top:1px solid var(--line);padding-top:.6rem;margin-top:.2rem}
+.nm3 .tag{margin:0;font-size:.8rem}
+.nm3>b{display:block;font:600 1.7rem/1.1 Bahnschrift,"Segoe UI",sans-serif;color:var(--cor);margin:.1rem 0 .4rem}
+.nm3 .def{color:var(--grn);font-weight:600;cursor:help;border-left:3px solid var(--grn);padding:.3rem .7rem;border-radius:.4rem;background:rgba(74,222,128,.07)}
+.nm3 .def small{display:block;color:var(--mut);font-weight:400;font-size:.95rem}
+.nm3 .def:hover{background:rgba(74,222,128,.15)}
+.threat svg{height:10.5rem}
+/* 05 · architecture and why */
+.archw{display:grid;grid-template-columns:1.35fr 1fr;gap:1.6rem;align-items:start}
+.archw>*{min-width:0}
+.arch{max-height:calc(100vh - 12rem)}
+.why{display:flex;flex-direction:column;gap:.5rem}
+.wr{padding:.55rem .9rem;border-left:3px solid var(--ind);border-radius:.5rem;background:var(--glass)}
+.wr>b{font:600 1.1rem Bahnschrift,"Segoe UI",sans-serif}
+.wr>b i{font-style:normal;color:var(--faint);font-weight:400}
+.wr p{margin:.15rem 0 0;font-size:.95rem;color:var(--mut);line-height:1.4}
+.wr p b{color:var(--ink)}
+/* 06 · the path in one screen */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;align-items:stretch}
+.rd{padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.rd h4{font-size:1.2rem}
+.rd .s{font-size:.95rem;margin:0}
+.rd.bad{border-color:var(--cor)}.rd.ok{border-color:var(--grn)}
+.rd .term pre{font-size:.85rem}
+.rd .shot{margin-top:.4rem}
+/* 07 · the ACL in words */
+.acl{width:100%;border-collapse:collapse;font-size:1rem}
+.acl td{padding:.4rem .5rem;border-bottom:1px solid var(--line)}
+.acl td:first-child{font:600 .95rem "Cascadia Mono",Consolas,monospace;color:var(--faint);width:2.4rem}
+.acl td:nth-child(2){font-weight:600;width:6rem}
+.acl td:nth-child(3){font-family:"Cascadia Mono",Consolas,monospace;font-size:.92rem}
+.acl td:last-child{color:var(--mut);font-size:.95rem}
+.acl tr.ok td:nth-child(2){color:var(--grn)}.acl tr.no td:nth-child(2){color:var(--cor)}
+/* 08 · phase 0 by purpose */
+.f0{display:flex;flex-direction:column;gap:.7rem;margin:1rem 0}
+.f0g .tag{margin-bottom:.3rem}
+.f0i{display:inline-block;margin:0 .35rem .35rem 0;padding:.25rem .7rem;border-radius:.5rem;border:1px solid var(--grn);font-size:1rem;cursor:help}
+.f0i.lim{border-color:var(--amb)}
+.f0i b{font:600 .75rem "Cascadia Mono",Consolas,monospace;color:var(--amb);margin-left:.3rem;text-transform:uppercase}
+#s8 .cyc{max-height:22rem}
+/* 09-11 · attack in steps, comparison and mechanism */
+.steps{margin:.4rem 0 0 1.3rem;font-size:1.05rem;line-height:1.45}
+.steps li{margin:.45rem 0;padding-left:.2rem}
+.steps .k{font-size:.88em}
+.cmp{width:100%;border-collapse:collapse;font-size:1rem;margin-top:.4rem}
+.cmp th{text-align:left;font:600 .95rem "Segoe UI",sans-serif;padding:.35rem .5rem;border-bottom:2px solid var(--line)}
+.cmp td{padding:.5rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp td small{display:block;font-family:"Segoe UI",sans-serif;color:var(--mut);font-size:.82rem;font-weight:400}
+.cmp td.k{font-weight:600;font-size:.98rem}
+.cmp td:last-child{white-space:nowrap}
+.how{display:flex;flex-direction:column;gap:.5rem}
+.how>div{display:grid;grid-template-columns:2rem 1fr;column-gap:.6rem}
+.how>div>*:not(.hn){grid-column:2}
+.hn{grid-row:span 3;width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;font:600 .95rem "Cascadia Mono",Consolas,monospace;border:2px solid var(--grn);color:var(--grn)}
+.how p{font-size:1rem;margin:0;line-height:1.42}
+.how .term{margin:.4rem 0 .2rem}
+.how .term pre,.steps+.term pre,.scr .cols .term pre{font-size:.9rem}
+.flip .fa .big{line-height:1.2}
+/* 12 · conclusions */
+.concl{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.concl>div{padding:1.1rem 1.3rem;position:relative}
+.concl .cn{position:absolute;top:.9rem;right:1.1rem;font:600 1.6rem Bahnschrift,"Segoe UI",sans-serif;color:var(--faint);opacity:.6}
+.concl h4{font-size:1.3rem;padding-right:1.6rem;color:var(--amb)}
+.concl p{font-size:1rem;line-height:1.42;margin:0 0 .5rem;color:var(--ink)}
+.concl .rw{color:var(--mut);font-size:.95rem;border-top:1px solid var(--line);padding-top:.5rem;margin:0}
+/* 13 · evidence index */
+.evidx{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:.6rem}
+.evidx>div{padding:1rem 1.2rem}
+.evidx h4{font-size:1.2rem;margin:0}
+#s13 .row{padding:.45rem 0}
+@media (max-width:1100px){.archw,.road,.concl,.evidx{grid-template-columns:1fr}}
+.cmp td.k{white-space:nowrap}
+#lb .evv .tb{position:sticky;top:0;background:var(--term);z-index:1}
+
+/* ============ escenario 16:9: todo escala con la ventana, igual en laptop, proyector o 1080p ============ */
+/* salidas literales: tabs y columnas tal cual; las tablas no se parten, se desplazan */
+.term pre{tab-size:4}
+.term.nw pre{white-space:pre;overflow-x:auto;font-size:.8rem!important}
+/* 05 · large diagram, why in a row */
+.archw{grid-template-columns:1fr!important;gap:1rem}
+.archbox{display:flex;justify-content:center}
+.arch{max-height:25rem;width:auto;max-width:100%}
+.why{display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem}
+.why>.tag{grid-column:1/-1;margin:0}
+.why>.evs{grid-column:1/-1;margin:0}
+.wr p{font-size:.9rem}
+.fr .nm,.fr .why{grid-column:2}
+.arch{max-height:22rem}
+#s4 .fr{padding:.5rem 1.1rem}
+#s4 .funnel,#s4 .kept{gap:.4rem}
+#s4 .bar{margin:.4rem 0 0}
+
+/* narrativa: lo marcado .si aparece con cada flecha / clic del clicker */
+.si[data-tip]{cursor:help}
+.steps li{font-size:1.25rem}
+.how p b{font-size:1.15rem}
+.wr{cursor:help}.wr small{display:block;color:var(--mut);font-size:.9rem;margin-top:.15rem}
+.wr:hover{border-left-color:var(--amb)}
+.concl .flip{min-height:12rem}
+.concl .fa h4{font-size:1.55rem;color:var(--amb);margin-top:.6rem}
+.concl .fb p{font-size:1rem;line-height:1.4}
+.concl .fb .rw{color:var(--mut);border-top:1px solid var(--line);padding-top:.4rem}
+.concl .cn{font:600 2rem Bahnschrift,"Segoe UI",sans-serif;color:var(--faint)}
+.rd{cursor:help}
+.next{position:fixed;bottom:1rem;right:1.4rem;font:600 .85rem "Segoe UI",sans-serif;color:var(--faint);z-index:70;opacity:0;transition:opacity .3s}
+.next.on{opacity:1}
+
+/* 12 · conclusions: a big figure in front, the why behind */
+.concl{grid-template-columns:repeat(3,1fr);gap:1rem}
+.concl .flip{min-height:15rem}
+.concl .fa{justify-content:center;align-items:flex-start}
+.concl .cv .big{font:600 3.6rem/1 Bahnschrift,"Segoe UI",sans-serif}
+.concl .cs{font-size:.95rem;color:var(--mut)}
+.concl .fa h4{font-size:1.45rem;color:var(--ink);margin:.5rem 0 0}
+.concl .fb{justify-content:center}
+.concl .fb p{font-size:1.05rem;line-height:1.4}
+.concl .fb .rw{color:var(--mut);border-top:1px solid var(--line);padding-top:.5rem;font-size:.98rem}
+.chain{display:flex;align-items:center;gap:.4rem;font:600 1.4rem Bahnschrift,"Segoe UI",sans-serif;color:var(--faint)}
+.chain i{font-style:normal;padding:.3rem .7rem;border-radius:.6rem;border:2px solid var(--amb);color:var(--amb)}
+.chain i.g{border-color:var(--grn);color:var(--grn)}
+
+/* capturas reales en pantalla */
+figure.real{margin:.5rem 0 0}
+figure.real img{max-height:9rem;width:auto;max-width:100%}
+figure.real figcaption{font-size:.8rem;color:var(--mut);margin-top:.25rem}
+.strip{margin-top:.9rem}.strip .tag{font-size:.78rem;margin-bottom:.4rem}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem;align-items:start}
+.thumbs figure.real{margin:0}
+.thumbs img{max-height:5.5rem;width:100%;object-fit:cover;object-position:top left}
+.how figure.real img{max-height:8rem}
+#s9 .cmp td{padding:.3rem .5rem}
+.thumbs img{max-height:8rem}
+.term.nw pre{font-size:.7rem!important}
+
+/* browser zoom: sizes in rem over a fixed 20px; everything visible from the start */
+.next{display:none}
+.archbox{display:block}
+.arch{max-height:none;width:100%;height:auto}
+.wr small{font-size:1rem}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;align-items:start}
+.pair figure.real{margin:.4rem 0 0}
+.pair img{max-height:12rem;width:100%;object-fit:cover;object-position:top left}
+#s7 figure.real img{max-height:12rem}
+.arch{max-height:30rem;width:auto;max-width:100%;display:block;margin:0 auto}
+.rd .shot{width:100%;max-height:none}
+#s7 figure.real img{max-height:8.5rem}
+#s13 .pair{grid-template-columns:repeat(3,1fr)}
+#s13 .pair img{max-height:6.5rem}
+#s13 .row small{display:none}
+#s13 .evidx{gap:.7rem}#s13 .evidx>div{padding:.7rem 1rem}
+
+/* citas literales de archivo: texto, no una ventana dibujada */
+.cita{margin:.5rem 0 0;font-size:.85rem;color:var(--mut)}
+.cita span{display:block;font-size:.75rem;letter-spacing:.05em}
+.cita code{font:600 .85rem Consolas,monospace;color:var(--ink);background:none;border-left:3px solid var(--amb);padding-left:.5rem;display:block}
+#lb .evv .tb i{display:none}
+
+/* one screen per step: each screen measures exactly the window; the content fits (engine.js · fit) */
+section:not(.multi),.scr{height:100vh;min-height:0;overflow:hidden;scroll-snap-align:start}
+html{scroll-snap-type:y mandatory}
+html.zoomed section:not(.multi),html.zoomed .scr{height:auto;min-height:100vh;overflow:visible}
+html.zoomed{scroll-snap-type:none}
+
+.in{overflow-x:clip}
+.thumbs img{height:6.5rem;max-height:none;object-fit:cover;object-position:top left}
+
+/* 08 · the 13 checks as a mosaic */
+.f13{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;margin:.8rem 0 .5rem}
+.f13 i{font-style:normal;font:600 .85rem "Segoe UI",sans-serif;text-align:center;padding:.55rem .2rem;border-radius:.5rem;cursor:help;
+  background:color-mix(in srgb,var(--grn) 14%,transparent);color:var(--grn);border:1.5px solid color-mix(in srgb,var(--grn) 45%,transparent)}
+.f13 i.lim{background:color-mix(in srgb,var(--amb) 16%,transparent);color:var(--amb);border-color:var(--amb)}
+.f13r{display:flex;gap:1.4rem;font-size:1.05rem;margin:0}
+.lim2{display:grid;gap:.5rem;margin-top:.4rem}
+.lim2>div{border-left:4px solid var(--amb);padding:.45rem .8rem;background:color-mix(in srgb,var(--amb) 7%,transparent);border-radius:0 .5rem .5rem 0}
+.lim2 b{display:block;font-size:1.02rem}.lim2 span{font-size:.95rem;color:var(--mut)}
+/* 09-11 · the conclusion on top; the proof as a question with two answers */
+.hl{font:600 1.45rem/1.25 Bahnschrift,"Segoe UI",sans-serif;color:var(--ink);margin:0 0 .9rem}
+.ba{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:.45rem .6rem;align-items:stretch}
+.ba>span{font:600 .8rem Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;padding-left:.2rem}
+.ba .q{margin:0;font-size:1rem;align-self:center}
+.ba .q .ev{font-size:.72rem;padding:.05rem .45rem;margin-left:.3rem;vertical-align:middle}
+.bv{border-radius:.6rem;padding:.5rem .75rem;border:1.5px solid}
+.bv b{display:block;font-size:1.12rem}.bv small{display:block;font-size:.82rem;color:var(--mut);margin-top:.1rem}
+.bv.cor{border-color:color-mix(in srgb,var(--cor) 45%,transparent);background:color-mix(in srgb,var(--cor) 8%,transparent)}.bv.cor b{color:var(--cor)}
+.bv.grn{border-color:color-mix(in srgb,var(--grn) 45%,transparent);background:color-mix(in srgb,var(--grn) 8%,transparent)}.bv.grn b{color:var(--grn)}
+/* 12 · what we learned: self-explanatory cards */
+.concl{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.lc{background:var(--card,rgba(255,255,255,.7));border:1px solid var(--line);border-top:5px solid var(--c);border-radius:.9rem;padding:1rem 1.2rem;box-shadow:0 8px 24px rgba(40,30,90,.06)}
+.lc.cor{--c:var(--cor)}.lc.grn{--c:var(--grn)}.lc.tur{--c:var(--tur)}.lc.amb{--c:var(--amb)}.lc.ind{--c:var(--ind)}
+.lc .lf{font:600 .95rem Consolas,monospace;color:var(--c)}
+.lc h4{font-size:1.2rem;line-height:1.25;margin:.35rem 0 .45rem;color:var(--ink)}
+.lc p{font-size:.98rem;line-height:1.4;margin:0}
+.lc .rw{margin-top:.55rem;padding-top:.45rem;border-top:1px solid var(--line);color:var(--mut);font-size:.92rem}
+
+/* nada aparece desde cero: las animaciones solo mueven o resaltan */
+@keyframes capin{from{transform:translateY(6px)}}
+@keyframes frin{from{transform:translateX(-1.5rem)}}
+@keyframes fadein{from{opacity:1}}
+.nmp{opacity:1!important;filter:none!important;transform:none!important}
+.notes .note b,.notes .note span{opacity:1!important;filter:none!important;transform:none!important}
+/* 02 · the back explains */
+.flip .fb .tec{font-size:1rem;line-height:1.4;color:var(--mut);margin-top:.4rem;border-top:1px solid var(--line);padding-top:.6rem}
+/* capturas: siempre completas, con lo que muestran */
+figure.real{margin:.5rem 0 0;display:flex;flex-direction:column}
+figure.real img{width:100%;height:auto;max-height:none;object-fit:contain;background:#2b2b2b;border-radius:.6rem}
+figure.real figcaption{font-size:.92rem;line-height:1.35;color:var(--mut);margin-top:.35rem}
+figure.real figcaption b{color:var(--ink);display:block;font-size:.98rem}
+#s7 figure.real img{max-height:9rem}
+.evg{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem 1rem;align-items:start}
+.evg>.tag{grid-column:1/-1;margin:.3rem 0 0}
+.evg figure.real{margin:0}
+.evg figure.real img{height:9.5rem}
+.hl{margin:0 0 .9rem}
+.lc{border-top:5px solid var(--c)}
+
+/* shorter screen margin: the content uses the height */
+section:not(.multi),.scr{padding-top:2.4rem;padding-bottom:1.6rem}
+.arch{max-height:24rem}
+#s9 .scr:first-child figure.real img{max-height:9rem}
+
+/* 04 · the card rule from 05 does not apply to the funnel */
+.fr .why{display:block}
+
+.mapbox .mapa{max-height:23rem;aspect-ratio:auto;height:23rem}
+.threat svg{height:9rem}
+.arch{max-height:21rem}
+#s7 figure.real img{max-height:7.5rem}
+
+.road2{display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1.2rem;margin-top:1rem}
+.road2>.tag{grid-column:1/-1;margin:0}
+.road2 figure.real{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start}
+.road2 figure.real img{height:12rem;width:auto;max-width:22rem}
+
+/* the screenshot takes its own size, with no dark band around it */
+figure.real img{width:auto;max-width:100%;background:none;align-self:flex-start}
+.evg figure.real img{width:100%;height:9.5rem;object-fit:contain;object-position:left top}
+#s7 figure.real img{max-height:8.5rem}
+#s9 .scr:first-child figure.real img{max-height:8.5rem}
+
+.how p small{display:block;font-size:.95rem;line-height:1.4;color:var(--mut);margin-top:.2rem;font-weight:400}
+.evg .shot{box-shadow:none;background:none}
+
+/* 02 · two real frames: untagged (user port) and tagged (trunk) */
+.fcap{display:block;margin:.9rem 0 0}
+.frame.f1,.frame.f2{margin:.4rem 0 0}
+.f1 .f-dst,.f1 .f-src{flex:5}.f1 .f-typ{flex:2}.f1 .f-pay{flex:3.4}
+.f2 .f-dst,.f2 .f-src{flex:5}.f2 .f-tag{flex:2.6;opacity:1;border:2px dashed var(--tur);padding:1rem 1.1rem}.f2 .f-typ{flex:2}.f2 .f-pay{flex:3.4}
+.notes.n1::after,.notes.n2::after{display:none}
+.n1 .n-dst,.n1 .n-src{flex:5}.n1 .sp{flex:2}.n1 .n-pay{flex:3.4}
+.n2 .n-tag{flex:2.6}
+.note.n-pay{display:flex}
+.notes .note{padding-top:1.6rem}.notes .note::before{height:1.3rem}
+.note b{font-size:1.2rem}.note span{font-size:.95rem}
+.close2{text-align:center;margin-top:1.2rem}
+.n2 .note span,.n2 .note b{white-space:nowrap}
+
+/* ===== single design line (edit12) ===== */
+/* 05 */
+.a5{margin:.2rem 0 .6rem}
+.archfull{display:flex;justify-content:center}
+.archfull .arch{width:100%;max-width:100%;height:calc(100vh - 13.5rem);max-height:none}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:1.2rem;align-items:stretch;margin-top:.6rem}
+.vsc{padding:1.2rem 1.4rem;border-top:5px solid var(--faint)}.vsc.ok{border-top-color:var(--grn)}
+.vsc h3{margin:.3rem 0 0}.vsc .big2{font:600 1.7rem Bahnschrift,"Segoe UI",sans-serif;color:var(--amb);margin:.2rem 0 .5rem}
+.vsc.ok .big2{color:var(--grn)}.vsc p{margin:.2rem 0}
+.vsx{align-self:center;font:600 1.6rem Bahnschrift,"Segoe UI",sans-serif;color:var(--faint)}
+.why.why4{grid-template-columns:repeat(4,1fr);margin-top:.5rem}
+/* 06 */
+.tline{position:relative;display:grid;gap:.9rem;margin-top:.4rem}
+.tline::before{content:"";position:absolute;left:1.1rem;top:1rem;bottom:1rem;border-left:3px dashed var(--line)}
+.tl{display:grid;grid-template-columns:2.2rem 1fr 1.15fr;gap:1.2rem;align-items:center;position:relative}
+.tn{width:2.2rem;height:2.2rem;border-radius:50%;display:grid;place-items:center;font:600 1.05rem Bahnschrift,"Segoe UI",sans-serif;background:var(--bg0);border:3px solid var(--amb);color:var(--amb);z-index:1}
+.tl.bad .tn{border-color:var(--cor);color:var(--cor)}.tl.ok .tn{border-color:var(--grn);color:var(--grn)}
+.tt h4{margin:.25rem 0 .3rem;font-size:1.25rem}.tt p{margin:0;color:var(--mut);font-size:1rem;line-height:1.4}
+.tr figure.real{margin:0}.tr figure.real img{max-height:10.5rem}
+.tr .cita code{font-size:1rem}
+/* 08 */
+.bar13{display:flex;gap:4px;margin:.9rem 0 .4rem;height:2.4rem}
+.bar13 i{flex:1;border-radius:.35rem;background:var(--grn);opacity:.85;cursor:help;transition:transform .2s}
+.bar13 i.lim{background:var(--amb)}.bar13 i:hover{transform:scaleY(1.25)}
+.bar13l{display:flex;justify-content:space-between;font-size:1.05rem}.bar13l b{font:600 1.5rem Bahnschrift,"Segoe UI",sans-serif}
+/* 09-11 · large capture on the attack screen */
+figure.real.big img{max-height:15rem}
+/* evidence screens: before → after */
+.bap{display:grid;grid-template-columns:1fr auto 1fr;gap:.3rem 1rem;align-items:start;margin-top:.7rem}
+.bap>.tag{margin:0}.bap .arr{align-self:center;font:600 2rem Bahnschrift,"Segoe UI",sans-serif;color:var(--faint)}
+.bap figure.real{margin:0}.bap figure.real img{max-height:13rem}
+.bap.one{grid-template-columns:1.6fr 1fr}
+.note2{margin-top:.6rem}
+/* 12 · the same element as 02 */
+.cfr .fld{flex:1}.cfr .fv{font-size:1.35rem}
+.cfr .fld.ok{border-color:var(--grn)}.cfr .fld.ok .fv{color:var(--grn)}
+.cfr .fld.tq{border-color:var(--tur)}.cfr .fld.tq .fv{color:var(--tur)}
+.cfr .fld.am{border-color:var(--amb)}.cfr .fld.am .fv{color:var(--amb)}
+.notes.cn .note{flex:1}.notes.cn::after{display:none}
+.notes.cn .note.ok b{color:var(--grn)}.notes.cn .note.ok::before{border-color:var(--grn)}
+.notes.cn .note.tq b{color:var(--tur)}.notes.cn .note.tq::before{border-color:var(--tur)}
+.notes.cn .note.am b{color:var(--amb)}.notes.cn .note.am::before{border-color:var(--amb)}
+.recs2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.8rem}
+/* 13 · fan and pcaps */
+.ev13{grid-template-columns:1.15fr 1fr;align-items:start}
+.fan{position:relative;height:24rem;margin-top:.6rem}
+.fan img{position:absolute;left:50%;bottom:0;width:13rem;height:9rem;object-fit:cover;object-position:top left;border-radius:.6rem;border:2px solid var(--glassb);
+  box-shadow:0 10px 30px rgba(30,20,80,.25);transform-origin:50% 160%;transform:translateX(-50%) rotate(calc(var(--k) * 7deg));transition:transform .3s,z-index 0s;cursor:zoom-in;background:#fff}
+.fan img:hover{z-index:20;transform:translateX(-50%) rotate(calc(var(--k) * 7deg)) translateY(-3rem) scale(1.9)}
+.pcs{display:grid;gap:.45rem;margin-top:.6rem}
+.ev.pc{display:grid;grid-template-columns:1fr auto;text-align:left;padding:.5rem .8rem;border-radius:.7rem;gap:.1rem 1rem}
+.ev.pc b{font:600 .95rem Consolas,monospace}.ev.pc span{grid-column:1;font-size:.92rem;color:var(--mut)}.ev.pc i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-size:.85rem;color:var(--faint)}
+.ev.pc::before{display:none}
+/* lupa */
+.lens{position:fixed;z-index:90;width:22rem;height:13rem;border-radius:.8rem;border:2px solid var(--amb);box-shadow:0 12px 40px rgba(0,0,0,.35);background-repeat:no-repeat;pointer-events:none;display:none;background-color:#fff}
+
+#s9 .scr:first-child figure.real.big img,figure.real.big img{max-height:16rem}
+#s10 .bap figure.real img{max-height:21rem}
+.tline.t2 .tr figure.real img{max-height:17rem}
+.fan{height:22rem;margin-top:1rem}
+.fan img{left:50%;bottom:1.5rem;transform-origin:50% 100%;transform:translateX(calc(-50% + var(--k) * 1.9rem)) rotate(calc(var(--k) * 3deg))}
+.fan img:hover{transform:translateX(calc(-50% + var(--k) * 1.9rem)) translateY(-2.5rem) scale(1.8);z-index:20}
+.tline.t2 .tr figure.real img{max-height:13.5rem}
+#s9 .bap figure.real img{max-height:11.5rem}
+.tline{gap:.6rem}
+.tr figure.real img{max-height:9.8rem}
+
+/* ===== claim → proof, in the same row (edit13) ===== */
+.pf{display:grid;gap:.55rem;margin-top:.3rem}
+.pr{display:grid;grid-template-columns:1.9rem 1fr;gap:.7rem;align-items:start;padding:.55rem .7rem;border-radius:.8rem;background:var(--glass);border:1px solid var(--glassb)}
+.pr.w{grid-template-columns:1.9rem 1fr 15rem}
+.pr .hn{margin-top:.1rem}
+.pt b{display:block;font-size:1.08rem}.pt small{display:block;font-size:.88rem;line-height:1.35;color:var(--mut);margin-top:.15rem}
+.pp{display:grid;gap:.4rem}
+figure.th{margin:0}
+figure.th img{display:block;width:100%;height:6.2rem;object-fit:contain;object-position:left top;background:#1e1e1e;border-radius:.45rem;cursor:zoom-in}
+figure.th figcaption{font-size:.74rem;line-height:1.3;color:var(--mut);margin-top:.2rem}
+.pp figure.th+figure.th img{height:3.2rem}
+.bv figure.th{margin-top:.4rem}.bv figure.th img{height:5.4rem}
+.how figure.th{margin:.35rem 0 0 0;max-width:20rem}.how figure.th img{height:5.6rem}
+.pr.w{grid-template-columns:1.9rem 1fr 13rem}
+figure.th img{height:5.2rem}
+.pp figure.th+figure.th img{height:2.6rem}
+.pf{gap:.45rem}.pr{padding:.45rem .7rem}
+.bv figure.th img{height:4.6rem}
+.pp figure.th+figure.th img{height:2.2rem}
+figure.th img{height:4.9rem}
+
+/* ===== 09-11: ataque y defensa con la misma estructura (edit14) ===== */
+.pt .evs{margin-top:.3rem}
+.mapbox .cost{margin:.5rem 0 .2rem}
+.pf{align-content:start}
+.pp figure.th+figure.th img{height:3.4rem}
+/* one font size for all screens: less whitespace, not a smaller font (edit14) */
+section:not(.multi),.scr{padding-top:1.8rem;padding-bottom:1.4rem}
+.hd{margin-bottom:1.2rem}
+.mapbox .mapa{height:19rem;max-height:19rem}
+.pr{padding:.45rem .65rem}.pf{gap:.45rem}
+.pt small{line-height:1.3}
+
+/* ===== v4 · conclusions as hypothesis versus result ===== */
+.hyp{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:.8rem}
+.hy{display:grid;grid-template-columns:6rem 1fr;gap:.35rem .8rem;align-items:baseline;padding:.9rem 1.1rem;border-radius:.9rem;background:var(--glass);border:1px solid var(--glassb);border-left:.35rem solid var(--ind);cursor:help}
+.hy.ok{border-left-color:var(--grn)}.hy.tq{border-left-color:var(--tur)}.hy.am{border-left-color:var(--amb)}
+.hy .hq,.hy .ha{font:600 .9rem Bahnschrift,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.hy b{font-size:1.2rem;line-height:1.3}
+@media (max-width:1100px){.hyp{grid-template-columns:1fr}}
+/* ===== v4 · the evidence: the Git repository ===== */
+.cols.repo{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:.8rem}
+.gitl{display:grid;gap:.5rem;margin-top:.4rem}
+.gc{display:grid;grid-template-columns:5rem 8rem 1fr;gap:.8rem;align-items:center;padding:.6rem .8rem;border-radius:.8rem;background:var(--glass);border:1px solid var(--glassb);cursor:help}
+.gc .gd{font:600 1rem "Cascadia Mono",Consolas,monospace;color:var(--amb)}
+.gc .gd i{display:block;font:500 .85rem Bahnschrift,"Segoe UI",sans-serif;color:var(--mut);font-style:normal}
+.gc .gb{height:.9rem;border-radius:999px;background:var(--ind);width:calc(var(--n) / 16 * 100%);min-width:.9rem}
+.gc b{display:block;font-size:1.2rem}.gc small{display:block;font-size:.9rem;color:var(--mut);line-height:1.3}
+#s13 .fan{height:17rem}
+#s13 .pcs{margin-top:.4rem}
+@media (max-width:1100px){.cols.repo{grid-template-columns:1fr}}
+
+/* ===== v4b · 03 in two screens joined by the dotted line; everything visible from the start ===== */
+#s3 .names .conn{transform:none;margin:0 auto}
+#s3 .names .nmp{opacity:1;transform:none;filter:none;display:flex;flex-direction:column;gap:.45rem}
+#s3 .nmc{display:flex;flex-direction:column;align-items:center}
+#s3 .nmp h3{margin:0}
+#s3 .nmp p{margin:0}
+#s3 .nmp .def{font-size:1.2rem;margin-top:.3rem}
+#s3 .nmp .tec{font-size:1.05rem;color:var(--mut);border-top:1px solid var(--line);padding-top:.5rem}
+/* ===== v4b · 08 emulator vs simulator ===== */
+.evs2{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin:.5rem 0 .2rem}
+.vs2{padding:.8rem 1rem;border-radius:.9rem;background:var(--glass);border:1px solid var(--glassb);border-top:.3rem solid var(--cor);display:flex;flex-direction:column;gap:.3rem}
+.vs2.si{border-top-color:var(--grn)}
+.vs2 b{font-size:1.2rem}.vs2 span{font-size:1.05rem;color:var(--mut);line-height:1.35}
+/* ===== v4b · 12 macro conclusions ===== */
+.mac{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:.8rem}
+.mc{display:grid;grid-template-columns:2.6rem 1fr;gap:.9rem;align-items:start;padding:1.1rem 1.2rem;border-radius:1rem;background:var(--glass);border:1px solid var(--glassb);border-left:.35rem solid var(--ind);cursor:help}
+.mc.ok{border-left-color:var(--grn)}.mc.tq{border-left-color:var(--tur)}.mc.am{border-left-color:var(--amb)}
+.mc .mi{font:600 1.6rem/1 Bahnschrift,"Segoe UI",sans-serif;color:var(--amb)}
+.mc b{display:block;font-size:1.2rem;line-height:1.3;margin-bottom:.3rem}.mc span{font-size:1.05rem;color:var(--mut);line-height:1.4}
+@media (max-width:1100px){.mac,.evs2{grid-template-columns:1fr}}

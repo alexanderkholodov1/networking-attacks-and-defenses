@@ -1,0 +1,70 @@
+### Configuracion aplicada (errores)
+ninguno
+
+### PC1> clear ip
+clear ip
+IPv4 address/mask, gateway, DNS, and DHCP cleared
+
+PC1>
+
+### PC1> ip dhcp
+ip dhcp
+DORA IP 10.0.10.11/24 GW 10.0.10.1
+
+PC1>
+
+### SW1# clear arp-cache
+clear arp-cache
+SW1#
+
+### SW1# show ip dhcp snooping binding
+show ip dhcp snooping binding
+MacAddress          IpAddress        Lease(sec)  Type           VLAN  Interface
+------------------  ---------------  ----------  -------------  ----  --------------------
+00:50:79:66:68:00   10.0.10.11       7193        dhcp-snooping   10    GigabitEthernet0/0
+Total number of bindings: 1
+
+SW1#
+*Nov 28 21:35:11.156: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.11/0ce4.5777.800a/10.0.10.1/21:35:10 UTC Sat Nov 28 2026])
+SW1#
+
+### SW1# show ip arp inspection vlan 10
+show ip arp inspection vlan 10
+
+Source Mac Validation      : Disabled
+Destination Mac Validation : Disabled
+IP Address Validation      : Disabled
+
+ Vlan     Configuration    Operation   ACL Match          Static ACL
+ ----     -------------    ---------   ---------          ----------
+   10     Enabled          Active                         
+
+ Vlan     ACL Logging      DHCP Logging      Probe Logging
+ ----     -----------      ------------      -------------
+   10     Deny             Deny              Off          
+SW1#
+*Nov 28 21:35:12.157: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.1/0050.7966.6800/10.0.10.11/21:35:11 UTC Sat Nov 28 2026])
+*Nov 28 21:35:12.157: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.11/0ce4.5777.800a/10.0.10.1/21:35:11 UTC Sat Nov 28 2026])
+SW1#
+*Nov 28 21:35:13.177: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.1/0050.7966.6800/10.0.10.11/21:35:12 UTC Sat Nov 28 2026])
+*Nov 28 21:35:13.181: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.11/0ce4.5777.800a/10.0.10.1/21:35:12 UTC Sat Nov 28 2026])
+*Nov 28 21:35:14.187: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.1/0050.7966.6800/10.0.10.11/21:35:13 UTC Sat Nov 28 2026])
+SW1#
+
+### SW1# show ip arp inspection statistics vlan 10 (inicio)
+show ip arp inspection statistics vlan 10
+
+ Vlan      Forwarded        Dropped     DHCP Drops      ACL Drops
+ ----      ---------        -------     ----------      ---------
+   10              7             19             19              0
+
+ Vlan   DHCP Permits    ACL Permits  Probe Permits   Source MAC Failures
+ ----   ------------    -----------  -------------   -------------------
+   10              7              0              0                     0
+
+ Vlan   Dest MAC Failures   IP Validation Failures   Invalid Protocol Data
+ ----   -----------------   ----------------------   ---------------------
+   10                   0                        0                       0
+SW1#
+*Nov 28 21:35:15.190: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.11/0ce4.5777.800a/10.0.10.1/21:35:14 UTC Sat Nov 28 2026])
+SW1#

@@ -1,0 +1,161 @@
+### kali: dnsmasq -C rogue-dnsmasq.conf -d (log)
+dnsmasq: started, version 2.93 DNS disabled
+dnsmasq: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+dnsmasq-dhcp: DHCP, IP range 10.0.10.100 -- 10.0.10.150, lease time 2m
+dnsmasq-dhcp: DHCP, sockets bound exclusively to interface eth0
+dnsmasq-dhcp: 3125397775 available DHCP range: 10.0.10.100 -- 10.0.10.150
+dnsmasq-dhcp: 3125397775 client provides name: PC11
+dnsmasq-dhcp: 3125397775 DHCPDISCOVER(eth0) 00:50:79:66:68:00 
+dnsmasq-dhcp: 3125397775 tags: eth0
+dnsmasq-dhcp: 3125397775 DHCPOFFER(eth0) 10.0.10.113 00:50:79:66:68:00 
+dnsmasq-dhcp: 3125397775 next server: 10.0.10.66
+dnsmasq-dhcp: 3125397775 sent size:  1 option: 53 message-type  2
+dnsmasq-dhcp: 3125397775 sent size:  4 option: 54 server-identifier  10.0.10.66
+dnsmasq-dhcp: 3125397775 sent size:  4 option: 51 lease-time  2m
+dnsmasq-dhcp: 3125397775 sent size:  4 option: 58 T1  1m
+dnsmasq-dhcp: 3125397775 sent size:  4 option: 59 T2  1m45s
+dnsmasq-dhcp: 3125397775 sent size:  4 option:  1 netmask  255.255.255.0
+dnsmasq-dhcp: 3125397775 sent size:  4 option: 28 broadcast  10.0.10.255
+dnsmasq-dhcp: 3125397775 sent size:  4 option:  6 dns-server  10.0.10.66
+dnsmasq-dhcp: 3125397775 sent size:  4 option:  3 router  10.0.10.66
+dnsmasq-dhcp: 3125397775 available DHCP range: 10.0.10.100 -- 10.0.10.150
+dnsmasq-dhcp: 3125397775 client provides name: PC11
+dnsmasq-dhcp: 3125397775 DHCPREQUEST(eth0) 10.0.10.113 00:50:79:66:68:00 
+dnsmasq-dhcp: 3125397775 tags: eth0
+dnsmasq-dhcp: 3125397775 DHCPACK(eth0) 10.0.10.113 00:50:79:66:68:00 PC11
+dnsmasq-dhcp: 3125397775 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name
+dnsmasq-dhcp: 3125397775 next server: 10.0.10.66
+dnsmasq-dhcp: 3125397775 sent size:  1 option: 53 message-type  5
+dnsmasq-dhcp: 3125397775 sent size:  4 option: 54 server-identifier  10.0.10.66
+dnsmasq-dhcp: 3125397775 sent size:  4 option: 51 lease-time  2m
+dnsmasq-dhcp: 3125397775 sent size:  4 option: 58 T1  1m
+dnsmasq-dhcp: 3125397775 sent size:  4 option: 59 T2  1m45s
+dnsmasq-dhcp: 3125397775 sent size:  4 option:  1 netmask  255.255.255.0
+dnsmasq-dhcp: 3125397775 sent size:  4 option: 28 broadcast  10.0.10.255
+dnsmasq-dhcp: 3125397775 sent size:  4 option:  6 dns-server  10.0.10.66
+dnsmasq-dhcp: 3125397775 sent size:  4 option:  3 router  10.0.10.66
+dnsmasq-dhcp: 4160095866 available DHCP range: 10.0.10.100 -- 10.0.10.150
+dnsmasq-dhcp: 4160095866 client provides name: PC11
+dnsmasq-dhcp: 4160095866 DHCPDISCOVER(eth0) 00:50:79:66:68:00 
+dnsmasq-dhcp: 4160095866 tags: eth0
+dnsmasq-dhcp: 4160095866 DHCPOFFER(eth0) 10.0.10.113 00:50:79:66:68:00 
+dnsmasq-dhcp: 4160095866 next server: 10.0.10.66
+dnsmasq-dhcp: 4160095866 sent size:  1 option: 53 message-type  2
+dnsmasq-dhcp: 4160095866 sent size:  4 option: 54 server-identifier  10.0.10.66
+dnsmasq-dhcp: 4160095866 sent size:  4 option: 51 lease-time  2m
+dnsmasq-dhcp: 4160095866 sent size:  4 option: 58 T1  1m
+dnsmasq-dhcp: 4160095866 sent size:  4 option: 59 T2  1m45s
+dnsmasq-dhcp: 4160095866 sent size:  4 option:  1 netmask  255.255.255.0
+dnsmasq-dhcp: 4160095866 sent size:  4 option: 28 broadcast  10.0.10.255
+dnsmasq-dhcp: 4160095866 sent size:  4 option:  6 dns-server  10.0.10.66
+dnsmasq-dhcp: 4160095866 sent size:  4 option:  3 router  10.0.10.66
+dnsmasq-dhcp: 4160095866 available DHCP range: 10.0.10.100 -- 10.0.10.150
+dnsmasq-dhcp: 4160095866 client provides name: PC11
+dnsmasq-dhcp: 4160095866 DHCPREQUEST(eth0) 10.0.10.113 00:50:79:66:68:00 
+dnsmasq-dhcp: 4160095866 tags: eth0
+dnsmasq-dhcp: 4160095866 DHCPACK(eth0) 10.0.10.113 00:50:79:66:68:00 PC11
+dnsmasq-dhcp: 4160095866 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name
+dnsmasq-dhcp: 4160095866 next server: 10.0.10.66
+dnsmasq-dhcp: 4160095866 sent size:  1 option: 53 message-type  5
+dnsmasq-dhcp: 4160095866 sent size:  4 option: 54 server-identifier  10.0.10.66
+dnsmasq-dhcp: 4160095866 sent size:  4 option: 51 lease-time  2m
+dnsmasq-dhcp: 4160095866 sent size:  4 option: 58 T1  1m
+dnsmasq-dhcp: 4160095866 sent size:  4 option: 59 T2  1m45s
+dnsmasq-dhcp: 4160095866 sent size:  4 option:  1 netmask  255.255.255.0
+dnsmasq-dhcp: 4160095866 sent size:  4 option: 28 broadcast  10.0.10.255
+dnsmasq-dhcp: 4160095866 sent size:  4 option:  6 dns-server  10.0.10.66
+dnsmasq-dhcp: 4160095866 sent size:  4 option:  3 router  10.0.10.66
+dnsmasq-dhcp: 883180644 available DHCP range: 10.0.10.100 -- 10.0.10.150
+dnsmasq-dhcp: 883180644 client provides name: PC11
+dnsmasq-dhcp: 883180644 DHCPDISCOVER(eth0) 00:50:79:66:68:00 
+dnsmasq-dhcp: 883180644 tags: eth0
+dnsmasq-dhcp: 883180644 DHCPOFFER(eth0) 10.0.10.113 00:50:79:66:68:00 
+dnsmasq-dhcp: 883180644 next server: 10.0.10.66
+dnsmasq-dhcp: 883180644 sent size:  1 option: 53 message-type  2
+dnsmasq-dhcp: 883180644 sent size:  4 option: 54 server-identifier  10.0.10.66
+dnsmasq-dhcp: 883180644 sent size:  4 option: 51 lease-time  2m
+dnsmasq-dhcp: 883180644 sent size:  4 option: 58 T1  1m
+dnsmasq-dhcp: 883180644 sent size:  4 option: 59 T2  1m45s
+dnsmasq-dhcp: 883180644 sent size:  4 option:  1 netmask  255.255.255.0
+dnsmasq-dhcp: 883180644 sent size:  4 option: 28 broadcast  10.0.10.255
+dnsmasq-dhcp: 883180644 sent size:  4 option:  6 dns-server  10.0.10.66
+dnsmasq-dhcp: 883180644 sent size:  4 option:  3 router  10.0.10.66
+dnsmasq-dhcp: 883180644 available DHCP range: 10.0.10.100 -- 10.0.10.150
+dnsmasq-dhcp: 883180644 client provides name: PC11
+dnsmasq-dhcp: 883180644 DHCPREQUEST(eth0) 10.0.10.113 00:50:79:66:68:00 
+dnsmasq-dhcp: 883180644 tags: eth0
+dnsmasq-dhcp: 883180644 DHCPACK(eth0) 10.0.10.113 00:50:79:66:68:00 PC11
+dnsmasq-dhcp: 883180644 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name
+dnsmasq-dhcp: 883180644 next server: 10.0.10.66
+dnsmasq-dhcp: 883180644 sent size:  1 option: 53 message-type  5
+dnsmasq-dhcp: 883180644 sent size:  4 option: 54 server-identifier  10.0.10.66
+dnsmasq-dhcp: 883180644 sent size:  4 option: 51 lease-time  2m
+dnsmasq-dhcp: 883180644 sent size:  4 option: 58 T1  1m
+dnsmasq-dhcp: 883180644 sent size:  4 option: 59 T2  1m45s
+dnsmasq-dhcp: 883180644 sent size:  4 option:  1 netmask  255.255.255.0
+dnsmasq-dhcp: 883180644 sent size:  4 option: 28 broadcast  10.0.10.255
+dnsmasq-dhcp: 883180644 sent size:  4 option:  6 dns-server  10.0.10.66
+dnsmasq-dhcp: 883180644 sent size:  4 option:  3 router  10.0.10.66
+dnsmasq-dhcp: 1901167182 available DHCP range: 10.0.10.100 -- 10.0.10.150
+dnsmasq-dhcp: 1901167182 client provides name: PC11
+dnsmasq-dhcp: 1901167182 DHCPDISCOVER(eth0) 00:50:79:66:68:00 
+dnsmasq-dhcp: 1901167182 tags: eth0
+dnsmasq-dhcp: 1901167182 DHCPOFFER(eth0) 10.0.10.113 00:50:79:66:68:00 
+dnsmasq-dhcp: 1901167182 next server: 10.0.10.66
+dnsmasq-dhcp: 1901167182 sent size:  1 option: 53 message-type  2
+dnsmasq-dhcp: 1901167182 sent size:  4 option: 54 server-identifier  10.0.10.66
+dnsmasq-dhcp: 1901167182 sent size:  4 option: 51 lease-time  2m
+dnsmasq-dhcp: 1901167182 sent size:  4 option: 58 T1  1m
+dnsmasq-dhcp: 1901167182 sent size:  4 option: 59 T2  1m45s
+dnsmasq-dhcp: 1901167182 sent size:  4 option:  1 netmask  255.255.255.0
+dnsmasq-dhcp: 1901167182 sent size:  4 option: 28 broadcast  10.0.10.255
+dnsmasq-dhcp: 1901167182 sent size:  4 option:  6 dns-server  10.0.10.66
+dnsmasq-dhcp: 1901167182 sent size:  4 option:  3 router  10.0.10.66
+dnsmasq-dhcp: 1901167182 available DHCP range: 10.0.10.100 -- 10.0.10.150
+dnsmasq-dhcp: 1901167182 client provides name: PC11
+dnsmasq-dhcp: 1901167182 DHCPREQUEST(eth0) 10.0.10.113 00:50:79:66:68:00 
+dnsmasq-dhcp: 1901167182 tags: eth0
+dnsmasq-dhcp: 1901167182 DHCPACK(eth0) 10.0.10.113 00:50:79:66:68:00 PC11
+dnsmasq-dhcp: 1901167182 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name
+dnsmasq-dhcp: 1901167182 next server: 10.0.10.66
+dnsmasq-dhcp: 1901167182 sent size:  1 option: 53 message-type  5
+dnsmasq-dhcp: 1901167182 sent size:  4 option: 54 server-identifier  10.0.10.66
+dnsmasq-dhcp: 1901167182 sent size:  4 option: 51 lease-time  2m
+dnsmasq-dhcp: 1901167182 sent size:  4 option: 58 T1  1m
+dnsmasq-dhcp: 1901167182 sent size:  4 option: 59 T2  1m45s
+dnsmasq-dhcp: 1901167182 sent size:  4 option:  1 netmask  255.255.255.0
+dnsmasq-dhcp: 1901167182 sent size:  4 option: 28 broadcast  10.0.10.255
+dnsmasq-dhcp: 1901167182 sent size:  4 option:  6 dns-server  10.0.10.66
+dnsmasq-dhcp: 1901167182 sent size:  4 option:  3 router  10.0.10.66
+dnsmasq-dhcp: 2952707896 available DHCP range: 10.0.10.100 -- 10.0.10.150
+dnsmasq-dhcp: 2952707896 client provides name: PC11
+dnsmasq-dhcp: 2952707896 DHCPDISCOVER(eth0) 00:50:79:66:68:00 
+dnsmasq-dhcp: 2952707896 tags: eth0
+dnsmasq-dhcp: 2952707896 DHCPOFFER(eth0) 10.0.10.113 00:50:79:66:68:00 
+dnsmasq-dhcp: 2952707896 next server: 10.0.10.66
+dnsmasq-dhcp: 2952707896 sent size:  1 option: 53 message-type  2
+dnsmasq-dhcp: 2952707896 sent size:  4 option: 54 server-identifier  10.0.10.66
+dnsmasq-dhcp: 2952707896 sent size:  4 option: 51 lease-time  2m
+dnsmasq-dhcp: 2952707896 sent size:  4 option: 58 T1  1m
+dnsmasq-dhcp: 2952707896 sent size:  4 option: 59 T2  1m45s
+dnsmasq-dhcp: 2952707896 sent size:  4 option:  1 netmask  255.255.255.0
+dnsmasq-dhcp: 2952707896 sent size:  4 option: 28 broadcast  10.0.10.255
+dnsmasq-dhcp: 2952707896 sent size:  4 option:  6 dns-server  10.0.10.66
+dnsmasq-dhcp: 2952707896 sent size:  4 option:  3 router  10.0.10.66
+dnsmasq-dhcp: 2952707896 available DHCP range: 10.0.10.100 -- 10.0.10.150
+dnsmasq-dhcp: 2952707896 client provides name: PC11
+dnsmasq-dhcp: 2952707896 DHCPREQUEST(eth0) 10.0.10.113 00:50:79:66:68:00 
+dnsmasq-dhcp: 2952707896 tags: eth0
+dnsmasq-dhcp: 2952707896 DHCPACK(eth0) 10.0.10.113 00:50:79:66:68:00 PC11
+dnsmasq-dhcp: 2952707896 requested options: 1:netmask, 3:router, 6:dns-server, 15:domain-name
+dnsmasq-dhcp: 2952707896 next server: 10.0.10.66
+dnsmasq-dhcp: 2952707896 sent size:  1 option: 53 message-type  5
+dnsmasq-dhcp: 2952707896 sent size:  4 option: 54 server-identifier  10.0.10.66
+dnsmasq-dhcp: 2952707896 sent size:  4 option: 51 lease-time  2m
+dnsmasq-dhcp: 2952707896 sent size:  4 option: 58 T1  1m
+dnsmasq-dhcp: 2952707896 sent size:  4 option: 59 T2  1m45s
+dnsmasq-dhcp: 2952707896 sent size:  4 option:  1 netmask  255.255.255.0
+dnsmasq-dhcp: 2952707896 sent size:  4 option: 28 broadcast  10.0.10.255
+dnsmasq-dhcp: 2952707896 sent size:  4 option:  6 dns-server  10.0.10.66
+dnsmasq-dhcp: 2952707896 sent size:  4 option:  3 router  10.0.10.66
+[rc=0]

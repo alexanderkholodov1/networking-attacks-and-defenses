@@ -1,0 +1,15 @@
+### PC1> show ip (lease legitimo)
+show ip
+
+NAME        : PC1[1]
+IP/MASK     : 10.0.10.11/24
+GATEWAY     : 10.0.10.1
+DNS         : 10.0.10.1  
+DHCP SERVER : 10.0.10.1
+DHCP LEASE  : 6421, 7200/3600/6300
+MAC         : 00:50:79:66:68:00
+LPORT       : 10008
+RHOST:PORT  : 127.0.0.1:10009
+MTU:        : 1500
+
+PC1>

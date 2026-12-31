@@ -1,0 +1,15 @@
+17:20:30 dnsmasq --test: dnsmasq: syntax check OK.
+17:20:39 2a intento 1 (ambos servidores): ip dhcp -> DORA IP 10.0.10.113/24 GW 10.0.10.66 | IP 10.0.10.113/24 GW 10.0.10.66 DHCP SERVER 10.0.10.66 => rogue (Kali)
+17:20:46 2a intento 2 (ambos servidores): ip dhcp -> DORA IP 10.0.10.113/24 GW 10.0.10.66 | IP 10.0.10.113/24 GW 10.0.10.66 DHCP SERVER 10.0.10.66 => rogue (Kali)
+17:20:53 2a intento 3 (ambos servidores): ip dhcp -> DORA IP 10.0.10.113/24 GW 10.0.10.66 | IP 10.0.10.113/24 GW 10.0.10.66 DHCP SERVER 10.0.10.66 => rogue (Kali)
+17:21:00 2a intento 4 (ambos servidores): ip dhcp -> DORA IP 10.0.10.113/24 GW 10.0.10.66 | IP 10.0.10.113/24 GW 10.0.10.66 DHCP SERVER 10.0.10.66 => rogue (Kali)
+17:21:07 2a intento 5 (ambos servidores): ip dhcp -> DORA IP 10.0.10.113/24 GW 10.0.10.66 | IP 10.0.10.113/24 GW 10.0.10.66 DHCP SERVER 10.0.10.66 => rogue (Kali)
+17:24:40 5 intento 1 (con DHCP snooping): ip dhcp -> DORA IP 10.0.10.11/24 GW 10.0.10.1 | IP 10.0.10.11/24 GW 10.0.10.1 DHCP SERVER 10.0.10.1 => legitimo (SW1)
+17:24:46 5 intento 2 (con DHCP snooping): ip dhcp -> DORA IP 10.0.10.11/24 GW 10.0.10.1 | IP 10.0.10.11/24 GW 10.0.10.1 DHCP SERVER 10.0.10.1 => legitimo (SW1)
+17:24:53 5 intento 3 (con DHCP snooping): ip dhcp -> DORA IP 10.0.10.11/24 GW 10.0.10.1 | IP 10.0.10.11/24 GW 10.0.10.1 DHCP SERVER 10.0.10.1 => legitimo (SW1)
+17:25:01 5 intento 4 (con DHCP snooping): ip dhcp -> DORA IP 10.0.10.11/24 GW 10.0.10.1 | IP 10.0.10.11/24 GW 10.0.10.1 DHCP SERVER 10.0.10.1 => legitimo (SW1)
+17:25:07 5 intento 5 (con DHCP snooping): ip dhcp -> DORA IP 10.0.10.11/24 GW 10.0.10.1 | IP 10.0.10.11/24 GW 10.0.10.1 DHCP SERVER 10.0.10.1 => legitimo (SW1)
+17:28:30 restauracion: ip dhcp -> DORA IP 10.0.10.11/24 GW 10.0.10.1 | IP 10.0.10.11/24 GW 10.0.10.1 DHCP SERVER 10.0.10.1 => legitimo (SW1)
+17:28:43 METRICAS 2a (ambos): ['rogue (Kali)', 'rogue (Kali)', 'rogue (Kali)', 'rogue (Kali)', 'rogue (Kali)']
+17:28:43 METRICAS 2b usado=False: []
+17:28:43 METRICAS con defensa: ['legitimo (SW1)', 'legitimo (SW1)', 'legitimo (SW1)', 'legitimo (SW1)', 'legitimo (SW1)']

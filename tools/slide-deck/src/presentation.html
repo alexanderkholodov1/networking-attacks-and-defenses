@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ataques de capa 2 y sus contramedidas</title>
+<script>(function(){var t=null;try{t=localStorage.getItem('l2-theme')}catch(e){}document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');})();</script>
+<style>/*CSS*/</style>
+</head>
+<body>
+
+<!-- ===== icons ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-pc" viewBox="0 0 120 100">
+      <rect x="8" y="6" width="104" height="66" rx="8" fill="var(--node)" stroke="currentColor" stroke-width="5"/>
+      <rect x="18" y="16" width="84" height="46" rx="3" fill="currentColor" opacity=".16"/>
+      <path d="M48 72 L44 88 L76 88 L72 72" fill="var(--node)" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M34 92 L86 92" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-kali" viewBox="0 0 120 100">
+      <rect x="16" y="8" width="88" height="60" rx="7" fill="var(--node)" stroke="currentColor" stroke-width="5"/>
+      <path d="M60 18 C44 18 40 34 42 52 L78 52 C80 34 76 18 60 18 Z" fill="currentColor" opacity=".9"/>
+      <ellipse cx="60" cy="40" rx="11" ry="12" fill="var(--node)"/>
+      <path d="M6 76 L114 76 L104 90 L16 90 Z" fill="var(--node)" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-srv" viewBox="0 0 120 100">
+      <rect x="26" y="4" width="68" height="28" rx="5" fill="var(--node)" stroke="currentColor" stroke-width="5"/>
+      <rect x="26" y="36" width="68" height="28" rx="5" fill="var(--node)" stroke="currentColor" stroke-width="5"/>
+      <rect x="26" y="68" width="68" height="28" rx="5" fill="var(--node)" stroke="currentColor" stroke-width="5"/>
+      <circle cx="40" cy="18" r="4" fill="currentColor"/><circle cx="40" cy="50" r="4" fill="currentColor"/><circle cx="40" cy="82" r="4" fill="currentColor"/>
+      <path d="M54 18 H82 M54 50 H82 M54 82 H82" stroke="currentColor" stroke-width="4" opacity=".5"/>
+    </symbol>
+    <symbol id="i-switch" viewBox="0 0 160 70">
+      <path d="M10 22 L30 6 L150 6 L150 50 L130 64 L10 64 Z" fill="var(--node)" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M10 22 L130 22 L150 6 M130 22 L130 64" fill="none" stroke="currentColor" stroke-width="4" opacity=".6"/>
+      <g fill="currentColor" opacity=".8"><rect x="20" y="34" width="14" height="11" rx="2"/><rect x="40" y="34" width="14" height="11" rx="2"/><rect x="60" y="34" width="14" height="11" rx="2"/><rect x="80" y="34" width="14" height="11" rx="2"/><rect x="100" y="34" width="14" height="11" rx="2"/></g>
+      <path d="M20 54 H114" stroke="currentColor" stroke-width="3" stroke-dasharray="3 7" opacity=".7"/>
+    </symbol>
+    <symbol id="i-cloud" viewBox="0 0 120 80">
+      <path d="M30 66 C12 66 8 44 24 40 C22 22 46 14 56 28 C64 12 92 16 92 36 C110 36 112 66 92 66 Z" fill="var(--node)" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-win" viewBox="0 0 120 90">
+      <rect x="6" y="6" width="108" height="78" rx="8" fill="var(--node)" stroke="currentColor" stroke-width="5"/>
+      <path d="M6 24 H114" stroke="currentColor" stroke-width="4"/>
+      <circle cx="18" cy="15" r="3.5" fill="currentColor"/><circle cx="30" cy="15" r="3.5" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 120 80">
+      <path d="M6 40 C30 6 90 6 114 40 C90 74 30 74 6 40 Z" fill="var(--node)" stroke="currentColor" stroke-width="5"/>
+      <circle cx="60" cy="40" r="16" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-code" viewBox="0 0 120 90">
+      <rect x="6" y="6" width="108" height="78" rx="8" fill="var(--node)" stroke="currentColor" stroke-width="5"/>
+      <path d="M40 30 L24 45 L40 60 M80 30 L96 45 L80 60 M66 26 L54 64" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ================= 1 COVER ================= -->
+<section id="s1" data-title="Portada">
+  <div class="in">
+    <div>
+      <span class="tag">Seguridad de capa 2 · Universidad San Francisco de Quito</span>
+      <h1>Ataques de <dfn data-g="capa2">capa 2</dfn><br><em>y sus contramedidas</em></h1>
+      <div class="people">
+        <div><b>Alexander Kholodov</b><span>@alexanderkholodov1</span></div>
+        <div><b>Liam Huang</b><span>@IamL-jh</span></div>
+      </div>
+      <div class="meta">Proyecto final de la materia de Redes · noviembre–diciembre de 2026</div>
+      <div class="hint">Baja con la rueda, las flechas o el clicker. Pasa el cursor por las palabras subrayadas y pulsa los botones ▶.</div>
+    </div>
+    <svg class="sw-art" viewBox="0 0 800 560" aria-hidden="true">
+      <defs>
+        <linearGradient id="g-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ind)" stop-opacity=".55"/><stop offset="1" stop-color="var(--ind2)" stop-opacity=".18"/></linearGradient>
+        <linearGradient id="g-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--node)"/><stop offset="1" stop-color="var(--bg1)"/></linearGradient>
+        <radialGradient id="g-glow"><stop offset="0" stop-color="var(--amb)" stop-opacity=".55"/><stop offset="1" stop-color="var(--amb)" stop-opacity="0"/></radialGradient>
+      </defs>
+      <ellipse class="breath" cx="400" cy="440" rx="330" ry="60" fill="url(#g-glow)"/>
+      <path d="M120 200 L680 200 L740 150 L180 150 Z" fill="url(#g-top)" stroke="var(--glassb)" stroke-width="2"/>
+      <rect x="120" y="200" width="560" height="170" rx="14" fill="url(#g-face)" stroke="var(--nodeb)" stroke-width="2"/>
+      <path d="M680 200 L740 150 L740 320 L680 370 Z" fill="var(--ind2)" fill-opacity=".22" stroke="var(--glassb)" stroke-width="2"/>
+      <text x="146" y="236" fill="var(--mut)" style="font:600 20px Bahnschrift,'Segoe UI',sans-serif;letter-spacing:.2em">SW1 · IOSvL2</text>
+      <!--PORTS-->
+    </svg>
+  </div>
+</section>
+
+<!-- ================= 2 LAYER 2 ================= -->
+<section id="s2" class="multi" data-title="La capa 2">
+  <div class="scr"><div class="in">
+    <div class="hd"><span class="n">02</span><h2>La <dfn data-g="capa2">capa 2</dfn> no verifica quién envía</h2></div>
+    <p class="lead">Dentro de una red local, los equipos se comunican con <dfn data-g="trama">tramas</dfn>. Así es una:</p>
+    <div class="frame" id="frame">
+      <div class="fld f-dst" data-tip="MAC destino · 6 bytes|A quién va. ff:ff:ff:ff:ff:ff es broadcast: el switch la copia a todos los puertos de la misma VLAN, y a ninguno de otra."><span class="fn">Para</span><span class="fv">ff:ff:ff:ff:ff:ff</span></div>
+      <div class="fld f-src" data-tip="MAC origen · 6 bytes|Quién la envía. La escribe el propio emisor, y por defecto nadie comprueba que sea la suya."><span class="fn">De</span><span class="fv">00:50:79:66:68:00</span></div>
+      <div class="fld f-tag" data-tip="Etiqueta 802.1Q · 4 bytes|Dice a qué VLAN va la trama. Solo viaja por los troncales, entre switches. En el puerto de un usuario no va: la VLAN la decide el switch según el puerto."><span class="fn">VLAN</span><span class="fv">10</span></div>
+      <div class="fld f-typ" data-tip="Tipo · 2 bytes|Qué lleva dentro. 0x0800 es IP, 0x0806 es ARP."><span class="fn">Tipo</span><span class="fv">0x0800</span></div>
+      <div class="fld f-pay" data-tip="Datos|Aquí, PC1 pidiendo una IP por DHCP."><span class="fn">Datos</span><span class="fv">«dame una IP»</span></div>
+    </div>
+    <div class="notes rv">
+      <div class="note n-dst"><b>a todos en su <dfn data-g="vlan">VLAN</dfn></b><span>también a un intruso conectado en ella</span></div>
+      <div class="note n-src"><b>nadie lo verifica</b><span>cualquiera puede escribir otra <dfn data-g="mac">MAC</dfn></span></div>
+      <div class="note n-tag"><b>solo en <dfn data-g="troncal">troncales</dfn></b><span>en el <dfn data-g="puerto">puerto</dfn> de un usuario, la <dfn data-g="vlan">VLAN</dfn> la decide el <dfn data-g="switch">switch</dfn></span></div>
+    </div>
+    <p class="lead" style="text-align:center;margin-top:2.4rem">Por defecto, nada en la <dfn data-g="capa2">capa 2</dfn> comprueba quién envía. <b>Cree lo que lee.</b></p>
+  </div></div>
+
+  <div class="scr"><div class="in">
+    <h3>Cómo trabaja un <dfn data-g="switch">switch</dfn></h3>
+    <p class="s">Elige el tipo de <dfn data-g="trama">trama</dfn> y pulsa los equipos. Arriba, la <dfn data-g="trama">trama</dfn> que viaja.</p>
+    <div class="lab" id="lab2">
+      <div class="glass pad">
+        <div class="bar"><button class="btn on" data-ft="uni">A un equipo</button><button class="btn" data-ft="bc">A todos (broadcast)</button></div>
+        <div class="hdr" id="labhdr"><div><span>Para</span><b id="h-dst">·</b></div><div><span>De</span><b id="h-src">·</b></div><div><span>Tipo</span><b id="h-typ">·</b></div></div>
+        <svg id="labsvg" viewBox="0 0 900 400" style="width:100%;height:auto">
+          <use href="#i-switch" x="330" y="20" width="240" height="105" style="color:var(--amb)"/>
+          <path id="up-a" class="wire" d="M150,250 C150,180 400,160 410,110"/><path id="dn-a" d="M410,110 C400,160 150,180 150,250" fill="none"/>
+          <path id="up-b" class="wire" d="M450,250 L450,115"/><path id="dn-b" d="M450,115 L450,250" fill="none"/>
+          <path id="up-c" class="wire" d="M750,250 C750,180 500,160 490,110"/><path id="dn-c" d="M490,110 C500,160 750,180 750,250" fill="none"/>
+          <text x="330" y="175" class="bk" text-anchor="end">puerto 1</text><text x="462" y="200" class="bk">2</text><text x="570" y="175" class="bk">3</text>
+          <g class="hostbtn" data-h="a"><rect x="40" y="240" width="220" height="155" rx="16" fill="transparent" stroke="transparent"/><use href="#i-pc" x="90" y="250" width="120" height="100" style="color:var(--ind)"/><text x="150" y="378" text-anchor="middle" class="bk" style="fill:var(--ink)">…:0a</text></g>
+          <g class="hostbtn" data-h="b"><rect x="340" y="240" width="220" height="155" rx="16" fill="transparent" stroke="transparent"/><use href="#i-pc" x="390" y="250" width="120" height="100" style="color:var(--ind)"/><text x="450" y="378" text-anchor="middle" class="bk" style="fill:var(--ink)">…:0b</text></g>
+          <g class="hostbtn" data-h="c"><rect x="640" y="240" width="220" height="155" rx="16" fill="transparent" stroke="transparent"/><use href="#i-pc" x="690" y="250" width="120" height="100" style="color:var(--ind)"/><text x="750" y="378" text-anchor="middle" class="bk" style="fill:var(--ink)">…:0c</text></g>
+        </svg>
+        <div class="info" id="labmsg">Haz clic en el equipo que envía.</div>
+      </div>
+      <div class="glass pad">
+        <h4><dfn data-g="tablamac">Tabla MAC</dfn> del <dfn data-g="switch">switch</dfn></h4>
+        <table class="mt" id="mt"><thead><tr><th><dfn data-g="mac">MAC</dfn></th><th><dfn data-g="puerto">Puerto</dfn></th></tr></thead><tbody></tbody></table>
+        <div class="bar"><button class="btn" id="labreset">Vaciar la tabla</button></div>
+        <ol class="rules">
+          <li>Anota quién envió y por qué <dfn data-g="puerto">puerto</dfn>.</li>
+          <li>Destino conocido: solo a ese <dfn data-g="puerto">puerto</dfn>.</li>
+          <li>Desconocido o a todos: a todos los <dfn data-g="puerto">puertos</dfn>.</li>
+        </ol>
+      </div>
+    </div>
+  </div></div>
+
+  <div class="scr"><div class="in">
+    <h3>Tres protocolos que preguntan a todos</h3>
+    <p class="s">Pulsa cada tarjeta para girarla.</p>
+    <div class="acr">
+      <div class="flip"><div class="fi">
+        <div class="fa"><span class="big c-amb"><dfn data-g="arp">ARP</dfn></span><span class="sub"><b>A</b>ddress <b>R</b>esolution <b>P</b>rotocol</span><svg viewBox="0 0 400 190" data-mini data-loop>
+<path id="pa1" d="M95,140 L305,140" fill="none" stroke="var(--wire)" stroke-width="4"/>
+<path id="pa2" d="M80,110 C110,40 170,30 200,40" fill="none" stroke="var(--wire)" stroke-width="4"/>
+<path id="pa3" d="M305,128 L95,128" fill="none"/>
+<use href="#i-pc" x="20" y="100" width="80" height="66" style="color:var(--ind)"/>
+<use href="#i-pc" x="200" y="10" width="64" height="53" style="color:var(--ind)"/>
+<use href="#i-switch" x="300" y="115" width="90" height="40" style="color:var(--amb)"/>
+<text x="345" y="180" text-anchor="middle" class="bk" style="font-size:15px">10.0.10.1</text>
+<circle class="mpk pkt" r="9" fill="var(--amb)" style="color:var(--amb)" opacity="0" data-path="pa1" data-d="1.2" data-lb="¿10.0.10.1?"/>
+<circle class="mpk pkt" r="9" fill="var(--amb)" style="color:var(--amb)" opacity="0" data-path="pa2" data-d="1.2"/>
+<circle class="mpk pkt" r="9" fill="var(--grn)" style="color:var(--grn)" opacity="0" data-path="pa3" data-t="1.5" data-d="1.2" data-lb="soy yo"/></svg><span class="what"><dfn data-g="ip">IP</dfn> → <dfn data-g="mac">MAC</dfn></span><span class="turn">dónde está la confianza</span></div>
+        <div class="fb"><span class="big c-amb"><dfn data-g="arp">ARP</dfn></span><p class="what2">Contesta cualquiera.</p><p class="c-cor">Y se le cree.</p><p class="tec"><dfn data-g="pc1">PC1</dfn> pregunta a toda su <dfn data-g="vlan">VLAN</dfn> «¿quién tiene 10.0.10.1?» y anota la <dfn data-g="mac">MAC</dfn> que le respondan. Nada comprueba que quien responde sea de verdad el <dfn data-g="gateway">gateway</dfn>.</p></div>
+      </div></div>
+      <div class="flip"><div class="fi">
+        <div class="fa"><span class="big c-amb"><dfn data-g="dhcp">DHCP</dfn></span><span class="sub"><b>D</b>ynamic <b>H</b>ost <b>C</b>onfiguration <b>P</b>rotocol</span><svg viewBox="0 0 400 190" data-mini data-loop>
+<path id="pd1" d="M95,140 L305,140" fill="none" stroke="var(--wire)" stroke-width="4"/>
+<path id="pd2" d="M80,110 C110,40 170,30 200,40" fill="none" stroke="var(--wire)" stroke-width="4"/>
+<path id="pd3" d="M305,128 L95,128" fill="none"/>
+<use href="#i-pc" x="20" y="100" width="80" height="66" style="color:var(--ind)"/>
+<text x="60" y="185" text-anchor="middle" class="bk" style="font-size:15px">sin IP</text>
+<use href="#i-pc" x="200" y="10" width="64" height="53" style="color:var(--ind)"/>
+<use href="#i-switch" x="300" y="115" width="90" height="40" style="color:var(--amb)"/>
+<text x="345" y="180" text-anchor="middle" class="bk" style="font-size:15px">servidor</text>
+<circle class="mpk pkt" r="9" fill="var(--amb)" style="color:var(--amb)" opacity="0" data-path="pd1" data-d="1.2" data-lb="¿una IP?"/>
+<circle class="mpk pkt" r="9" fill="var(--amb)" style="color:var(--amb)" opacity="0" data-path="pd2" data-d="1.2"/>
+<circle class="mpk pkt" r="9" fill="var(--grn)" style="color:var(--grn)" opacity="0" data-path="pd3" data-t="1.5" data-d="1.2" data-lb="toma .11"/></svg><span class="what">da <dfn data-g="ip">IP</dfn>, <dfn data-g="gateway">gateway</dfn> y <dfn data-g="dns">DNS</dfn></span><span class="turn">dónde está la confianza</span></div>
+        <div class="fb"><span class="big c-amb"><dfn data-g="dhcp">DHCP</dfn></span><p class="what2">Gana la primera oferta.</p><p class="c-cor">Venga de quien venga.</p><p class="tec"><dfn data-g="pc1">PC1</dfn> pide «necesito una <dfn data-g="ip">IP</dfn>» a toda su <dfn data-g="vlan">VLAN</dfn> y se queda con la primera respuesta: <dfn data-g="ip">IP</dfn>, <dfn data-g="gateway">gateway</dfn> y <dfn data-g="dns">DNS</dfn>. No sabe cuál es el servidor legítimo.</p></div>
+      </div></div>
+      <div class="flip"><div class="fi">
+        <div class="fa"><span class="big c-amb"><dfn data-g="dtp">DTP</dfn></span><span class="sub"><b>D</b>ynamic <b>T</b>runking <b>P</b>rotocol</span><svg viewBox="0 0 400 190" data-mini data-loop>
+<path id="pt1" d="M110,95 L290,95" fill="none" stroke="var(--wire)" stroke-width="4"/>
+<path id="pt2" d="M290,108 L110,108" fill="none"/>
+<path id="pt3" d="M110,122 L290,122" fill="none" stroke="var(--tur)" stroke-opacity=".35" stroke-width="4"/>
+<use href="#i-switch" x="10" y="80" width="100" height="44" style="color:var(--amb)"/>
+<use href="#i-switch" x="290" y="80" width="100" height="44" style="color:var(--amb)"/>
+<circle class="mpk pkt" r="9" fill="var(--amb)" style="color:var(--amb)" opacity="0" data-path="pt1" data-d="1.2" data-lb="¿troncal?"/>
+<circle class="mpk pkt" r="9" fill="var(--grn)" style="color:var(--grn)" opacity="0" data-path="pt2" data-t="1.4" data-d="1.2" data-lb="sí"/>
+<circle class="mpk pkt" r="8" fill="var(--ind)" style="color:var(--ind)" opacity="0" data-path="pt3" data-t="2.8" data-d="1.2" data-lb="VLAN 10"/>
+<circle class="mpk pkt" r="8" fill="var(--tur)" style="color:var(--tur)" opacity="0" data-path="pt3" data-t="3.3" data-d="1.2" data-lb="VLAN 20"/></svg><span class="what">arma un <dfn data-g="troncal">troncal</dfn>: varias <dfn data-g="vlan">VLAN</dfn> por un cable</span><span class="turn">dónde está la confianza</span></div>
+        <div class="fb"><span class="big c-amb"><dfn data-g="dtp">DTP</dfn></span><p class="what2">El <dfn data-g="puerto">puerto</dfn> acepta.</p><p class="c-cor">Sin saber si del otro lado hay un <dfn data-g="switch">switch</dfn>.</p><p class="tec">Un <dfn data-g="puerto">puerto</dfn> en <i><dfn data-g="dynauto">dynamic auto</dfn></i> se vuelve <dfn data-g="troncal">troncal</dfn> si alguien se lo pide por <dfn data-g="dtp">DTP</dfn>. Un <dfn data-g="troncal">troncal</dfn> lleva todas las <dfn data-g="vlan">VLAN</dfn>, no solo la del usuario.</p></div>
+      </div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= 3 THE THREATS ================= -->
+<section id="s3" class="multi" data-title="Las amenazas">
+  <div class="scr"><div class="in">
+    <div class="hd"><span class="n">03</span><h2>Qué puede hacer alguien conectado a un <dfn data-g="puerto">puerto</dfn></h2></div>
+    <p class="lead" style="margin-bottom:1.4rem">Un <b><dfn data-g="puerto">puerto</dfn> libre</b> en la pared de una oficina. Alguien conecta su laptop y queda en la misma red que <dfn data-g="pc1">PC1</dfn>, sin que nadie le pida nada. Puede hacer tres cosas.</p>
+    <div class="three">
+      <div class="glass threat">
+        <div class="v">Escuchar</div>
+        <svg viewBox="0 0 400 250" data-mini data-loop data-caps='[[0,"Intruso → PC1 · «10.0.10.1 está en 00:50:56:00:10:66»"],[1.6,"PC1 cree que el intruso es el gateway. Su tráfico pasa por él, que lo lee y lo reenvía"]]'>
+          <path d="M100,205 L280,205" stroke="var(--wire)" stroke-width="4" stroke-dasharray="6 10" fill="none"/>
+          <path id="m3a" d="M175,80 C120,100 90,130 75,165" fill="none" stroke="var(--cor)" stroke-opacity=".35" stroke-width="3"/>
+          <path id="m3b" d="M75,165 C90,120 140,90 185,90" fill="none" stroke="var(--amb)" stroke-opacity=".35" stroke-width="3"/>
+          <path id="m3c" d="M215,90 C270,95 310,130 325,165" fill="none" stroke="var(--amb)" stroke-opacity=".35" stroke-width="3"/>
+          <use href="#i-pc" x="30" y="165" width="80" height="66" style="color:var(--ind)"/>
+          <use href="#i-switch" x="280" y="175" width="100" height="44" style="color:var(--amb)"/>
+          <text x="330" y="240" text-anchor="middle" class="bk" style="font-size:16px">gateway</text>
+          <use href="#i-kali" x="160" y="22" width="80" height="66" style="color:var(--cor)"/>
+          <circle class="mpk pkt" r="9" fill="var(--cor)" style="color:var(--cor)" opacity="0" data-path="m3a" data-d="1.2" data-lb="ARP reply"/>
+          <circle class="mpk pkt" r="9" fill="var(--amb)" style="color:var(--amb)" opacity="0" data-path="m3b" data-t="1.6" data-d="1.1" data-lb="ping"/>
+          <circle class="mpk pkt" r="9" fill="var(--amb)" style="color:var(--amb)" opacity="0" data-path="m3c" data-t="2.8" data-d="1.1" data-lb="ping"/>
+        </svg>
+        <div class="cap"></div>
+      </div>
+      <div class="glass threat">
+        <div class="v">Suplantar</div>
+        <svg viewBox="0 0 400 250" data-mini data-loop data-caps='[[0,"PC1 a todos · DISCOVER «¿quién me da una IP?»"],[1.2,"El intruso responde primero · IP 10.0.10.113, gateway 10.0.10.66"],[2.5,"La oferta real llega tarde: PC1 ya eligió la del intruso"]]'>
+          <path id="m3d" d="M110,200 L290,200" fill="none" stroke="var(--amb)" stroke-opacity=".35" stroke-width="3"/>
+          <path id="m3e" d="M75,165 C90,120 140,90 185,90" fill="none" stroke="var(--amb)" stroke-opacity=".35" stroke-width="3"/>
+          <path id="m3f" d="M175,80 C120,100 90,130 75,165" fill="none" stroke="var(--cor)" stroke-opacity=".35" stroke-width="3"/>
+          <path id="m3g" d="M290,212 L110,212" fill="none"/>
+          <use href="#i-pc" x="30" y="165" width="80" height="66" style="color:var(--ind)"/>
+          <use href="#i-switch" x="280" y="175" width="100" height="44" style="color:var(--amb)"/>
+          <text x="330" y="240" text-anchor="middle" class="bk" style="font-size:16px">DHCP real</text>
+          <use href="#i-kali" x="160" y="22" width="80" height="66" style="color:var(--cor)"/>
+          <circle class="mpk pkt" r="9" fill="var(--amb)" style="color:var(--amb)" opacity="0" data-path="m3d" data-d="1.1" data-lb="DISCOVER"/>
+          <circle class="mpk pkt" r="9" fill="var(--amb)" style="color:var(--amb)" opacity="0" data-path="m3e" data-d="1" data-lb=""/>
+          <circle class="mpk pkt" r="9" fill="var(--cor)" style="color:var(--cor)" opacity="0" data-path="m3f" data-t="1.2" data-d=".8" data-lb="OFFER"/>
+          <circle class="mpk pkt" r="9" fill="var(--grn)" style="color:var(--grn)" opacity="0" data-path="m3g" data-t="2.4" data-d="1.4" data-lb="OFFER real"/>
+        </svg>
+        <div class="cap"></div>
+      </div>
+      <div class="glass threat">
+        <div class="v">Saltar</div>
+        <svg viewBox="0 0 400 250" data-mini data-loop data-caps='[[0,"Intruso → puerto · DTP «formemos un troncal»"],[1.3,"El puerto acepta: ahora lleva todas las VLAN"],[2.5,"El intruso marca su trama con VLAN 20 y llega a SRV20 sin pasar por la ACL"]]'>
+          <rect x="8" y="110" width="176" height="135" rx="16" fill="var(--z10)" stroke="var(--ind)" stroke-dasharray="6 6"/>
+          <rect x="216" y="110" width="176" height="135" rx="16" fill="var(--z20)" stroke="var(--tur)" stroke-dasharray="6 6"/>
+          <rect x="193" y="120" width="14" height="125" rx="4" fill="var(--amb)" opacity=".8"/>
+          <text x="200" y="112" text-anchor="middle" class="bk" style="font-size:15px;fill:var(--amb)">ACL</text>
+          <use href="#i-switch" x="150" y="8" width="100" height="44" style="color:var(--amb)"/>
+          <path id="m3h" d="M90,165 C90,110 160,70 190,50" fill="none" stroke="var(--cor)" stroke-opacity=".35" stroke-width="3"/>
+          <path id="m3i" d="M190,50 C160,70 90,110 90,165" fill="none"/>
+          <path id="m3j" d="M90,165 C90,110 160,70 200,50 C240,70 310,110 310,165" fill="none" stroke="var(--tur)" stroke-opacity=".35" stroke-width="3"/>
+          <use href="#i-kali" x="50" y="165" width="80" height="66" style="color:var(--cor)"/>
+          <use href="#i-srv" x="270" y="165" width="80" height="70" style="color:var(--tur)"/>
+          <circle class="mpk pkt" r="9" fill="var(--cor)" style="color:var(--cor)" opacity="0" data-path="m3h" data-d="1" data-lb="DTP"/>
+          <circle class="mpk pkt" r="9" fill="var(--amb)" style="color:var(--amb)" opacity="0" data-path="m3i" data-t="1.3" data-d=".9" data-lb="troncal"/>
+          <circle class="mpk pkt" r="9" fill="var(--tur)" style="color:var(--tur)" opacity="0" data-path="m3j" data-t="2.5" data-d="1.8" data-lb="VLAN 20"/>
+        </svg>
+        <div class="cap"></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="scr"><div class="in">
+    <div class="hd"><span class="n">03</span><h2>Cada ataque tiene un nombre y una defensa</h2></div>
+    <div class="names">
+      <div class="nmc"><span class="conn"></span><div class="glass nmp"><span class="tag">escuchar se llama</span><h3><dfn data-g="arpspoofing">ARP spoofing</dfn></h3>
+        <p>El intruso responde «el <dfn data-g="gateway">gateway</dfn> soy yo» a preguntas <dfn data-g="arp">ARP</dfn> que nadie verifica. <dfn data-g="pc1">PC1</dfn> le envía su tráfico.</p>
+        <p class="def">Defensa · <dfn data-g="dai">DAI</dfn></p>
+        <p class="tec">El <dfn data-g="switch">switch</dfn> compara cada respuesta <dfn data-g="arp">ARP</dfn> con su lista de quién recibió qué <dfn data-g="ip">IP</dfn> en qué <dfn data-g="puerto">puerto</dfn>. Si no coincide, la descarta.</p></div></div>
+      <div class="nmc"><span class="conn"></span><div class="glass nmp"><span class="tag">suplantar se llama</span><h3><dfn data-g="dhcpspoofing">DHCP spoofing</dfn></h3>
+        <p>El intruso monta un servidor <dfn data-g="dhcp">DHCP</dfn> falso y responde antes que el real: <dfn data-g="pc1">PC1</dfn> recibe al intruso como <dfn data-g="gateway">gateway</dfn>.</p>
+        <p class="def">Defensa · <dfn data-g="snooping">DHCP snooping</dfn></p>
+        <p class="tec">Los <dfn data-g="puerto">puertos</dfn> de usuario solo pueden pedir una <dfn data-g="ip">IP</dfn>. Una oferta <dfn data-g="dhcp">DHCP</dfn> que entra por ellos se descarta.</p></div></div>
+      <div class="nmc"><span class="conn"></span><div class="glass nmp"><span class="tag">saltar se llama</span><h3><dfn data-g="vlanhop">VLAN hopping</dfn></h3>
+        <p>El intruso convence al <dfn data-g="puerto">puerto</dfn> de volverse <dfn data-g="troncal">troncal</dfn> (<dfn data-g="dtp">DTP</dfn>) y envía <dfn data-g="trama">tramas</dfn> marcadas con otra <dfn data-g="vlan">VLAN</dfn>.</p>
+        <p class="def">Defensa · <dfn data-g="access">access</dfn> + <dfn data-g="nonegotiate">nonegotiate</dfn></p>
+        <p class="tec">El <dfn data-g="puerto">puerto</dfn> queda fijo como <dfn data-g="puerto">puerto</dfn> de un solo equipo y deja de negociar <dfn data-g="troncal">troncales</dfn>.</p></div></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= 4 FROM THE PROPOSAL TO THE 3 ================= -->
+<section id="s4" data-title="De la propuesta a los 3">
+  <div class="in">
+    <div class="hd"><span class="n">04</span><h2>De la propuesta a los 3</h2></div>
+    <div class="cols w4">
+      <div>
+        <p class="lead">Se propusieron cinco ataques. <b>Quedaron tres</b> como núcleo.</p>
+        <div class="glass pad" style="margin-top:1.8rem">
+          <p style="margin:0"><b>Cómo se eligieron.</b> Cada ataque del núcleo necesita una contramedida que se pueda verificar. <dfn data-g="arpspoofing">ARP spoofing</dfn> y <dfn data-g="dhcpspoofing">DHCP spoofing</dfn> son la base; el tercero se eligió por <b>lo que se esperaba que el <dfn data-g="switch">switch</dfn> soportara</b>, y las pruebas lo confirmaron antes de atacar.<br><span class="s">Los otros dos están documentados como ampliaciones</span></p>
+        </div>
+      </div>
+      <div>
+        <div class="funnel" id="funnel">
+          <div class="fr out" style="--i:0"><span class="no">1</span><div class="nm"><span><dfn data-g="macflood">MAC flooding</dfn></span><small>llenar la <dfn data-g="tablamac">tabla MAC</dfn></small></div><div class="why">Ampliación · la tabla no se llena: 8&nbsp;464 de 78&nbsp;394&nbsp;504</div></div>
+          <div class="kept">
+            <div class="fr keep" style="--i:1"><span class="no">2</span><div class="nm"><span><dfn data-g="arpspoofing">ARP spoofing</dfn></span><small>respuestas <dfn data-g="arp">ARP</dfn> falsas</small></div><div class="why"><b>Escuchar</b> · defensa <dfn data-g="dai">DAI</dfn></div></div>
+            <div class="fr keep" style="--i:2"><span class="no">3</span><div class="nm"><span><dfn data-g="dhcpspoofing">DHCP spoofing</dfn></span><small>servidor <dfn data-g="dhcp">DHCP</dfn> falso</small></div><div class="why"><b>Suplantar</b> · defensa <dfn data-g="snooping">snooping</dfn></div></div>
+            <div class="fr keep" style="--i:3"><span class="no">4</span><div class="nm"><span><dfn data-g="vlanhop">VLAN hopping</dfn> · <dfn data-g="switchspoof">switch spoofing</dfn></span><small><dfn data-g="troncal">troncal</dfn> por <dfn data-g="dtp">DTP</dfn></small></div><div class="why"><b>Saltar</b> · defensa <dfn data-g="access">access</dfn> + <dfn data-g="nonegotiate">nonegotiate</dfn></div></div>
+            <span class="klabel">los 3</span>
+          </div>
+          <div class="fr out" style="--i:4"><span class="no">5</span><div class="nm"><span><dfn data-g="vlanhop">VLAN hopping</dfn> · <dfn data-g="dtag">double tagging</dfn></span><small>dos etiquetas <dfn data-g="dot1q">802.1Q</dfn></small></div><div class="why">Ampliación · necesita dos <dfn data-g="switch">switches</dfn></div></div>
+        </div>
+        <div class="bar"><button class="btn" id="funnelbtn">↻ Repetir</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 5 OVERALL ARCHITECTURE ================= -->
+<section id="s5" class="multi" data-title="Arquitectura general">
+  <div class="scr"><div class="in">
+    <div class="hd"><span class="n">05</span><h2>Arquitectura general</h2></div>
+    <p class="lead a5">Todo corre en una laptop con Windows. El <dfn data-g="switch">switch</dfn> <dfn data-g="cisco">Cisco</dfn> y las víctimas viven en <dfn data-g="gns3">GNS3</dfn>; el atacante es <b class="c-cor"><dfn data-g="kali">Kali Linux</dfn></b>, un sistema hecho para pruebas de seguridad, en <dfn data-g="vmware">VMware</dfn>.</p>
+    <div class="archfull"><svg class="arch" viewBox="0 0 1700 780">
+      <defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--amb)"/></marker></defs>
+      <rect class="box" x="10" y="10" width="1680" height="760" rx="30" style="fill:none;stroke-dasharray:10 10"/>
+      <use href="#i-win" x="34" y="26" width="60" height="45" style="color:var(--mut)"/>
+      <text class="bt" x="106" y="60">Laptop con Windows</text>
+      <g class="part" data-part="wsl" data-tip="WSL2|Linux dentro de Windows. Deja encendido el hipervisor de Windows, y eso decidió cómo corre el switch.|src:lab/installation/switch/gns3_and_switch_setup.md">
+        <rect x="1350" y="26" width="310" height="46" rx="23" fill="var(--glass)" stroke="var(--glassb)"/><text class="bk" x="1505" y="56" text-anchor="middle">WSL2 · hipervisor activo</text>
+      </g>
+      <g class="part" data-part="gns3" data-tip="GNS3 2.2.61, en servidor local|Ejecuta la imagen real del sistema del switch y reproduce DTP, Spanning Tree y 802.1Q. Packet Tracer quedó solo para el diseño.">
+        <rect class="box hi" x="50" y="100" width="760" height="460" rx="24"/>
+        <text class="bt" x="80" y="146">GNS3 2.2.61</text><text class="bs" x="80" y="178">emulador de redes</text>
+      </g>
+      <g class="part" data-part="qemu" data-tip="QEMU por software|El switch corre sin aceleración por hardware, que no está disponible con el hipervisor de Windows activo. No interfiere con WSL2.|src:lab/installation/switch/gns3_and_switch_setup.md · gns3_server.ini">
+        <rect x="520" y="118" width="270" height="44" rx="22" fill="var(--glass)" stroke="var(--amb)"/><text class="bk" x="655" y="147" text-anchor="middle" style="fill:var(--amb)">QEMU por software</text>
+      </g>
+      <path class="wire" d="M300,300 L190,400"/><path class="wire" d="M370,300 L520,400"/><path class="wire" d="M420,255 L620,255"/>
+      <g class="part" data-part="sw" data-tip="SW1 · Cisco IOSvL2 15.2|El switch. Imagen vios_l2 en QEMU, con 768 MB y 1 CPU. Es gateway de las dos VLAN y servidor DHCP.|src:lab/installation/switch · project.gns3">
+        <use href="#i-switch" x="200" y="200" width="240" height="105" style="color:var(--amb)"/>
+        <text class="bt" x="320" y="340" text-anchor="middle">SW1</text>
+      </g>
+      <g class="part" data-part="vpcs" data-tip="VPCS|PCs virtuales de GNS3. Piden IP por DHCP, hacen ping y muestran su tabla ARP.|src:lab/configs/hosts.md">
+        <use href="#i-pc" x="130" y="400" width="120" height="100" style="color:var(--ind)"/><text class="bt" x="190" y="530" text-anchor="middle">PC1</text><text class="bs" x="190" y="555" text-anchor="middle">víctima</text>
+        <use href="#i-srv" x="460" y="400" width="120" height="100" style="color:var(--tur)"/><text class="bt" x="520" y="530" text-anchor="middle">SRV20</text><text class="bs" x="520" y="555" text-anchor="middle">servidor</text>
+      </g>
+      <g class="part" data-part="cloud" data-tip="Nodo Cloud KALI|Conecta el puerto Gi0/1 del switch con la red VMnet1 de Windows, donde está Kali.|src:project.gns3">
+        <use href="#i-cloud" x="620" y="215" width="120" height="80" style="color:var(--cor)"/><text class="bk" x="680" y="320" text-anchor="middle" style="fill:var(--ink)">Cloud</text>
+      </g>
+      <g class="part" data-part="vmnet" data-tip="VMnet1 · host-only|Red virtual de VMware sin DHCP y sin Internet. El laboratorio queda aislado, como pide la propuesta.|src:lab/installation/windows/prepare_vmnet1.ps1">
+        <path class="wire" d="M740,255 L1100,255" style="stroke:var(--cor);stroke-opacity:.6"/>
+        <rect x="830" y="205" width="200" height="40" rx="20" fill="var(--glass)" stroke="var(--cor)"/><text class="bk" x="930" y="232" text-anchor="middle" style="fill:var(--ink)">VMnet1</text>
+        <text class="bk" x="1010" y="292" text-anchor="middle">aislada</text>
+      </g>
+      <g class="part" data-part="vmw" data-tip="VMware Workstation 26.0.1|Corre la máquina virtual de Kali.|src:vmware.log · lab/README.md">
+        <rect class="box" x="1100" y="100" width="560" height="330" rx="24"/>
+        <text class="bt" x="1130" y="146">VMware Workstation</text>
+      </g>
+      <g class="part" data-part="kali" data-tip="Kali Linux 2026.3|El atacante, con herramientas estándar (Scapy, dnsmasq, yersinia, macof). La propuesta no desarrolla herramientas nuevas.|1536 MB, 2 vCPU, IP 10.0.10.66|src:Kali .vmx">
+        <use href="#i-kali" x="1300" y="190" width="160" height="133" style="color:var(--cor)"/><text class="bt" x="1380" y="360" text-anchor="middle">Kali</text><text class="bs" x="1380" y="390" text-anchor="middle">atacante</text>
+      </g>
+      <g class="part" data-part="ws" data-tip="Wireshark y tshark|Capturan el tráfico de cada cable. Cada ataque y cada defensa guarda su .pcapng o la salida del switch.|src:evidence">
+        <use href="#i-eye" x="1140" y="490" width="110" height="74" style="color:var(--amb)"/><text class="bt" x="1195" y="600" text-anchor="middle">Wireshark</text><text class="bs" x="1195" y="628" text-anchor="middle">captura</text>
+      </g>
+      <g class="part" data-part="py" data-tip="Automatización en Python|Maneja el laboratorio por la API REST de GNS3 y las consolas de cada equipo. Repite un experimento en minutos.|src:code/lab.py">
+        <use href="#i-code" x="1450" y="485" width="110" height="83" style="color:var(--ind)"/><text class="bt" x="1505" y="600" text-anchor="middle">Python</text><text class="bs" x="1505" y="628" text-anchor="middle">automatización</text>
+      </g>
+      <path d="M1140,527 C1000,527 900,500 812,480" fill="none" stroke="var(--amb)" stroke-width="3" stroke-dasharray="6 8" marker-end="url(#ar5)"/>
+      <path d="M1505,485 L1505,440" fill="none" stroke="var(--amb)" stroke-width="3" stroke-dasharray="6 8" marker-end="url(#ar5)"/>
+      <g class="part" data-part="ev" data-tip="Evidencia en el repositorio|Capturas .pcapng, salidas del switch y resultados de cada ataque.|src:evidence · scenarios">
+        <rect class="box" x="50" y="660" width="1610" height="90" rx="20" style="stroke:var(--grn)"/>
+        <text class="bt" x="90" y="715">Evidencia en el repo</text><text class="bs" x="430" y="715">capturas .pcapng · salidas del switch · resultados</text>
+      </g>
+      <path d="M430,560 L430,656" stroke="var(--grn)" stroke-width="3" marker-end="url(#ar5)"/>
+      <path d="M1195,635 L1195,656" stroke="var(--grn)" stroke-width="3" marker-end="url(#ar5)"/>
+      <path d="M1505,635 L1505,656" stroke="var(--grn)" stroke-width="3" marker-end="url(#ar5)"/>
+    </svg></div>
+  </div></div>
+  <div class="scr"><div class="in">
+    <div class="hd"><span class="n">05</span><h2>Por qué esto y no otro</h2></div>
+    <div class="vs">
+      <div class="glass vsc"><span class="tag"><dfn data-g="simulador">Simulador</dfn></span><h3><dfn data-g="packettracer">Packet Tracer</dfn></h3><p class="big2">imita el <dfn data-g="switch">switch</dfn></p><p>Un programa que reproduce el comportamiento con su propio modelo. No deja conectar a <dfn data-g="kali">Kali</dfn> ni enviar paquetes fabricados.</p><p class="s">Se usó solo para diseñar.</p></div>
+      <div class="vsx">vs</div>
+      <div class="glass vsc ok"><span class="tag grn"><dfn data-g="emulador">Emulador</dfn></span><h3><dfn data-g="gns3">GNS3</dfn></h3><p class="big2">corre el sistema real del <dfn data-g="switch">switch</dfn></p><p>Ejecuta el sistema operativo real del <dfn data-g="switch">switch</dfn> <dfn data-g="cisco">Cisco</dfn> (<dfn data-g="iosvl2">IOSvL2</dfn> 15.2) y lo conecta con máquinas reales, como <dfn data-g="kali">Kali</dfn>.</p><p class="s">Lo que pasa aquí es lo que haría ese sistema.</p></div>
+    </div>
+    <span class="tag" style="margin-top:1.2rem;display:block">Las demás decisiones</span>
+    <div class="why why4"><div class="wr si" data-tip="VMware y no VirtualBox|Convive con WSL2 usando el hipervisor de Windows, trae la red host-only VMnet1 que se aísla por script, y vmrun permite automatizar Kali."><b>VMware <i>y no</i> VirtualBox</b><small>convive con WSL2 y se automatiza</small></div><div class="wr si" data-tip="Kali y no otra distribución|VM oficial para VMware ya instalada, y las herramientas de los ataques (Scapy, yersinia, dnsmasq) a un apt-get."><b>Kali <i>y no</i> otra distribución</b><small>VM oficial con todas las herramientas</small></div><div class="wr si" data-tip="VPCS y no máquinas virtuales completas|Víctima y servidor livianos que no le quitan memoria al switch emulado."><b>VPCS <i>y no</i> máquinas virtuales completas</b><small>livianos, dejan la memoria al switch</small></div><div class="wr si" data-tip="VMnet1 sin DHCP ni Internet|El aislamiento que exige el laboratorio. Con su DHCP apagado no compite un tercer servidor en el ataque 2."><b>VMnet1 sin DHCP ni Internet</b><small>el laboratorio, aislado</small></div></div>
+    <div class="evs"><button class="ev" data-ev="docs/3_decisions.md" data-hl="^\| \*\*">todas las decisiones con su respaldo</button></div>
+  </div></div>
+</section>
+
+<!-- ================= 6 THE ROAD ================= -->
+<section id="s6" class="multi" data-title="El camino hasta el laboratorio">
+  <div class="scr"><div class="in">
+    <div class="hd"><span class="n">06</span><h2>El camino hasta el laboratorio</h2></div>
+    <div class="tline">
+      <div class="tl "><span class="tn">1</span><div class="tt"><span class="tag ">El plan</span><h4>El <dfn data-g="switch">switch</dfn> en la <dfn data-g="gns3vm">GNS3 VM</dfn>, dentro de <dfn data-g="vmware">VMware</dfn></h4><p>Es la forma habitual: una máquina virtual con aceleración para que el <dfn data-g="switch">switch</dfn> corra rápido.</p></div><div class="tr"><figure class="real "><img class="shot" src="img/vmware_library.webp" alt="VMware"><figcaption><b><dfn data-g="vmware">VMware</dfn></b> la <dfn data-g="gns3vm">GNS3 VM</dfn> y <dfn data-g="kali">Kali</dfn>, listas en la biblioteca</figcaption></figure></div></div>
+      <div class="tl bad"><span class="tn">2</span><div class="tt"><span class="tag cor">El choque</span><h4>La <dfn data-g="gns3vm">GNS3 VM</dfn> no arranca: <dfn data-g="wsl2">WSL2</dfn> ocupa el <dfn data-g="hiper">hipervisor</dfn></h4><p><dfn data-g="wsl2">WSL2</dfn> deja encendido el <dfn data-g="hiper">hipervisor</dfn> de Windows. <dfn data-g="vmware">VMware</dfn> corre encima de él y no puede darle <dfn data-g="anidada">virtualización anidada</dfn> a la <dfn data-g="gns3vm">GNS3 VM</dfn>. Apagar <dfn data-g="wsl2">WSL2</dfn> rompía el resto del entorno.</p></div><div class="tr"><p class="cita"><span>vmware.log de la <dfn data-g="gns3vm">GNS3 VM</dfn> · 21/11/2026</span><code>Virtualized Intel VT-x/EPT is not supported on this platform.</code></p></div></div>
+      <div class="tl ok"><span class="tn">3</span><div class="tt"><span class="tag grn">La solución</span><h4>El <dfn data-g="switch">switch</dfn> pasa al servidor local de <dfn data-g="gns3">GNS3</dfn>, con <dfn data-g="qemu">QEMU</dfn> sin aceleración</h4><p>Más lento, pero es el mismo sistema real del <dfn data-g="switch">switch</dfn> y no toca <dfn data-g="wsl2">WSL2</dfn>.</p></div><div class="tr"><figure class="real "><img class="shot" src="img/gns3_topology.webp" alt="GNS3"><figcaption><b><dfn data-g="gns3">GNS3</dfn></b> <dfn data-g="sw1">SW1</dfn>, <dfn data-g="pc1">PC1</dfn> y <dfn data-g="srv20">SRV20</dfn> corriendo en el servidor local; la nube lleva a <dfn data-g="kali">Kali</dfn>.</figcaption></figure></div></div>
+      
+    </div>
+  </div></div>
+  <div class="scr"><div class="in">
+    <div class="hd"><span class="n">06</span><h2>El camino hasta el laboratorio</h2></div>
+    <div class="tline t2">
+      <div class="tl ok"><span class="tn">4</span><div class="tt"><span class="tag grn">Cómo quedó</span><h4><dfn data-g="vmware">VMware</dfn> queda solo para <dfn data-g="kali">Kali</dfn></h4><p><dfn data-g="kali">Kali</dfn> se conecta al <dfn data-g="switch">switch</dfn> por <dfn data-g="vmnet1">VMnet1</dfn>: una red solo entre la laptop y sus máquinas virtuales, sin <dfn data-g="dhcp">DHCP</dfn> y sin Internet.</p></div><div class="tr"><figure class="real "><img class="shot" src="img/vmware.webp" alt="VMware"><figcaption><b><dfn data-g="vmware">VMware</dfn></b> <dfn data-g="kali">Kali</dfn> corriendo, la única máquina que queda en <dfn data-g="vmware">VMware</dfn>.</figcaption></figure></div></div>
+      <div class="tl ok"><span class="tn">5</span><div class="tt"><span class="tag grn">Una hipótesis</span><h4>¿Pasan las etiquetas <dfn data-g="dot1q">802.1Q</dfn> por la tarjeta virtual de Windows? <span class="c-grn">Sí</span></h4><p>El salto de <dfn data-g="vlan">VLAN</dfn> dependía de eso. Antes de atacar, <dfn data-g="kali">Kali</dfn> envió <dfn data-g="trama">tramas</dfn> con etiqueta <dfn data-g="vlan">VLAN</dfn> 20 y llegaron con ella.</p></div><div class="tr"><div class="evs"><button class="ev" data-ev="evidence/vlan_hopping/tag_test.pcapng">tag_test.pcapng · tramas de Kali con VLAN 20</button></div></div></div>
+      
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= 7 THE NETWORK ================= -->
+<section id="s7" data-title="La red">
+  <div class="in">
+    <div class="hd"><span class="n">07</span><h2>La red</h2></div>
+    <div class="cols w">
+      <div class="glass mapbox">
+        <div class="bar"><button class="btn" data-sc="red-acl">▶ Con la ACL</button><button class="btn cor" data-sc="red-sin">▶ Si no hubiera ACL</button></div>
+        <div class="mapa" data-mapa="red-acl"></div>
+        <div class="info"></div>
+      </div>
+      <div>
+        <span class="tag">La <dfn data-g="acl">ACL</dfn></span>
+        <p>Reglas en el <dfn data-g="gateway">gateway</dfn>, leídas de arriba abajo. <b>La primera que coincide decide.</b></p>
+        <table class="acl">
+          <tr class="ok si"><td>10</td><td>permitir</td><td>10.0.10.0 – .63 → <dfn data-g="vlan">VLAN</dfn> 20</td><td>las <dfn data-g="ip">IP</dfn> que reparte el <dfn data-g="dhcp">DHCP</dfn>, como <dfn data-g="pc1">PC1</dfn></td></tr>
+          <tr class="no si"><td>20</td><td>bloquear</td><td>cualquiera → <dfn data-g="vlan">VLAN</dfn> 20</td><td>el resto, incluida <dfn data-g="kali">Kali</dfn> (.66, <dfn data-g="ipfija">IP fija</dfn>)</td></tr>
+          <tr class="si"><td>30</td><td>permitir</td><td>todo lo demás</td><td></td></tr>
+        </table>
+        <div class="analog si" style="margin-top:1rem" data-tip="Por qué se agregó|Solo revisa lo que pasa por el gateway. Sin ella, que Kali llegue a SRV20 no probaría nada: llegaría enrutada."><b>Es la cerca del tercer ataque.</b> Si Kali llega a SRV20, saltó por dentro del switch.</div>
+        <figure class="real"><img class="shot" src="img/arp_real_kali_pings.webp" alt="Kali, en el laboratorio"><figcaption><b><dfn data-g="kali">Kali</dfn>, en el laboratorio</b> el <dfn data-g="gateway">gateway</dfn> le responde; hacia <dfn data-g="srv20">SRV20</dfn> recibe «<dfn data-g="pfilt">Packet filtered</dfn>»: la <dfn data-g="acl">ACL</dfn> la detiene.</figcaption></figure>
+        <div class="evs"><button class="ev" data-ev="evidence/vlan_hopping/02_policy_blocks.txt" data-hl="Packet filtered|deny">Kali bloqueada · contador de la ACL</button><button class="ev" data-ev="lab/configs/sw1_base.cfg" data-hl="access-list|access-group|permit|deny">configuración de SW1</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 8 METHODOLOGY ================= -->
+<section id="s8" class="multi" data-title="Metodología">
+  <div class="scr"><div class="in">
+    <div class="hd"><span class="n">08</span><h2>Metodología</h2></div>
+    <div class="cols">
+      <div>
+        <span class="tag">Paso 1 · dónde correr el <dfn data-g="switch">switch</dfn></span><h3>Un <dfn data-g="emulador">emulador</dfn>, no un <dfn data-g="simulador">simulador</dfn></h3>
+        <div class="evs2">
+          <div class="vs2 no"><b><dfn data-g="simulador">Simulador</dfn> · <dfn data-g="packettracer">Packet Tracer</dfn></b><span>imita al <dfn data-g="switch">switch</dfn> con un modelo propio: no deja conectar a <dfn data-g="kali">Kali</dfn> ni enviar <dfn data-g="trama">tramas</dfn> fabricadas</span></div>
+          <div class="vs2 si"><b><dfn data-g="emulador">Emulador</dfn> · <dfn data-g="gns3">GNS3</dfn></b><span>ejecuta el sistema real del <dfn data-g="switch">switch</dfn> <dfn data-g="cisco">Cisco</dfn>: <dfn data-g="kali">Kali</dfn> le habla como a un <dfn data-g="switch">switch</dfn> de verdad</span></div>
+        </div>
+        <span class="tag" style="margin-top:1rem">Paso 2 · un <dfn data-g="emulador">emulador</dfn> no es hardware</span><h3>Antes de atacar, se probaron las 13 funciones necesarias</h3>
+        <div class="bar13"><i class="ok" data-tip="versión|funciona como se esperaba"></i><i class="ok" data-tip="VLAN|funciona como se esperaba"></i><i class="ok" data-tip="access|funciona como se esperaba"></i><i class="ok" data-tip="802.1Q|funciona como se esperaba"></i><i class="ok" data-tip="DTP|funciona como se esperaba"></i><i class="ok" data-tip="enrutamiento|funciona como se esperaba"></i><i class="ok" data-tip="ACL|funciona como se esperaba"></i><i class="lim" data-tip="DHCP|con límite"></i><i class="ok" data-tip="snooping|funciona como se esperaba"></i><i class="ok" data-tip="binding|funciona como se esperaba"></i><i class="ok" data-tip="DAI|funciona como se esperaba"></i><i class="ok" data-tip="port-security|funciona como se esperaba"></i><i class="lim" data-tip="tabla MAC|con límite"></i></div>
+        <div class="bar13l"><span><b class="c-grn">11</b> funcionan como se esperaba en este <dfn data-g="switch">switch</dfn></span><span><b class="c-amb">2</b> con límites</span></div>
+        <div class="lim2"><div><b>La <dfn data-g="tablamac">tabla MAC</dfn> acepta 78 millones de entradas: no se puede llenar</b><span>→ confirma el salto de <dfn data-g="vlan">VLAN</dfn> en lugar de <dfn data-g="macflood">MAC flooding</dfn></span></div>
+          <div><b>El <dfn data-g="dhcp">DHCP</dfn> del <dfn data-g="switch">switch</dfn> puede fallar en la primera petición</b><span>→ en cada prueba, <dfn data-g="pc1">PC1</dfn> pide la <dfn data-g="ip">IP</dfn> de nuevo</span></div></div>
+        <div class="evs"><button class="ev" data-ev="lab/switch_validation.md" data-hl="\*\*LIM\*\*|\*\*OK\*\*">las 13 pruebas con su salida</button></div>
+      </div>
+      <div>
+        <span class="tag">Paso 3 · cada ataque</span><h3>El mismo ciclo de 6 pasos</h3>
+        <p class="s">El punto recorre el ciclo. Pulsa un paso para detenerlo ahí.</p>
+        <svg class="cyc" viewBox="0 0 900 540" data-mini data-loop data-lin data-stops="0,.1925,.3075,.5,.6925,.8075">
+          <path id="p8" d="M450,70 L770,170 L770,370 L450,470 L130,370 L130,170 Z" fill="none" stroke="var(--line)" stroke-width="4"/>
+          <circle class="mpk pkt" r="12" fill="var(--amb)" style="color:var(--amb)" opacity="0" data-path="p8" data-d="10"/>
+          <g class="st0" data-d="<b>1 · <dfn data-g='lbase'>Línea base</dfn>.</b> La red funcionando y comprobada antes de atacar."><rect x="320" y="34" width="260" height="72" rx="16"/><text class="sn" x="342" y="78">1</text><text x="372" y="80">Línea base</text></g>
+          <g class="st0" data-d="<b>2 · Ataque.</b> Se lanza con la herramienta de <dfn data-g='kali'>Kali</dfn>."><rect x="640" y="134" width="260" height="72" rx="16"/><text class="sn" x="662" y="178">2</text><text x="692" y="180">Ataque</text></g>
+          <g class="st0" data-d="<b>3 · Efecto.</b> Se prueba con una captura y una tabla del <dfn data-g='switch'>switch</dfn>, no solo con un <dfn data-g='ping'>ping</dfn>."><rect x="640" y="334" width="260" height="72" rx="16"/><text class="sn" x="662" y="378">3</text><text x="692" y="380">Efecto</text></g>
+          <g class="st0 key" data-d="<b>4 · Defensa.</b> Se activa en el <dfn data-g='switch'>switch</dfn> <b class='c-grn'>con el ataque todavía corriendo</b>."><rect x="320" y="434" width="260" height="72" rx="16"/><text class="sn" x="342" y="478">4</text><text x="372" y="480">Defensa</text></g>
+          <g class="st0" data-d="<b>5 · Repetir.</b> La misma prueba del paso 3, ahora con la defensa. De 3 a 5 intentos."><rect x="0" y="334" width="260" height="72" rx="16"/><text class="sn" x="22" y="378">5</text><text x="52" y="380">Repetir</text></g>
+          <g class="st0" data-d="<b>6 · Restaurar.</b> Volver a la configuración base con <dfn data-g='configreplace'>configure replace</dfn>, para que un ataque no afecte al siguiente."><rect x="0" y="134" width="260" height="72" rx="16"/><text class="sn" x="22" y="178">6</text><text x="52" y="180">Restaurar</text></g>
+        </svg>
+        <div class="glass pad info" id="cycinfo"><b>4 · Defensa.</b> Se activa en el <dfn data-g="switch">switch</dfn> <b class="c-grn">con el ataque todavía corriendo</b>.</div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= 9 LISTEN · ARP ================= -->
+<section id="s9" class="multi" data-title="ARP spoofing y DAI">
+  <div class="scr"><div class="in">
+    <div class="hd"><span class="n">09</span><h2><dfn data-g="arpspoofing">ARP spoofing</dfn> y <dfn data-g="dai">DAI</dfn></h2></div>
+    <div class="cols w">
+      <div class="glass mapbox">
+        <div class="bar"><button class="btn" data-sc="arp-normal">▶ Normal</button><button class="btn cor" data-sc="arp-ataque">▶ Ataque</button><button class="btn grn" data-sc="arp-defensa">▶ Con DAI</button></div>
+        <div class="mapa" data-mapa="arp-ataque"></div>
+        <div class="info"></div>
+        <div class="evs" style="margin-top:.6rem"><button class="ev" data-ev="scenarios/arp_spoofing/arp_mitm.py" data-hl="ARP\(|INTERVAL">arp_mitm.py</button><button class="ev" data-ev="evidence/arp_spoofing/00_run_summary.txt" data-hl="gw en PC1|RESUMEN">bitácora de los intentos</button></div>
+      </div>
+      <div>
+        <span class="tag cor">El ataque, en concreto</span>
+        <div class="pf"><div class="pr w"><span class="hn">1</span><div class="pt"><b><dfn data-g="kali">Kali</dfn> envía <dfn data-g="arp">ARP</dfn> falsos, 5 por segundo</b><small>A <dfn data-g="pc1">PC1</dfn>: «el <dfn data-g="gateway">gateway</dfn> 10.0.10.1 está en mi <dfn data-g="mac">MAC</dfn>». Al <dfn data-g="switch">switch</dfn>: «<dfn data-g="pc1">PC1</dfn>, 10.0.10.11, está en mi <dfn data-g="mac">MAC</dfn>». Con <dfn data-g="arpspoof">arpspoof</dfn>, 1 cada 2 s, <dfn data-g="pc1">PC1</dfn> nunca cayó: <dfn data-g="vpcs">VPCS</dfn> se queda con la primera respuesta.</small></div><div class="pp"><figure class="th"><img class="shot" src="img/arp_real_attack.webp" alt="Kali · activa el reenvío y arp_mitm.py empieza a enviar ARP falsos, de 50 en 50"><figcaption><dfn data-g="kali">Kali</dfn> · activa el reenvío y arp_mitm.py empieza a enviar <dfn data-g="arp">ARP</dfn> falsos, de 50 en 50</figcaption></figure></div></div><div class="pr w"><span class="hn">2</span><div class="pt"><b><dfn data-g="pc1">PC1</dfn> y el <dfn data-g="switch">switch</dfn> anotan la <dfn data-g="mac">MAC</dfn> de <dfn data-g="kali">Kali</dfn></b><small>Cada uno manda a <dfn data-g="kali">Kali</dfn> lo que era para el otro.</small></div><div class="pp"><figure class="th"><img class="shot" src="img/arp_real_pc1_poisoned.webp" alt="PC1 · show arp · el gateway, con la MAC de Kali"><figcaption><dfn data-g="pc1">PC1</dfn> · show arp · el <dfn data-g="gateway">gateway</dfn>, con la <dfn data-g="mac">MAC</dfn> de <dfn data-g="kali">Kali</dfn></figcaption></figure><figure class="th"><img class="shot" src="img/arp_real_sw_poisoned.webp" alt="SW1 · show ip arp · PC1, con la MAC de Kali"><figcaption><dfn data-g="sw1">SW1</dfn> · show ip arp · <dfn data-g="pc1">PC1</dfn>, con la <dfn data-g="mac">MAC</dfn> de <dfn data-g="kali">Kali</dfn></figcaption></figure></div></div><div class="pr w"><span class="hn">3</span><div class="pt"><b><dfn data-g="kali">Kali</dfn> reenvía todo y nadie lo nota</b><small>Con <dfn data-g="ipfwd">ip_forward = 1</dfn> la conexión sigue funcionando y <dfn data-g="kali">Kali</dfn> lo lee todo: un <dfn data-g="mitm">hombre en el medio</dfn>.</small></div><div class="pp"><figure class="th"><img class="shot" src="img/arp_real_wireshark_mitm.webp" alt="Wireshark en el cable de Kali · cada ping de PC1 pasa por ella"><figcaption><dfn data-g="wireshark">Wireshark</dfn> en el cable de <dfn data-g="kali">Kali</dfn> · cada <dfn data-g="ping">ping</dfn> de <dfn data-g="pc1">PC1</dfn> pasa por ella</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="scr"><div class="in">
+    <div class="hd"><span class="n">09</span><h2>La defensa · <dfn data-g="dai">DAI</dfn></h2></div>
+    <div class="cols w">
+      <div class="glass mapbox">
+        <div class="bar"><button class="btn" data-sc="arp-normal">▶ Normal</button><button class="btn cor" data-sc="arp-ataque">▶ Ataque</button><button class="btn grn" data-sc="arp-defensa">▶ Con DAI</button></div>
+        <div class="mapa" data-mapa="arp-defensa"></div>
+        <div class="info"></div>
+        <p class="s cost"><span data-tip="El costo de DAI|Kali tiene IP fija y no está en la lista: también pierde la red (0 de 3 pings al gateway). En una empresa pasaría con impresoras o servidores de IP fija sin entrada estática."><b class="c-cor">Costo</b> · los equipos de IP fija, sin entrada en la lista, pierden la red</span></p><div class="evs"><button class="ev" data-ev="scenarios/arp_spoofing/defense.md" data-hl="ip arp inspection|ip dhcp snooping">configuración aplicada</button></div>
+      </div>
+      <div>
+        <span class="tag grn">La defensa, en concreto</span>
+        <div class="pf"><div class="pr"><span class="hn">1</span><div class="pt"><b>El <dfn data-g="switch">switch</dfn> ya sabe qué <dfn data-g="ip">IP</dfn> tiene cada <dfn data-g="mac">MAC</dfn></b><small>Lo anotó <dfn data-g="snooping">DHCP snooping</dfn> al repartir las <dfn data-g="ip">IP</dfn>: <dfn data-g="pc1">PC1</dfn> es 10.0.10.11, con su <dfn data-g="mac">MAC</dfn>, en <dfn data-g="gi">Gi0/0</dfn>. <dfn data-g="dai">DAI</dfn> usa esa lista (<dfn data-g="binding">binding</dfn>) como verdad.</small><div class="evs"><button class="ev" data-ev="evidence/arp_spoofing/04_defense_config.txt" data-hl="00:50:79:66:68:00   10\.0\.10\.11">SW1# show ip dhcp snooping binding</button></div></div></div><div class="pr w"><span class="hn">2</span><div class="pt"><b>Cada <dfn data-g="arp">ARP</dfn> de <dfn data-g="kali">Kali</dfn> se compara y se descarta</b><small><dfn data-g="kali">Kali</dfn> dice que 10.0.10.1 está en su <dfn data-g="mac">MAC</dfn>; ninguna entrada lo respalda. El <dfn data-g="switch">switch</dfn> lo descarta y lo cuenta (<dfn data-g="dropped">Dropped</dfn>).</small><div class="evs"><button class="ev" data-ev="evidence/arp_spoofing/05_dai_stats_drop.txt" data-hl="126|SW_DAI">corrida principal, 28/11 · 126 descartes</button></div></div><div class="pp"><figure class="th"><img class="shot" src="img/arp_real_dai_stats.webp" alt="SW1 · show ip arp inspection statistics · los ARP de Kali, descartados"><figcaption><dfn data-g="sw1">SW1</dfn> · show ip arp inspection statistics · los <dfn data-g="arp">ARP</dfn> de <dfn data-g="kali">Kali</dfn>, descartados (repetición del 02/12)</figcaption></figure></div></div><div class="pr w"><span class="hn">3</span><div class="pt"><b><dfn data-g="pc1">PC1</dfn> conserva la <dfn data-g="mac">MAC</dfn> real del <dfn data-g="gateway">gateway</dfn>, y <dfn data-g="kali">Kali</dfn> ya no ve nada</b><small>Sin <dfn data-g="dai">DAI</dfn>, <dfn data-g="pc1">PC1</dfn> cayó 3 de 4 veces, siempre con su entrada <dfn data-g="arp">ARP</dfn> vacía; con <dfn data-g="dai">DAI</dfn>, <span style="cursor:help;border-bottom:1px dotted" data-tip="Lo que no se registró|Si la entrada de PC1 estaba vacía al empezar estos 3 intentos, y el estado del puerto de Kali, que DAI probablemente apagó por pasar de 15 ARP por segundo.|La prueba más limpia es la corrida con arpspoof: el puerto siguió activo y la tabla del switch conservó la MAC real de PC1.|src:scenarios/arp_spoofing/results.md">0 de 3</span>. Su <dfn data-g="ping">ping</dfn> a <dfn data-g="srv20">SRV20</dfn> llega con <dfn data-g="ttl">TTL</dfn> 63, un solo router en medio (con el ataque, 62: <dfn data-g="kali">Kali</dfn> era un salto extra).</small><div class="evs"><button class="ev" data-ev="evidence/arp_spoofing/06_post_defense.txt">PC1 después de la defensa</button><button class="ev" data-ev="evidence/arp_spoofing/arpspoof_attempt/06_post_defense.txt" data-hl="Internet  10\.0\.10\.11">prueba más limpia · arpspoof</button></div></div><div class="pp"><figure class="th"><img class="shot" src="img/arp_real_pc1_binding.webp" alt="PC1 · show arp · el gateway, con su MAC real"><figcaption><dfn data-g="pc1">PC1</dfn> · show arp · el <dfn data-g="gateway">gateway</dfn>, con su <dfn data-g="mac">MAC</dfn> real</figcaption></figure><figure class="th"><img class="shot" src="img/arp_real_wireshark_defense.webp" alt="Wireshark en el cable de Kali · vacío"><figcaption><dfn data-g="wireshark">Wireshark</dfn> en el cable de <dfn data-g="kali">Kali</dfn> · vacío</figcaption></figure></div></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= 10 IMPERSONATE · DHCP ================= -->
+<section id="s10" class="multi" data-title="DHCP spoofing y snooping">
+  <div class="scr"><div class="in">
+    <div class="hd"><span class="n">10</span><h2><dfn data-g="dhcpspoofing">DHCP spoofing</dfn> y <dfn data-g="snooping">snooping</dfn></h2></div>
+    <div class="cols w">
+      <div class="glass mapbox">
+        <div class="bar"><button class="btn" data-sc="dhcp-normal">▶ Normal</button><button class="btn cor" data-sc="dhcp-ataque">▶ Ataque</button><button class="btn grn" data-sc="dhcp-defensa">▶ Con snooping</button></div>
+        <div class="mapa" data-mapa="dhcp-ataque"></div>
+        <div class="info"></div>
+        <div class="evs" style="margin-top:.6rem"><button class="ev" data-ev="evidence/dhcp_spoofing/02b_dora_tshark.txt" data-hl="00:50:56:00:10:66\	2\	10\.0\.10\.113\	10\.0\.10\.66|00:50:56:00:10:66\	5\	10\.0\.10\.113\	10\.0\.10\.66">tshark -r dhcp_rogue.pcapng -Y dhcp</button></div>
+        <div class="evs" style="margin-top:.6rem"><button class="ev" data-ev="evidence/dhcp_spoofing/02_dnsmasq_log.txt" data-hl="DHCPACK|DHCPOFFER">registro de dnsmasq</button><button class="ev" data-ev="scenarios/dhcp_spoofing/rogue-dnsmasq.conf" data-hl="router|dhcp-range|dns">configuración del servidor falso</button></div>
+      </div>
+      <div>
+        <span class="tag cor">El ataque, en concreto</span>
+        <div class="pf"><div class="pr"><span class="hn">1</span><div class="pt"><b><dfn data-g="pc1">PC1</dfn> pide una <dfn data-g="ip">IP</dfn> a toda su <dfn data-g="vlan">VLAN</dfn></b><small>Con <dfn data-g="dhcp">DHCP</dfn> envía un <dfn data-g="dora">DISCOVER</dfn>. Le llega también a <dfn data-g="kali">Kali</dfn>, que tiene un servidor <dfn data-g="dhcp">DHCP</dfn> falso (<dfn data-g="dnsmasq">dnsmasq</dfn>).</small></div></div><div class="pr w"><span class="hn">2</span><div class="pt"><b>La oferta de <dfn data-g="kali">Kali</dfn> llega primero, con <dfn data-g="gateway">gateway</dfn> .66</b><small>Llegan dos <dfn data-g="dora">OFFER</dfn>. La de <dfn data-g="kali">Kali</dfn> llega primero: <dfn data-g="ip">IP</dfn> 10.0.10.113 (se le dio el rango .100–.150, distinto del legítimo .11–.63, para ver a simple vista quién ganó) con <dfn data-g="gateway">gateway</dfn> y <dfn data-g="dns">DNS</dfn> 10.0.10.66, es decir, <dfn data-g="kali">Kali</dfn>.</small><div class="evs"><button class="ev" data-ev="evidence/dhcp_spoofing/02b_dora_tshark.txt" data-hl="00:50:56:00:10:66\	2\	10\.0\.10\.113\	10\.0\.10\.66">tshark · las dos ofertas, la de Kali primero</button></div></div><div class="pp"><figure class="th"><img class="shot" src="img/ws_dhcp_rogue.png" alt="Wireshark · dhcp_rogue.pcapng · la oferta de Kali (.66) llega primero"><figcaption><dfn data-g="wireshark">Wireshark</dfn> · dhcp_rogue.pcapng · la oferta de <dfn data-g="kali">Kali</dfn> (.66) llega primero</figcaption></figure></div></div><div class="pr w"><span class="hn">3</span><div class="pt"><b><dfn data-g="pc1">PC1</dfn> la acepta y su tráfico sale por <dfn data-g="kali">Kali</dfn></b><small><dfn data-g="pc1">PC1</dfn> pide la primera (<dfn data-g="dora">REQUEST</dfn>) y <dfn data-g="kali">Kali</dfn> confirma (<dfn data-g="dora">ACK</dfn>). Desde ahí, todo lo que <dfn data-g="pc1">PC1</dfn> envía fuera de su red pasa por <dfn data-g="kali">Kali</dfn>.</small></div><div class="pp"><figure class="th"><img class="shot" src="img/kali_dnsmasq.png" alt="Kali · dnsmasq entrega 10.0.10.113 a PC1 con router y DNS 10.0.10.66"><figcaption><dfn data-g="kali">Kali</dfn> · <dfn data-g="dnsmasq">dnsmasq</dfn> entrega 10.0.10.113 a <dfn data-g="pc1">PC1</dfn> con router y <dfn data-g="dns">DNS</dfn> 10.0.10.66</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="scr"><div class="in">
+    <div class="hd"><span class="n">10</span><h2>La defensa · <dfn data-g="snooping">DHCP snooping</dfn></h2></div>
+    <div class="cols w">
+      <div class="glass mapbox">
+        <div class="bar"><button class="btn" data-sc="dhcp-normal">▶ Normal</button><button class="btn cor" data-sc="dhcp-ataque">▶ Ataque</button><button class="btn grn" data-sc="dhcp-defensa">▶ Con snooping</button></div>
+        <div class="mapa" data-mapa="dhcp-defensa"></div>
+        <div class="info"></div>
+        <p class="s cost"><b class="c-grn">Sin costo</b> · ningún equipo legítimo perdió la red</p><div class="evs"><button class="ev" data-ev="scenarios/dhcp_spoofing/defense.md" data-hl="snooping">configuración aplicada</button><button class="ev" data-ev="evidence/dhcp_spoofing/00_run_summary.txt" data-hl="=>">bitácora de los intentos</button></div>
+      </div>
+      <div>
+        <span class="tag grn">La defensa, en concreto</span>
+        <div class="pf"><div class="pr"><span class="hn">1</span><div class="pt"><b>Ningún <dfn data-g="puerto">puerto</dfn> de usuario puede repartir <dfn data-g="ip">IPs</dfn></b><small>Con <dfn data-g="snooping">DHCP snooping</dfn> cada <dfn data-g="puerto">puerto</dfn> es de confianza o no. Aquí ninguno lo es: el servidor legítimo es el propio <dfn data-g="switch">switch</dfn>.</small><div class="evs"><button class="ev" data-ev="evidence/dhcp_spoofing/04_snooping_drop.txt" data-hl="Trusted|GigabitEthernet0/1">SW1# show ip dhcp snooping</button></div></div></div><div class="pr"><span class="hn">2</span><div class="pt"><b><dfn data-g="kali">Kali</dfn> ya no se entera de que <dfn data-g="pc1">PC1</dfn> pide una <dfn data-g="ip">IP</dfn></b><small>El <dfn data-g="switch">switch</dfn> no reenvía el <dfn data-g="dora">DISCOVER</dfn> de <dfn data-g="pc1">PC1</dfn> a un <dfn data-g="puerto">puerto</dfn> sin confianza. <dfn data-g="kali">Kali</dfn> recibió 5 en el ataque y 0 con la defensa, así que no tuvo nada que responder.</small><div class="evs"><button class="ev" data-ev="scenarios/dhcp_spoofing/results.md" data-hl="DISCOVER">resultados · DISCOVER que llegaron a Kali</button></div></div></div><div class="pr"><span class="hn">3</span><div class="pt"><b>Si <dfn data-g="kali">Kali</dfn> ofrece de todos modos, el <dfn data-g="switch">switch</dfn> lo descarta</b><small><dfn data-g="kali">Kali</dfn> envió 5 ofertas directas a <dfn data-g="pc1">PC1</dfn>. Sin <dfn data-g="snooping">snooping</dfn> llegaron 5; con <dfn data-g="snooping">snooping</dfn>, 0, y el <dfn data-g="switch">switch</dfn> anotó cada una.</small><div class="evs"><button class="ev" data-ev="evidence/dhcp_spoofing/07_unsolicited_offer_test.txt" data-hl="Dropped|UNTRUSTED|10\.0\.10\.120">SW1 · 5 ofertas de Kali descartadas</button></div></div></div><div class="pr w"><span class="hn">4</span><div class="pt"><b><dfn data-g="pc1">PC1</dfn> vuelve a recibir su <dfn data-g="ip">IP</dfn> del <dfn data-g="switch">switch</dfn></b><small>Con la defensa, 5 de 5 veces: <dfn data-g="ip">IP</dfn> 10.0.10.11, <dfn data-g="gateway">gateway</dfn> 10.0.10.1. Sin ella, 5 de 5 veces la de <dfn data-g="kali">Kali</dfn>, con <dfn data-g="gateway">gateway</dfn> 10.0.10.66.</small><div class="evs"><button class="ev" data-ev="evidence/dhcp_spoofing/05_lease_recovered.txt" data-hl="GATEWAY|DHCP SERVER">PC1 · show ip</button></div></div><div class="pp"><figure class="th"><img class="shot" src="img/ws_dhcp_defended.png" alt="Wireshark · dhcp_post_defense.pcapng · solo ofrece el switch"><figcaption><dfn data-g="wireshark">Wireshark</dfn> · dhcp_post_defense.pcapng · solo ofrece el <dfn data-g="switch">switch</dfn></figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= 11 JUMP · VLAN ================= -->
+<section id="s11" class="multi" data-title="VLAN hopping y nonegotiate">
+  <div class="scr"><div class="in">
+    <div class="hd"><span class="n">11</span><h2><dfn data-g="vlanhop">VLAN hopping</dfn> y <dfn data-g="nonegotiate">nonegotiate</dfn></h2></div>
+    <div class="cols w">
+      <div class="glass mapbox">
+        <div class="bar"><button class="btn" data-sc="vlan-normal">▶ Antes</button><button class="btn cor" data-sc="vlan-ataque">▶ Ataque</button><button class="btn grn" data-sc="vlan-defensa">▶ Con la defensa</button></div>
+        <div class="mapa" data-mapa="vlan-ataque"></div>
+        <div class="info"></div>
+        <div class="evs" style="margin-top:.6rem"><button class="ev" data-ev="evidence/vlan_hopping/03_trunk_formed.txt" data-hl="trunking">SW1# show interfaces trunk</button></div>
+      </div>
+      <div>
+        <span class="tag cor">El ataque, en concreto</span>
+        <div class="pf"><div class="pr"><span class="hn">1</span><div class="pt"><b>El <dfn data-g="puerto">puerto</dfn> de <dfn data-g="kali">Kali</dfn> acepta ser <dfn data-g="troncal">troncal</dfn></b><small><dfn data-g="gi">Gi0/1</dfn> está en <dfn data-g="dynauto">dynamic auto</dfn>, el modo por defecto de la imagen: no pide ser <dfn data-g="troncal">troncal</dfn>, pero acepta si se lo piden.</small><div class="evs"><button class="ev" data-ev="evidence/vlan_hopping/01_vulnerable_port.txt" data-hl="dynamic auto|Negotiation">SW1# show interfaces Gi0/1 switchport</button></div></div></div><div class="pr"><span class="hn">2</span><div class="pt"><b><dfn data-g="kali">Kali</dfn> lo pide por <dfn data-g="dtp">DTP</dfn>: <dfn data-g="troncal">troncal</dfn> en 1 a 5 s</b><small>Con <dfn data-g="yersinia">yersinia</dfn> envía mensajes <dfn data-g="dtp">DTP</dfn> como si fuera un <dfn data-g="switch">switch</dfn>. El tráfico pasó unos 50 s después: <dfn data-g="stp">Spanning Tree</dfn> comprueba antes que no haya un bucle.</small></div></div><div class="pr w"><span class="hn">3</span><div class="pt"><b><dfn data-g="trama">Tramas</dfn> con <dfn data-g="vlan">VLAN</dfn> 20 llegan a <dfn data-g="srv20">SRV20</dfn> sin pasar por la <dfn data-g="acl">ACL</dfn></b><small><dfn data-g="kali">Kali</dfn> pone en sus <dfn data-g="trama">tramas</dfn> la etiqueta <dfn data-g="dot1q">802.1Q</dfn> <dfn data-g="vlan">VLAN</dfn> 20. El <dfn data-g="switch">switch</dfn> las entrega en esa <dfn data-g="vlan">VLAN</dfn> directamente, sin pasar por el <dfn data-g="gateway">gateway</dfn>, donde está la <dfn data-g="acl">ACL</dfn>. <dfn data-g="ping">Ping</dfn> 5 de 5, <dfn data-g="ttl">TTL</dfn> 64: ningún router en medio.</small><div class="evs"><button class="ev" data-ev="evidence/vlan_hopping/04_vlan20_access.txt" data-hl="ttl=64|0050\.5600\.1066|matches">ping de Kali a SRV20</button></div></div><div class="pp"><figure class="th"><img class="shot" src="img/ws_vlan_hop.png" alt="Wireshark · vlanhop_access.pcapng · Kali habla con SRV20, TTL 64"><figcaption><dfn data-g="wireshark">Wireshark</dfn> · vlanhop_access.pcapng · <dfn data-g="kali">Kali</dfn> habla con <dfn data-g="srv20">SRV20</dfn>, <dfn data-g="ttl">TTL</dfn> 64</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="scr"><div class="in">
+    <div class="hd"><span class="n">11</span><h2>La defensa · <dfn data-g="access">access</dfn> + <dfn data-g="nonegotiate">nonegotiate</dfn></h2></div>
+    <div class="cols w">
+      <div class="glass mapbox">
+        <div class="bar"><button class="btn" data-sc="vlan-normal">▶ Antes</button><button class="btn cor" data-sc="vlan-ataque">▶ Ataque</button><button class="btn grn" data-sc="vlan-defensa">▶ Con la defensa</button></div>
+        <div class="mapa" data-mapa="vlan-defensa"></div>
+        <div class="info"></div>
+        <p class="s cost"><b class="c-grn">Sin costo</b> · <dfn data-g="kali">Kali</dfn> sigue siendo un PC normal de la <dfn data-g="vlan">VLAN</dfn> 10</p><div class="evs"><button class="ev" data-ev="scenarios/vlan_hopping/defense.md" data-hl="switchport">configuración aplicada</button><button class="ev" data-ev="evidence/vlan_hopping/00_run_summary.txt" data-hl="METRICAS|intento">bitácora de los intentos</button></div>
+      </div>
+      <div>
+        <span class="tag grn">La defensa, en concreto</span>
+        <div class="pf"><div class="pr"><span class="hn">1</span><div class="pt"><b>Dos líneas en el <dfn data-g="puerto">puerto</dfn> de <dfn data-g="kali">Kali</dfn></b><small><span class="k">switchport mode <dfn data-g="access">access</dfn></span> lo fija como el <dfn data-g="puerto">puerto</dfn> de un solo equipo, en una sola <dfn data-g="vlan">VLAN</dfn>. <span class="k"><dfn data-g="nonegotiate">nonegotiate</dfn></span> apaga <dfn data-g="dtp">DTP</dfn>: los mensajes de <dfn data-g="yersinia">yersinia</dfn> llegan y nadie los atiende.</small><div class="evs"><button class="ev" data-ev="evidence/vlan_hopping/05_defended_port.txt" data-hl="Mode|Negotiation|Off">SW1# show interfaces Gi0/1 switchport</button></div></div></div><div class="pr"><span class="hn">2</span><div class="pt"><b>El <dfn data-g="puerto">puerto</dfn> ya no se vuelve <dfn data-g="troncal">troncal</dfn></b><small>Sin la defensa, <dfn data-g="troncal">troncal</dfn> 3 de 3 intentos. Con ella, 0 de 3.</small><div class="evs"><button class="ev" data-ev="evidence/vlan_hopping/00_run_summary.txt" data-hl="troncal">bitácora · troncal=False</button></div></div></div><div class="pr w"><span class="hn">3</span><div class="pt"><b>Sin <dfn data-g="troncal">troncal</dfn> no hay <dfn data-g="vlan">VLAN</dfn> 20</b><small><dfn data-g="kali">Kali</dfn> llega a <dfn data-g="srv20">SRV20</dfn> 0 de 15 <dfn data-g="ping">pings</dfn>. Para llegar tendría que pasar por el <dfn data-g="gateway">gateway</dfn>, y ahí la <dfn data-g="acl">ACL</dfn> la bloquea.</small><div class="evs"><button class="ev" data-ev="evidence/vlan_hopping/06_ping_vlan20_fails.txt">ping de Kali a SRV20 · 0 de 5</button></div></div><div class="pp"><figure class="th"><img class="shot" src="img/kali_vlan_defended.png" alt="Kali · con la defensa: SRV20 0 de 5, el gateway sigue respondiendo"><figcaption><dfn data-g="kali">Kali</dfn> · con la defensa: <dfn data-g="srv20">SRV20</dfn> 0 de 5, el <dfn data-g="gateway">gateway</dfn> sigue respondiendo</figcaption></figure></div></div></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= 12 RESULTS AND CONCLUSIONS ================= -->
+<section id="s12" class="multi" data-title="Conclusiones">
+  <div class="scr"><div class="in">
+    <div class="hd"><span class="n">12</span><h2>Lecciones aprendidas</h2></div>
+    <p class="lead">Lo que tres ataques en un laboratorio dicen de cualquier red real:</p>
+    <div class="mac">
+      <div class="mc" data-tip="Visto en el laboratorio|ARP, DHCP y DTP aceptaron todo lo que Kali envió. No se explotó ningún error de software: los tres ataques usan los protocolos tal como fueron diseñados."><span class="mi">1</span><div><b>Quien se conecta a un puerto ya está dentro</b><span>La red local confía por diseño. La seguridad empieza en el puerto del switch, no solo en el firewall.</span></div></div>
+      <div class="mc ok" data-tip="Visto en el laboratorio|DHCP snooping y DAI vienen apagados, y el puerto de Kali viene en dynamic auto. El laboratorio dejó esos valores de fábrica, y los tres ataques funcionaron."><span class="mi">2</span><div><b>Lo que viene de fábrica busca que todo funcione, no que sea seguro</b><span>Las defensas existen en el switch, pero alguien tiene que activarlas.</span></div></div>
+      <div class="mc tq" data-tip="Visto en el laboratorio|La ACL del gateway bloqueaba a Kali. El salto de VLAN llegó a SRV20 dentro del switch, sin pasar por el gateway: el contador de la ACL quedó en 9 → 9."><span class="mi">3</span><div><b>Cada capa necesita su propia defensa</b><span>Una regla de capa 3 no ve lo que pasa en la capa 2.</span></div></div>
+      <div class="mc am" data-tip="Visto en el laboratorio|Con DAI activo, Kali, con IP fija y sin entrada en la lista, perdió también su conexión legítima: 0 de 3 pings al gateway."><span class="mi">4</span><div><b>Defender exige saber quién es quién</b><span>Las defensas comparan contra una lista. Un equipo que no está en ella, aunque sea legítimo, se queda sin red.</span></div></div>
+    </div>
+    <p class="lead" style="text-align:center;margin-top:2rem">Lo que estas defensas no resuelven es <b>quién</b> se conecta al <dfn data-g="puerto">puerto</dfn>: para eso existe <dfn data-g="dot1x">802.1X</dfn>, que pide credenciales antes de dar acceso.</p>
+  </div></div>
+  <div class="scr"><div class="in">
+    <div class="hd"><span class="n">12</span><h2>Para administrar esta red mañana</h2></div>
+    <div class="recs recs2">
+          <div class="glass rec"><span class="i">1</span><div><dfn data-g="puerto">Puertos</dfn> de usuario en <b><dfn data-g="access">access</dfn> + <dfn data-g="nonegotiate">nonegotiate</dfn></b><small>y los <dfn data-g="puerto">puertos</dfn> libres, apagados</small></div></div>
+          <div class="glass rec"><span class="i">2</span><div><b><dfn data-g="snooping">DHCP snooping</dfn></b> en las <dfn data-g="vlan">VLAN</dfn> de usuarios<small>confianza solo hacia el servidor real</small></div></div>
+          <div class="glass rec"><span class="i">3</span><div><b><dfn data-g="dai">DAI</dfn></b> sobre el <dfn data-g="binding">binding</dfn>, después del <dfn data-g="snooping">snooping</dfn><small>con entradas estáticas para los equipos de <dfn data-g="ipfija">IP fija</dfn></small></div></div>
+          <div class="glass rec"><span class="i">4</span><div><b><dfn data-g="nativa">VLAN nativa</dfn></b> dedicada y etiquetada<small>nunca la <dfn data-g="vlan">VLAN</dfn> 1, y no aislar <dfn data-g="vlan">VLAN</dfn> solo con una <dfn data-g="acl">ACL</dfn></small></div></div>
+        </div>
+    <p class="s" style="margin-top:1.4rem;text-align:center">Válido para <dfn data-g="iosvl2">IOSvL2</dfn> en <dfn data-g="gns3">GNS3</dfn> con víctimas <dfn data-g="vpcs">VPCS</dfn>. Un <dfn data-g="switch">switch</dfn> físico o un sistema operativo real pueden comportarse distinto, sobre todo en los tiempos.</p>
+  </div></div>
+</section>
+
+<!-- ================= 13 EVIDENCE ================= -->
+<section id="s13" data-title="La evidencia">
+  <div class="in">
+    <div class="hd"><span class="n">13</span><h2>La evidencia</h2></div>
+    <p class="lead">Todo lo mostrado está en el repositorio de <dfn data-g="git">Git</dfn>: el código, las configuraciones y las salidas reales de cada paso.</p>
+    <div class="cols repo">
+      <div>
+        <span class="tag">Cómo avanzó el trabajo · pasa el cursor por cada fecha</span>
+        <div class="gitl">
+          <div class="gc" data-tip="21/11|Repositorio creado. Alcance fijado en 3 ataques. Imagen del switch verificada. Guía de instalación para los dos integrantes."><span class="gd">21/11</span><span class="gb" style="--n:6"></span><div><b>El plan y el entorno</b><small>alcance en 3 ataques · guía de instalación para los dos</small></div></div>
+          <div class="gc" data-tip="23/11|Fase 0 (validar el switch antes de atacar). Topología base. Un escenario por ataque: ARP con DAI, DHCP con snooping, VLAN con nonegotiate. Protocolo de captura e informe."><span class="gd">23/11</span><span class="gb" style="--n:6"></span><div><b>Los tres ataques, preparados</b><small>Fase 0 · topología · un escenario por ataque con su defensa</small></div></div>
+          <div class="gc" data-tip="28/11|Laboratorio ejecutado con datos reales. Las salidas del switch, los pcap y las cifras de esta presentación salen de esta corrida. Las capturas de pantalla de ARP son de la repetición del 02/12."><span class="gd">28/11</span><span class="gb" style="--n:6"></span><div><b>El laboratorio, ejecutado</b><small>las cifras de esta presentación</small></div></div>
+          <div class="gc" data-tip="02/12|Capturas reales de GNS3 y VMware. Decisiones documentadas con fuentes (por qué VMware, por qué Kali). Guías de «qué pasa si» y README para repetirlo."><span class="gd">02/12</span><span class="gb" style="--n:6"></span><div><b>Ordenado para que otro lo repita</b><small>decisiones con fuentes · guías · README</small></div></div>
+        </div>
+        <p class="s" style="margin-top:.8rem">Todo el laboratorio se repite en otra PC con Windows en <b class="c-amb">unos 45 minutos</b> con los scripts de <span class="k">lab/</span> y una imagen del switch con licencia, no incluida.</p>
+      </div>
+      <div>
+        <span class="tag">13 capturas de pantalla reales · pasa el cursor</span><div class="fan"><img class="shot" src="img/gns3.webp" alt="gns3" style="--k:-5"><img class="shot" src="img/vmware.webp" alt="vmware" style="--k:-4"><img class="shot" src="img/arp_real_attack.webp" alt="arp_real_attack" style="--k:-3"><img class="shot" src="img/arp_real_13000.webp" alt="arp_real_13000" style="--k:-2"><img class="shot" src="img/arp_real_pc1_poisoned.webp" alt="arp_real_pc1_poisoned" style="--k:-1"><img class="shot" src="img/arp_real_sw_poisoned.webp" alt="arp_real_sw_poisoned" style="--k:0"><img class="shot" src="img/arp_real_wireshark_mitm.webp" alt="arp_real_wireshark_mitm" style="--k:1"><img class="shot" src="img/arp_real_dai_stats.webp" alt="arp_real_dai_stats" style="--k:2"><img class="shot" src="img/arp_real_pc1_binding.webp" alt="arp_real_pc1_binding" style="--k:3"><img class="shot" src="img/arp_real_wireshark_defense.webp" alt="arp_real_wireshark_defense" style="--k:4"><img class="shot" src="img/arp_real_kali_pings.webp" alt="arp_real_kali_pings" style="--k:5"><img class="shot" src="img/ws_dhcp_rogue.png" alt="dhcp_rogue" style="--k:6"><img class="shot" src="img/ws_vlan_hop.png" alt="vlan_hop" style="--k:7"></div>
+        <span class="tag" style="margin-top:.6rem">6 capturas de tráfico (<dfn data-g="pcapng">pcapng</dfn>) · pulsa para leerlas</span><div class="pcs"><button class="ev pc" data-ev="evidence/arp_spoofing/arp_mitm.pcapng"><b class="c-cor">arp_mitm.pcapng</b><span>ARP falsos de Kali y los pings de PC1 pasando por ella</span><i>138 tramas</i></button><button class="ev pc" data-ev="evidence/arp_spoofing/arp_post_defense.pcapng"><b class="c-grn">arp_post_defense.pcapng</b><span>con DAI: el tráfico de PC1 ya no pasa por Kali</span><i>89 tramas</i></button><button class="ev pc" data-ev="evidence/dhcp_spoofing/dhcp_rogue.pcapng"><b class="c-cor">dhcp_rogue.pcapng</b><span>la carrera de ofertas: la de Kali llega primero</span><i>70 tramas</i></button><button class="ev pc" data-ev="evidence/dhcp_spoofing/dhcp_post_defense.pcapng"><b class="c-grn">dhcp_post_defense.pcapng</b><span>con snooping: solo ofrece el switch</span><i>64 tramas</i></button><button class="ev pc" data-ev="evidence/vlan_hopping/vlanhop_access.pcapng"><b class="c-cor">vlanhop_access.pcapng</b><span>Kali en la VLAN 20 hablando con SRV20, TTL 64</span><i>32 tramas</i></button><button class="ev pc" data-ev="evidence/vlan_hopping/tag_test.pcapng"><b class="c-tur">tag_test.pcapng</b><span>la prueba previa: las etiquetas 802.1Q pasan por Windows</span><i>50 tramas</i></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 14 THANKS ================= -->
+<section id="s14" data-title="Gracias · Preguntas">
+  <div><h1>Gracias</h1><p class="lead">¿Preguntas?</p><p class="s">Alexander Kholodov · Liam Huang</p></div>
+</section>
+
+<!-- base map of the network -->
+<template id="mapa-base">
+<svg class="base" viewBox="0 0 1000 660">
+  <rect class="zone" x="30" y="370" width="630" height="280" rx="26" fill="var(--z10)" stroke="var(--ind)"/>
+  <text class="zl" x="56" y="636" fill="var(--ind)">VLAN 10 · USUARIOS</text>
+  <rect class="zone" x="690" y="370" width="290" height="280" rx="26" fill="var(--z20)" stroke="var(--tur)"/>
+  <text class="zl" x="710" y="636" fill="var(--tur)">VLAN 20 · SERVIDORES</text>
+  <path class="wire" d="M420,222 C420,340 180,330 180,446"/>
+  <path class="wire" d="M500,222 C500,340 480,360 480,466"/>
+  <path class="wire" d="M580,222 C580,340 830,330 830,446"/>
+  <g class="nd sw" data-n="sw">
+    <rect class="b" x="350" y="30" width="300" height="204" rx="22" style="stroke:var(--amb)"/>
+    <use href="#i-switch" x="366" y="42" width="80" height="35" style="color:var(--amb)"/>
+    <text class="l" x="456" y="72">SW1</text>
+    <rect x="372" y="104" width="112" height="44" rx="10" fill="var(--z10)" stroke="var(--ind)" stroke-width="2"/><text class="ip" x="428" y="133" text-anchor="middle" style="fill:var(--ink);font-size:19px">Vlan10</text>
+    <rect x="516" y="104" width="112" height="44" rx="10" fill="var(--z20)" stroke="var(--tur)" stroke-width="2"/><text class="ip" x="572" y="133" text-anchor="middle" style="fill:var(--ink);font-size:19px">Vlan20</text>
+    <circle cx="420" cy="214" r="8" fill="var(--wire)"/><circle cx="500" cy="214" r="8" fill="var(--wire)"/><circle cx="580" cy="214" r="8" fill="var(--wire)"/>
+    <text class="ip" x="420" y="196" text-anchor="middle" style="font-size:16px">Gi0/0</text><text class="ip" x="500" y="196" text-anchor="middle" style="font-size:16px">Gi0/1</text><text class="ip" x="580" y="196" text-anchor="middle" style="font-size:16px">Gi0/2</text>
+  </g>
+  <g class="nd acl" data-n="acl"><rect x="493" y="98" width="14" height="56" rx="4" fill="var(--amb)"/><text x="500" y="172" text-anchor="middle" class="ip" style="font-size:16px;fill:var(--amb)">ACL</text></g>
+  <g class="nd pc" data-n="pc"><rect class="b" x="110" y="446" width="140" height="160" rx="18" style="fill:transparent;stroke:transparent"/><use href="#i-pc" x="120" y="446" width="120" height="100" style="color:var(--ind)"/><text class="l" x="180" y="574" text-anchor="middle">PC1</text><text class="ip" x="180" y="600" text-anchor="middle">10.0.10.11</text></g>
+  <g class="nd kali" data-n="kali"><rect class="b" x="410" y="466" width="140" height="160" rx="18" style="fill:transparent;stroke:transparent"/><use href="#i-kali" x="420" y="466" width="120" height="100" style="color:var(--cor)"/><text class="l" x="480" y="590" text-anchor="middle">Kali</text><text class="ip" x="480" y="614" text-anchor="middle">10.0.10.66</text></g>
+  <g class="nd srv" data-n="srv"><rect class="b" x="760" y="446" width="140" height="160" rx="18" style="fill:transparent;stroke:transparent"/><use href="#i-srv" x="770" y="446" width="120" height="100" style="color:var(--tur)"/><text class="l" x="830" y="574" text-anchor="middle">SRV20</text><text class="ip" x="830" y="600" text-anchor="middle">10.0.20.11</text></g>
+</svg>
+</template>
+
+<div id="tip"></div>
+<div id="next" class="next">→ sigue la historia</div>
+<nav id="dots"></nav>
+<div id="ctl">
+  <button id="b-index" title="Índice (O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <button id="b-theme" title="Tema claro u oscuro (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button>
+</div>
+<div id="lb" class="ov"></div>
+<div id="ix" class="ov"><div class="box"></div></div>
+<script>/*JS*/</script>
+</body>
+</html>

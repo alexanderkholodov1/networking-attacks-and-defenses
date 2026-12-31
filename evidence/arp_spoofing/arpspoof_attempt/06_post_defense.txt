@@ -1,0 +1,35 @@
+### PC1> ping 10.0.20.11 -c 5 (con DAI)
+ping 10.0.20.11 -c 5
+84 bytes from 10.0.20.11 icmp_seq=1 ttl=63 time=27.830 ms
+84 bytes from 10.0.20.11 icmp_seq=2 ttl=63 time=23.964 ms
+84 bytes from 10.0.20.11 icmp_seq=3 ttl=63 time=22.949 ms
+84 bytes from 10.0.20.11 icmp_seq=4 ttl=63 time=32.841 ms
+84 bytes from 10.0.20.11 icmp_seq=5 ttl=63 time=14.293 ms
+
+PC1>
+
+### PC1> show arp (con DAI)
+show arp
+
+0c:e4:57:77:80:0a  10.0.10.1 expires in 113 seconds 
+
+PC1>
+
+### SW1# show ip arp 10.0.10.11 (con DAI)
+*Nov 28 21:35:31.382: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.1/0050.7966.6800/10.0.10.11/21:35:31 UTC Sat Nov 28 2026])
+*Nov 28 21:35:32.424: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.11/0ce4.5777.800a/10.0.10.1/21:35:31 UTC Sat Nov 28 2026])
+*Nov 28 21:35:32.425: %SW_DAI-4-DHCP_SNOOPING_DENY: 1 Invalid ARPs (Res) on Gi0/1, vlan 10.([0050.5600.1066/10.0.10.1/0050.7966.6800/10.0.10.11/21:35:32 UTC Sat Nov 28 2026])show ip arp 10.0.10.11
+Protocol  Address          Age (min)  Hardware Addr   Type   Interface
+Internet  10.0.10.11              0   0050.7966.6800  ARPA   Vlan10
+SW1#
+
+### tshark -Y icmp en el enlace de Kali (con DAI): ICMP de PC1 que pasan por Kali
+frame.number	eth.src	eth.dst	ip.src	ip.dst	icmp.type	icmp.seq
+
+### kali$ ping -c3 10.0.10.1 (efecto secundario: Kali con IP estatica)
+PING 10.0.10.1 (10.0.10.1) 56(84) bytes of data.
+
+--- 10.0.10.1 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 2026ms
+
+[rc=1]
