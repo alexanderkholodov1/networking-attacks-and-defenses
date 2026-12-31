@@ -27,7 +27,7 @@ Evidence: `01_legitimate_lease.txt`.
 requested an address 5 times. The ranges do not overlap, so the address tells who won: it was `10.0.10.113`, from Kali, in all 5. Turning
 off the legitimate server was not necessary.
 
-Evidence: `02_dnsmasq_log.txt`, `03_pc1_fake_gateway.txt`. Configuration: [`rogue-dnsmasq.conf`](rogue-dnsmasq.conf).
+Evidence: `02_dnsmasq_log.txt`, `03_pc1_fake_gateway.txt`. Configuration: [`rogue-dnsmasq.conf`](https://github.com/alexanderkholodov1/networking-attacks-and-defenses/blob/main/scenarios/dhcp_spoofing/rogue-dnsmasq.conf).
 
 ### 3. Effect
 - PC1's gateway, DNS server and DHCP server are Kali, `10.0.10.66`.

@@ -17,7 +17,7 @@ It requires that the attacker's port be in the native VLAN of the trunk, and tha
 
 ## Injection
 
-The script is [`double_tag.py`](double_tag.py). Its core:
+The script is [`double_tag.py`](https://github.com/alexanderkholodov1/networking-attacks-and-defenses/blob/main/scenarios/extensions/double_tag.py). Its core:
 
 ```python
 from scapy.all import Ether, Dot1Q, IP, ICMP, sendp

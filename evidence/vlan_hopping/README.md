@@ -18,4 +18,4 @@ effect · 4 defense with the attack active · 5 repetition · 6 restoration). Th
 | `vlanhop_access.pcapng` | Capture of the Gi0/1↔Kali cable: ICMP Kali↔SRV20 with 802.1Q VLAN 20 tag | 3 |
 | `tag_test.pcapng` | Prior platform verification: Kali's 802.1Q frames reach the switch with their tag through VMnet1 | before step 1 |
 
-**Screenshot:** the ping to VLAN 20 drops with the defense, in [`evidence/screenshots/4_vlan_hopping/`](../screenshots/4_vlan_hopping/).
+**Screenshot:** the ping to VLAN 20 drops with the defense, in [`evidence/screenshots/4_vlan_hopping/`](https://github.com/alexanderkholodov1/networking-attacks-and-defenses/tree/main/evidence/screenshots/4_vlan_hopping).

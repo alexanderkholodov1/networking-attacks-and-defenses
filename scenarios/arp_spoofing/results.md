@@ -37,7 +37,7 @@ Evidence: `01_baseline_arp.txt`.
 intercepted the replies toward PC1. The diagnosis showed that VPCS, the simulated host, does not overwrite an ARP entry it already has,
 and that with an empty one it keeps the first reply. Sending one packet every 2 s, `arpspoof` lost that race 5 of 5 times.
 
-[`arp_mitm.py`](arp_mitm.py), written with Scapy, sends forged replies in both directions every 0.2 s, while Kali forwards the traffic.
+[`arp_mitm.py`](https://github.com/alexanderkholodov1/networking-attacks-and-defenses/blob/main/scenarios/arp_spoofing/arp_mitm.py), written with Scapy, sends forged replies in both directions every 0.2 s, while Kali forwards the traffic.
 
 Evidence: `arpspoof_attempt/`, `arpspoof_attempt/vpcs_diagnosis.txt`.
 

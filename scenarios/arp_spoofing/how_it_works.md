@@ -14,7 +14,7 @@ The commands to run it are in [commands](commands.md), and what happened in [res
 - `send_redirects=0` stops Kali from telling the victim that there is a more direct path, which would expose it.
 
 ### Send the forged replies
-[`arp_mitm.py`](arp_mitm.py) works in three steps:
+[`arp_mitm.py`](https://github.com/alexanderkholodov1/networking-attacks-and-defenses/blob/main/scenarios/arp_spoofing/arp_mitm.py) works in three steps:
 
 1. It asks for the real MAC of the victim and of the gateway.
 2. Every 0.2 s it sends two ARP replies: one tells the victim that the gateway is at Kali's MAC, and the other tells the gateway that the victim

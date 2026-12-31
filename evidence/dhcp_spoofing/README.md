@@ -18,4 +18,4 @@ effect · 4 defense with the attack active · 5 repetition · 6 restoration). Th
 | `dhcp_rogue.pcapng` | Capture of the Gi0/0↔PC1 link during the attack | 3 |
 | `dhcp_post_defense.pcapng` | Capture of the same link with snooping active: only the exchange with the switch | 5 |
 
-**Screenshot:** `dnsmasq` handing out the fake lease to PC1, in [`evidence/screenshots/3_dhcp_spoofing/`](../screenshots/3_dhcp_spoofing/).
+**Screenshot:** `dnsmasq` handing out the fake lease to PC1, in [`evidence/screenshots/3_dhcp_spoofing/`](https://github.com/alexanderkholodov1/networking-attacks-and-defenses/tree/main/evidence/screenshots/3_dhcp_spoofing).

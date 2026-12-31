@@ -13,7 +13,7 @@ ports. The legitimate user kept their connection. The side effects of each defen
 lab were documented, with reference to MITRE ATT&CK and NSA guidance. Python scripts automate the experiments, the attacks were repeated on
 a second computer, and an interactive presentation explains the project step by step.
 
-[![First screen of the presentation](presentation/cover.png)](https://alexanderkholodov1.github.io/networking-attacks-and-defenses/)
+[![First screen of the presentation](presentation/cover.png)](https://alexanderkholodov1.github.io/networking-attacks-and-defenses/presentation/Presentation_v4_en.html)
 
 **Presentation**, the whole project step by step in the browser: [English](https://alexanderkholodov1.github.io/networking-attacks-and-defenses/presentation/Presentation_v4_en.html) · [Spanish](https://alexanderkholodov1.github.io/networking-attacks-and-defenses/presentation/Presentation_v4_es.html). It also works offline: download the HTML from `presentation/`.
 
@@ -171,14 +171,14 @@ was not recorded, so part of the result may be due to the shutdown and not only 
 | [Decisions](docs/3_decisions.md) | What was chosen, instead of what, and why |
 | [What if](docs/4_what_if.md) | Questions about each attack and defense |
 | [Evidence](evidence/README.md) | Packet captures, switch output and screenshots |
-| [Extensions](scenarios/extensions/) | MAC flooding and double tagging |
+| [Extensions](https://github.com/alexanderkholodov1/networking-attacks-and-defenses/tree/main/scenarios/extensions) | MAC flooding and double tagging |
 
 ## Run it
 
 > **Educational use only.** Use these techniques only on your own networks or with explicit authorization.
 
 1. Install the tools and import the network: [`lab/`](lab/README.md). The Cisco IOSvL2 image is licensed software and is not included.
-2. Run an attack by hand with its `commands.md`, in [`scenarios/`](scenarios/), or with the scripts in [`code/`](code/README.md). With the
+2. Run an attack by hand with its `commands.md`, in [`scenarios/`](https://github.com/alexanderkholodov1/networking-attacks-and-defenses/tree/main/scenarios), or with the scripts in [`code/`](code/README.md). With the
    scripts, Dynamic ARP Inspection is configured by hand.
 
 ```
@@ -204,4 +204,4 @@ Final project of the Networks course, Universidad San Francisco de Quito (USFQ),
 AI assistants (Claude) helped to write the code and the text, and operated the lab in the main run; the decisions and the responsibility for
 the result are the authors'.
 
-Code under the [MIT license](LICENSE); documentation, presentation and evidence under [CC BY 4.0](LICENSE-docs.md).
+Code under the [MIT license](https://github.com/alexanderkholodov1/networking-attacks-and-defenses/blob/main/LICENSE); documentation, presentation and evidence under [CC BY 4.0](LICENSE-docs.md).

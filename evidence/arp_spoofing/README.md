@@ -22,7 +22,7 @@ effect · 4 defense with the attack active · 5 repetition · 6 restoration). Th
 **Notes on `00_run_summary.txt`** (run output; it keeps some names from then):
 
 - It names the script `arp3.py` and the path `evidencia/arp_mitm.pcapng`: these are the names from then. Today they are
-  [`code/arp_spoofing.py`](../../code/arp_spoofing.py) and `evidence/arp_spoofing/arp_mitm.pcapng`.
+  [`code/arp_spoofing.py`](https://github.com/alexanderkholodov1/networking-attacks-and-defenses/blob/main/code/arp_spoofing.py) and `evidence/arp_spoofing/arp_mitm.pcapng`.
 - It cites `08_prueba_temporizador_vpcs.txt`: that file was never saved. The result of the test (the real
   gateway entry stays at "expires in 120 s" at t = 0, 15 and 30 s with the attack active) was recorded in the
   summary itself, in the line at 17:08:10.
@@ -40,6 +40,6 @@ file.
 
 ## Screenshots
 
-They are in [`evidence/screenshots/2_arp_spoofing/`](../screenshots/2_arp_spoofing/) (repetition of
+They are in [`evidence/screenshots/2_arp_spoofing/`](https://github.com/alexanderkholodov1/networking-attacks-and-defenses/tree/main/evidence/screenshots/2_arp_spoofing) (repetition of
 2026-12-02; Kali MAC `00:0c:29:dd:33:c2`, since it is another run). The index of each image is in the README of that
 folder.

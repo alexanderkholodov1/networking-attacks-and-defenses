@@ -10,7 +10,7 @@ The commands to run it are in [commands](commands.md), and what happened in [res
 
 ## Attack
 
-Kali runs `dnsmasq`, a real DHCP server, with [`rogue-dnsmasq.conf`](rogue-dnsmasq.conf):
+Kali runs `dnsmasq`, a real DHCP server, with [`rogue-dnsmasq.conf`](https://github.com/alexanderkholodov1/networking-attacks-and-defenses/blob/main/scenarios/dhcp_spoofing/rogue-dnsmasq.conf):
 
 | Option | What it does |
 |---|---|
